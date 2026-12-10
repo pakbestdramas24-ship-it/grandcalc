@@ -5,8 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GrandCalc — Land, Construction &amp; Daily Calculators</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
-/* GrandCalc v1.0 — shell styles. Dark navy + gold (matches the 3D cube logo).
+/* GrandCalc v1.1 — shell styles. Dark navy + gold (matches the 3D cube logo).
    Compact, smart, never spread out. */
 :root{
   --bg:#0b1220; --bg2:#0f1830; --card:#141f38; --card2:#182642;
@@ -322,20 +324,20 @@ h2.sec{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing
 
 <header class="app-head">
   <img class="logo" src="data:image/webp;base64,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" alt="GrandCalc logo">
-  <div class="ttl"><b>Grand<span>Calc</span></b><small>Land • Construction • Daily • v1.0</small></div>
+  <div class="ttl"><b>Grand<span>Calc</span></b><small>Land • Construction • Daily • v1.1</small></div>
   <button class="icon-btn" type="button" data-goto="#/settings" aria-label="Settings">⚙️</button>
 </header>
 
 <main>
   <!-- HOME -->
   <section class="view" id="view-home">
-    <div class="searchbox"><input id="homeSearch" type="search" placeholder="Search 47 calculators…" autocomplete="off"></div>
+    <div class="searchbox"><input id="homeSearch" type="search" placeholder="Search 52 calculators…" autocomplete="off"></div>
     <div id="homeMain">
       <h2 class="sec">Most Used</h2>
       <div class="chips" id="mostUsedRow"></div>
       <h2 class="sec">Categories</h2>
       <div class="cat-grid" id="catGrid"></div>
-      <p class="small" style="text-align:center;margin-top:18px;">47 calculators • Data stays on your device • v1.0</p>
+      <p class="small" style="text-align:center;margin-top:18px;">52 calculators • Data stays on your device • v1.1</p>
     </div>
     <div class="calc-list" id="searchResults" style="margin-top:4px;"></div>
   </section>
@@ -385,8 +387,8 @@ h2.sec{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing
     </div>
     <div class="setrow"><div class="sl"><b>🔐 Backup &amp; Lock</b><span>Backup your data, set a PIN or fingerprint lock.</span></div><button class="btn" id="btnOpenBackup" type="button">Open</button></div>
     <div class="setrow"><div class="sl"><b>🕐 Clear History</b><span>Delete all past calculations.</span></div><button class="btn danger" id="btnClearHist" type="button">Clear</button></div>
-    <div class="setrow"><div class="sl"><b>ℹ️ About GrandCalc</b><span>Version 1.0 • 47 calculators • Data stays on your device.</span></div><button class="btn" id="btnAbout" type="button">About</button></div>
-    <p class="small" style="text-align:center;margin-top:16px;">GrandCalc v1.0 • Land, Construction &amp; Daily Calculators</p>
+    <div class="setrow"><div class="sl"><b>ℹ️ About GrandCalc</b><span>Version 1.1 • 52 calculators • Data stays on your device.</span></div><button class="btn" id="btnAbout" type="button">About</button></div>
+    <p class="small" style="text-align:center;margin-top:16px;">GrandCalc v1.1 • Land, Construction &amp; Daily Calculators</p>
   </section>
 </main>
 
@@ -647,6 +649,49 @@ function _parseGpsPoints(text) {
   });
   return pts;
 }
+
+/* Project [lat, lng] points to canvas pixels, using the SAME equirectangular
+   projection as _gpsAreaSqft (meters around the mean latitude), then scaled
+   to fit w x h with pad px margin, north up (y flipped). Returns [] when
+   pts has fewer than 3 points. */
+function _gpsProject(pts, w, h, pad) {
+  if (!pts || pts.length < 3) return [];
+  var R = 6371000, d2r = Math.PI / 180;
+  var lat0 = 0, i;
+  for (i = 0; i < pts.length; i++) lat0 += pts[i][0];
+  lat0 = lat0 / pts.length * d2r;
+  var cosLat = Math.cos(lat0);
+  var xs = [], ys = [], minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  for (i = 0; i < pts.length; i++) {
+    var x = R * cosLat * pts[i][1] * d2r;
+    var y = R * pts[i][0] * d2r;
+    xs.push(x); ys.push(y);
+    if (x < minX) minX = x; if (x > maxX) maxX = x;
+    if (y < minY) minY = y; if (y > maxY) maxY = y;
+  }
+  var spanX = maxX - minX, spanY = maxY - minY;
+  var availW = w - 2 * pad, availH = h - 2 * pad;
+  var scale = Math.min(availW / (spanX || 1), availH / (spanY || 1));
+  var offX = (availW - spanX * scale) / 2, offY = (availH - spanY * scale) / 2;
+  var out = [];
+  for (i = 0; i < pts.length; i++) {
+    out.push({
+      x: pad + offX + (xs[i] - minX) * scale,
+      y: pad + offY + (maxY - ys[i]) * scale
+    });
+  }
+  return out;
+}
+
+/* Saved GPS measurements store (#14 save + #66 GPS Map). */
+var _GPS_KEY = 'grandcalc-gps-measurements-v1';
+function _gpsStoreLoad() {
+  try { var v = JSON.parse(localStorage.getItem(_GPS_KEY) || '[]'); return Array.isArray(v) ? v : []; }
+  catch (e) { return []; }
+}
+function _gpsStoreSave(arr) {
+  try { localStorage.setItem(_GPS_KEY, JSON.stringify(arr)); } catch (e) {}
+}
 function _gpsCompute(inp, S) {
   var marla = (S && S.marla) || 272.25;
   var pts = _parseGpsPoints(inp.points);
@@ -830,6 +875,15 @@ const CALCS_A = [
       {key: 'ratePerMaund', label: 'Rate per Maund (Rs)', type: 'number', placeholder: 'e.g. 4000', step: 'any'}
     ],
     compute: _cropCompute
+  },
+  {
+    num: 66,
+    id: 'gps-map',
+    name: 'GPS Map',
+    icon: '🗺️',
+    group: 'A',
+    blurb: 'See a GPS-walked measurement as a polygon on a real map.',
+    custom: 'gps-map'
   }
 ];
 
@@ -940,6 +994,10 @@ const CUSTOM_A = {
       '<p style="margin:0 0 6px;font-size:14px;font-weight:bold;">Or type points manually</p>' +
       '<textarea id="gps-manual" rows="4" style="width:100%;padding:6px;" placeholder="24.8607, 67.0011&#10;24.8610, 67.0011&#10;24.8610, 67.0015"></textarea>' +
       '<button id="gps-manual-btn" style="padding:8px 12px;margin-top:6px;">Calculate from Typed Points</button>' +
+      '<hr style="margin:12px 0;">' +
+      '<p style="margin:0 0 6px;font-size:14px;font-weight:bold;">Save this measurement</p>' +
+      '<input id="gps-save-name" type="text" placeholder="Name e.g. Main Plot" style="width:100%;padding:7px 8px;border:1px solid #ccc;border-radius:6px;font-size:14px;box-sizing:border-box;">' +
+      '<button id="gps-save-btn" style="padding:8px 12px;margin-top:6px;background:#1a73e8;color:#fff;border:0;border-radius:4px;">💾 Save Measurement</button>' +
       '<p style="font-size:12px;color:#666;">Walk slowly around the boundary. GPS accuracy depends on signal; best outdoors with a clear sky.</p>';
     el.appendChild(wrap);
     var status = wrap.querySelector('#gps-status');
@@ -987,11 +1045,148 @@ const CUSTOM_A = {
       showList();
       status.textContent = 'Calculated from ' + pts.length + ' typed points.';
     });
+    wrap.querySelector('#gps-save-btn').addEventListener('click', function() {
+      if (pts.length < 3) { out.textContent = 'Need at least 3 points first.'; return; }
+      var name = wrap.querySelector('#gps-save-name').value.trim() ||
+        'GPS Walk — ' + new Date().toLocaleDateString();
+      var saved = _gpsStoreLoad();
+      saved.push({id: 'g' + Date.now().toString(36), name: name,
+        points: pts.map(function(p) { return [p[0], p[1]]; }),
+        areaSqft: _gpsAreaSqft(pts), createdAt: Date.now()});
+      _gpsStoreSave(saved);
+      out.textContent = 'Measurement saved ✓ — open it in #66 GPS Map.';
+      if (api.toast) api.toast('Measurement saved ✓');
+    });
     showList();
+  },
+
+  /* GPS Map (#66): view a saved GPS measurement as a polygon on a real
+     map (Leaflet + OpenStreetMap), or paste points to view any polygon.
+     Falls back to a canvas drawing when Leaflet is not loaded (offline). */
+  'gps-map': function(el, api) {
+    var KEY = 'grandcalc-gps-measurements-v1';
+    var marla = (api && api.settings && api.settings.marla) || 272.25;
+    var map = null, mapDiv = null, mapLayer = null;
+    el.innerHTML = '';
+    var wrap = document.createElement('div');
+    wrap.style.cssText = 'padding:12px;';
+    wrap.innerHTML =
+      '<p style="margin:0 0 8px;font-size:14px;font-weight:bold;">Saved GPS Measurements</p>' +
+      '<div id="gm-list"></div>' +
+      '<div id="gm-map" style="height:320px;border:1px solid #999;border-radius:6px;margin-top:12px;"></div>' +
+      '<div id="gm-status" style="margin:6px 0;font-size:13px;">No measurement shown yet — pick one above or paste points below.</div>' +
+      '<div id="gm-area" style="font-size:14px;font-weight:bold;"></div>' +
+      '<hr style="margin:12px 0;">' +
+      '<p style="margin:0 0 6px;font-size:14px;font-weight:bold;">Or paste points to view</p>' +
+      '<textarea id="gm-manual" rows="4" style="width:100%;padding:6px;" placeholder="24.8607, 67.0011&#10;24.8610, 67.0011&#10;24.8610, 67.0015"></textarea>' +
+      '<button id="gm-show-btn" style="padding:8px 12px;margin-top:6px;background:#1a73e8;color:#fff;border:0;border-radius:4px;">Show on Map</button>';
+    el.appendChild(wrap);
+    var listEl = wrap.querySelector('#gm-list');
+    var statusEl = wrap.querySelector('#gm-status');
+    var areaEl = wrap.querySelector('#gm-area');
+    var mapEl = wrap.querySelector('#gm-map');
+
+    function areaText(sqft) {
+      return 'Area: ' + api.fmt(sqft) + ' Sq Ft = ' + api.fmt(sqft / marla) +
+        ' Marla = ' + api.fmt(sqft / (20 * marla)) + ' Kanal';
+    }
+    function drawCanvas(pts) {
+      var cv = document.createElement('canvas');
+      cv.style.cssText = 'width:100%;height:320px;display:block;';
+      cv.width = mapEl.clientWidth || 340;
+      cv.height = 320;
+      mapEl.innerHTML = '';
+      mapEl.appendChild(cv);
+      var ctx = cv.getContext('2d');
+      var proj = _gpsProject(pts, cv.width, cv.height, 10);
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.strokeStyle = '#b8860b'; ctx.lineWidth = 3; ctx.beginPath();
+      proj.forEach(function(p, i) { if (i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y); });
+      ctx.closePath(); ctx.stroke();
+      ctx.fillStyle = 'rgba(184,134,11,0.15)'; ctx.fill();
+      ctx.fillStyle = '#d32f2f';
+      proj.forEach(function(p) { ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, 7); ctx.fill(); });
+    }
+    function showPolygon(pts, label) {
+      if (!pts || pts.length < 3) { statusEl.textContent = 'Need at least 3 points to draw a polygon.'; return; }
+      var sqft = _gpsAreaSqft(pts);
+      areaEl.textContent = areaText(sqft);
+      statusEl.textContent = 'Showing: ' + label;
+      if (typeof window !== 'undefined' && window.L) {
+        if (map && mapDiv !== mapEl) { try { map.remove(); } catch (e) {} map = null; }
+        if (!map) {
+          map = window.L.map(mapEl);
+          window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors'
+          }).addTo(map);
+          mapDiv = mapEl;
+        }
+        if (mapLayer) { map.removeLayer(mapLayer); }
+        var latlngs = pts.map(function(p) { return [p[0], p[1]]; });
+        var poly = window.L.polygon(latlngs, {color: '#b8860b', weight: 3, fillColor: '#ffd700', fillOpacity: 0.2});
+        var marks = latlngs.map(function(ll) { return window.L.marker(ll); });
+        mapLayer = window.L.layerGroup([poly].concat(marks));
+        mapLayer.addTo(map);
+        map.fitBounds(poly.getBounds().pad(0.1));
+        setTimeout(function() { if (map) map.invalidateSize(); }, 100);
+      } else {
+        if (map) { try { map.remove(); } catch (e) {} map = null; mapDiv = null; }
+        drawCanvas(pts);
+        statusEl.textContent = 'Showing: ' + label + ' (map tiles unavailable offline — simple drawing).';
+      }
+    }
+    function renderList() {
+      var saved = _gpsStoreLoad();
+      listEl.innerHTML = '';
+      if (!saved.length) {
+        var p = document.createElement('p');
+        p.style.cssText = 'font-size:13px;color:#666;margin:0;';
+        p.textContent = 'No saved GPS measurements yet — walk one in #14 GPS Area Measurement and tap Save Measurement.';
+        listEl.appendChild(p);
+        return;
+      }
+      saved.slice().sort(function(a, b) { return (b.createdAt || 0) - (a.createdAt || 0); }).forEach(function(m) {
+        var row = document.createElement('div');
+        row.style.cssText = 'border:1px solid #ddd;border-radius:8px;padding:8px 10px;margin-bottom:8px;display:flex;gap:8px;align-items:center;';
+        var info = document.createElement('div');
+        info.style.cssText = 'flex:1;min-width:0;';
+        var name = document.createElement('div');
+        name.style.cssText = 'font-weight:700;font-size:14px;';
+        name.textContent = m.name || 'Unnamed Measurement';
+        var det = document.createElement('div');
+        det.style.cssText = 'font-size:13px;color:#555;';
+        det.textContent = api.fmt(m.areaSqft || 0) + ' Sq Ft (' + api.fmt((m.areaSqft || 0) / marla) + ' Marla)' +
+          (m.createdAt ? ' — ' + new Date(m.createdAt).toLocaleDateString() : '');
+        info.appendChild(name); info.appendChild(det);
+        row.appendChild(info);
+        var openBtn = document.createElement('button');
+        openBtn.textContent = 'Open on Map';
+        openBtn.style.cssText = 'padding:6px 10px;background:#1a73e8;color:#fff;border:0;border-radius:4px;white-space:nowrap;';
+        openBtn.addEventListener('click', function() { showPolygon(m.points, m.name || 'Saved measurement'); });
+        row.appendChild(openBtn);
+        var delBtn = document.createElement('button');
+        delBtn.textContent = '✕';
+        delBtn.style.cssText = 'padding:6px 9px;border:1px solid #ccc;background:#fff;border-radius:4px;';
+        delBtn.addEventListener('click', function() {
+          if (!window.confirm('Delete this measurement?')) return;
+          _gpsStoreSave(_gpsStoreLoad().filter(function(x) { return x.id !== m.id; }));
+          if (api.toast) api.toast('Measurement deleted');
+          renderList();
+        });
+        row.appendChild(delBtn);
+        listEl.appendChild(row);
+      });
+    }
+    wrap.querySelector('#gm-show-btn').addEventListener('click', function() {
+      var typed = _parseGpsPoints(wrap.querySelector('#gm-manual').value);
+      if (typed.length < 3) { statusEl.textContent = 'Paste at least 3 points, one per line as latitude, longitude.'; return; }
+      showPolygon(typed, 'Pasted points');
+    });
+    renderList();
   }
 };
 
-if (typeof module !== 'undefined' && module.exports) { module.exports = {calcs: CALCS_A, tests: TESTS_A, custom: CUSTOM_A}; }
+if (typeof module !== 'undefined' && module.exports) { module.exports = {calcs: CALCS_A, tests: TESTS_A, custom: CUSTOM_A, _gpsProject: _gpsProject}; }
 
 </script>
 <script>
@@ -1012,6 +1207,12 @@ function GC_liveRate(slot) {
       }).catch(function() {});
     } catch (e) {}
   };
+}
+
+/* Plot Record (#64): total value = area in Marla x rate per Marla.
+   marla = sq ft per Marla (272.25 or 225, from settings). */
+function gcPlotValue(areaSqft, ratePerMarla, marla) {
+  return (Number(areaSqft) || 0) / (Number(marla) || 272.25) * (Number(ratePerMarla) || 0);
 }
 
 const CALCS_B = [
@@ -1278,6 +1479,15 @@ const CALCS_B = [
       return {sections: [{title: '', rows: rows}],
         note: 'Salaried slabs, Tax Year 2025-26 (Finance Act 2025, FBR): 0% up to Rs 600,000; 1% on Rs 600,001–1,200,000; Rs 6,000 + 11% on Rs 1,200,001–2,200,000; Rs 116,000 + 23% on Rs 2,200,001–3,200,000; Rs 346,000 + 30% on Rs 3,200,001–4,100,000; Rs 616,000 + 35% above Rs 4,100,000; 9% surcharge (Sec 4AB) above Rs 10m. Rates change every budget — verify with FBR before filing.'};
     }
+  },
+  {
+    num: 64,
+    id: 'plot-record',
+    name: 'Plot Record',
+    icon: '📋',
+    group: 'B',
+    blurb: 'Save a plot with khasra number, owner and value.',
+    custom: 'plot-record'
   }
 ];
 
@@ -1316,8 +1526,14 @@ function GC_el(tag, cls, text) {
   return e;
 }
 function GC_fieldRow(label, inputEl) {
+  /* Stacked: label above, input full-width below. The old inline layout
+     clipped long labels behind inputs at 390px (#64 Plot Record, v1.1 fix). */
   var wrap = GC_el('div', 'gc-row');
+  wrap.style.cssText = 'margin-bottom:8px;';
   var lab = GC_el('label', '', label);
+  lab.style.cssText = 'display:block;font-size:13px;margin-bottom:4px;';
+  inputEl.style.width = '100%';
+  inputEl.style.boxSizing = 'border-box';
   wrap.appendChild(lab);
   wrap.appendChild(inputEl);
   return wrap;
@@ -1538,10 +1754,170 @@ const CUSTOM_B = {
       cancelBtn.style.display = 'none';
     };
     render();
+  },
+  /* Plot Record (#64): a full record per plot — khasra number, owner,
+     area, location, rate per Marla, date and notes — with a live total
+     value. Distinct from #4 Saved Plots, which only saves a result. */
+  'plot-record': function(el, api) {
+    var KEY = 'grandcalc-plot-records-v1';
+    var marla = (api && api.settings && api.settings.marla) || 272.25;
+    var editingId = null;
+    el.innerHTML = '';
+    var wrap = GC_el('div', '');
+    wrap.style.cssText = 'padding:12px;';
+    var form = GC_el('div', '');
+    form.style.cssText = 'border:1px solid #ddd;border-radius:8px;padding:10px;margin-bottom:12px;';
+    var khasraI = GC_input('text', 'Khasra number, e.g. 123/4');
+    var ownerI = GC_input('text', 'Owner name');
+    var areaI = GC_input('number', 'Area, e.g. 10');
+    var unitSel = document.createElement('select');
+    unitSel.style.cssText = 'flex:1;padding:7px 8px;border:1px solid #ccc;border-radius:6px;font-size:14px;min-width:0;';
+    GC_LAND.forEach(function(u) { var o = document.createElement('option'); o.value = u; o.textContent = u; unitSel.appendChild(o); });
+    unitSel.value = 'Marla';
+    var locI = GC_input('text', 'Location / address');
+    var rateI = GC_input('number', 'Rate per Marla (Rs), e.g. 500000');
+    var dateI = GC_input('date', '');
+    var notesI = GC_input('text', 'Notes (optional)');
+    form.appendChild(GC_fieldRow('Khasra Number', khasraI));
+    form.appendChild(GC_fieldRow('Owner Name', ownerI));
+    form.appendChild(GC_fieldRow('Area', areaI));
+    form.appendChild(GC_fieldRow('Area Unit', unitSel));
+    form.appendChild(GC_fieldRow('Location / Address', locI));
+    form.appendChild(GC_fieldRow('Rate per Marla (Rs)', rateI));
+    form.appendChild(GC_fieldRow('Date', dateI));
+    form.appendChild(GC_fieldRow('Notes', notesI));
+    var totalEl = GC_el('div', '', 'Total Value: Rs 0.00');
+    totalEl.style.cssText = 'font-weight:700;font-size:15px;margin-top:8px;';
+    form.appendChild(totalEl);
+    var btnRow = GC_el('div', '');
+    btnRow.style.cssText = 'display:flex;gap:8px;margin-top:8px;';
+    var saveBtn = GC_btn('Save Plot Record', true);
+    var cancelBtn = GC_btn('Cancel', false);
+    cancelBtn.style.display = 'none';
+    btnRow.appendChild(saveBtn);
+    btnRow.appendChild(cancelBtn);
+    form.appendChild(btnRow);
+    wrap.appendChild(form);
+    var searchI = GC_input('text', 'Search by khasra or owner…');
+    searchI.style.cssText = 'width:100%;padding:7px 8px;border:1px solid #ccc;border-radius:6px;font-size:14px;margin-bottom:10px;box-sizing:border-box;';
+    wrap.appendChild(searchI);
+    var listEl = GC_el('div', '');
+    wrap.appendChild(listEl);
+    el.appendChild(wrap);
+
+    function updateTotal() {
+      var sqft = GClandToSqft(Number(areaI.value) || 0, unitSel.value, marla);
+      totalEl.textContent = 'Total Value: Rs ' + GCfmt(gcPlotValue(sqft, Number(rateI.value) || 0, marla));
+    }
+    areaI.addEventListener('input', updateTotal);
+    rateI.addEventListener('input', updateTotal);
+    unitSel.addEventListener('change', updateTotal);
+    function clearForm() {
+      editingId = null;
+      khasraI.value = ''; ownerI.value = ''; areaI.value = ''; unitSel.value = 'Marla';
+      locI.value = ''; rateI.value = ''; dateI.value = ''; notesI.value = '';
+      saveBtn.textContent = 'Save Plot Record';
+      cancelBtn.style.display = 'none';
+      updateTotal();
+    }
+    function render() {
+      var q = searchI.value.trim().toLowerCase();
+      var recs = GC_loadList(KEY);
+      listEl.innerHTML = '';
+      if (q) {
+        recs = recs.filter(function(r) {
+          return (r.khasra || '').toLowerCase().indexOf(q) !== -1 ||
+            (r.owner || '').toLowerCase().indexOf(q) !== -1;
+        });
+      }
+      if (!recs.length) {
+        listEl.appendChild(GC_el('p', '', q ? 'No plots match your search.' : 'No plot records yet. Add one above.'));
+        return;
+      }
+      recs.slice().sort(function(a, b) { return (b.createdAt || 0) - (a.createdAt || 0); }).forEach(function(r) {
+        var card = GC_el('div', '');
+        card.style.cssText = 'border:1px solid #ddd;border-radius:8px;padding:10px;margin-bottom:8px;cursor:pointer;position:relative;';
+        var title = GC_el('div', '', 'Khasra ' + (r.khasra || '—') + ' — ' + (r.owner || '—'));
+        title.style.cssText = 'font-weight:700;font-size:15px;padding-right:28px;';
+        card.appendChild(title);
+        card.appendChild(GC_el('div', '', 'Area: ' + GCfmt(r.areaValue || 0) + ' ' + (r.areaUnit || 'Marla')));
+        card.appendChild(GC_el('div', '', 'Total Value: Rs ' + GCfmt(gcPlotValue(r.areaSqft || 0, r.ratePerMarla || 0, marla))));
+        if (r.location) card.appendChild(GC_el('div', '', 'Location: ' + r.location));
+        if (r.date) card.appendChild(GC_el('div', '', 'Date: ' + r.date));
+        if (r.notes) card.appendChild(GC_el('div', '', 'Notes: ' + r.notes));
+        var delBtn = GC_el('button', '', '✕');
+        delBtn.style.cssText = 'position:absolute;top:8px;right:8px;padding:3px 8px;border:1px solid #ccc;background:#fff;border-radius:4px;cursor:pointer;';
+        delBtn.onclick = function(e) {
+          e.stopPropagation();
+          if (!window.confirm('Delete this plot record?')) return;
+          GC_saveList(KEY, GC_loadList(KEY).filter(function(x) { return x.id !== r.id; }));
+          GC_toast(api, 'Plot record deleted');
+          if (editingId === r.id) clearForm();
+          render();
+        };
+        card.appendChild(delBtn);
+        card.onclick = function() {
+          editingId = r.id;
+          khasraI.value = r.khasra || ''; ownerI.value = r.owner || '';
+          areaI.value = (r.areaValue === undefined || r.areaValue === null) ? '' : String(r.areaValue);
+          unitSel.value = r.areaUnit || 'Marla';
+          locI.value = r.location || ''; rateI.value = r.ratePerMarla ? String(r.ratePerMarla) : '';
+          dateI.value = r.date || ''; notesI.value = r.notes || '';
+          saveBtn.textContent = 'Update';
+          cancelBtn.style.display = '';
+          updateTotal();
+          khasraI.focus();
+        };
+        listEl.appendChild(card);
+      });
+    }
+    searchI.addEventListener('input', render);
+    saveBtn.onclick = function() {
+      var khasra = khasraI.value.trim();
+      if (!khasra) { GC_toast(api, 'Enter a khasra number'); return; }
+      var areaVal = Number(areaI.value) || 0;
+      var recs = GC_loadList(KEY);
+      var now = Date.now();
+      if (editingId) {
+        var found = false;
+        recs.forEach(function(x) {
+          if (x.id === editingId) {
+            x.khasra = khasra; x.owner = ownerI.value.trim();
+            x.areaValue = areaVal; x.areaUnit = unitSel.value;
+            x.areaSqft = GClandToSqft(areaVal, unitSel.value, marla);
+            x.location = locI.value.trim();
+            x.ratePerMarla = Number(rateI.value) || 0;
+            x.date = dateI.value || ''; x.notes = notesI.value.trim();
+            found = true;
+          }
+        });
+        if (!found) {
+          recs.push({id: editingId, khasra: khasra, owner: ownerI.value.trim(),
+            areaValue: areaVal, areaUnit: unitSel.value,
+            areaSqft: GClandToSqft(areaVal, unitSel.value, marla),
+            location: locI.value.trim(), ratePerMarla: Number(rateI.value) || 0,
+            date: dateI.value || '', notes: notesI.value.trim(), createdAt: now});
+        }
+        GC_toast(api, 'Plot record updated');
+      } else {
+        recs.push({id: GC_uid(), khasra: khasra, owner: ownerI.value.trim(),
+          areaValue: areaVal, areaUnit: unitSel.value,
+          areaSqft: GClandToSqft(areaVal, unitSel.value, marla),
+          location: locI.value.trim(), ratePerMarla: Number(rateI.value) || 0,
+          date: dateI.value || '', notes: notesI.value.trim(), createdAt: now});
+        GC_toast(api, 'Plot record saved');
+      }
+      GC_saveList(KEY, recs);
+      clearForm();
+      render();
+    };
+    cancelBtn.onclick = clearForm;
+    updateTotal();
+    render();
   }
 };
 
-if (typeof module !== 'undefined' && module.exports) { module.exports = {calcs: CALCS_B, tests: TESTS_B, custom: CUSTOM_B}; }
+if (typeof module !== 'undefined' && module.exports) { module.exports = {calcs: CALCS_B, tests: TESTS_B, custom: CUSTOM_B, gcPlotValue: gcPlotValue}; }
 
 </script>
 <script>
@@ -1589,6 +1965,66 @@ function gcConcreteMaterials(wetCft, mixKey, rates) {
     bajriCost: bajriCost, steelCost: steelCost,
     total: cementCost + sandCost + bajriCost + steelCost
   };
+}
+
+/* ---- Material Rates (#65) + Hazri (#63) shared helpers ---- */
+var GC_MAT_DEFAULTS = {cement: 1200, sariaKg: 300, sariaTon: 300000, sand: 80, bajri: 120, bricks1000: 15000, blocks: 120, tiles: 200, paint: 800};
+function gcMatRates(S) { return (S && S.matRates) || {}; }
+function gcUseRate(fieldVal, savedVal) {
+  var f = GCn(fieldVal);
+  if (f > 0) return {rate: f, used: false};
+  var s = GCn(savedVal);
+  if (s > 0) return {rate: s, used: true};
+  return {rate: 0, used: false};
+}
+function gcHazriTotals(worker, att, pays) {
+  var wage = GCn(worker && worker.wage);
+  var days = 0, due = 0;
+  (att || []).forEach(function(a) {
+    var f = a.status === 'Present' ? 1 : (a.status === 'Half Day' ? 0.5 : 0);
+    days += f; due += f * wage;
+  });
+  var paid = 0;
+  (pays || []).forEach(function(p) { paid += GCn(p.amount); });
+  return {days: days, due: due, paid: paid, balance: due - paid};
+}
+function gcUid() { return 'id' + Date.now().toString(36) + Math.floor(Math.random() * 10000).toString(36); }
+function gcEsc(s) {
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function gcLoadObj(key, fallback) {
+  try { var v = JSON.parse(localStorage.getItem(key) || 'null'); return (v && typeof v === 'object') ? v : fallback; } catch (e) { return fallback; }
+}
+function gcSaveObj(key, obj) { try { localStorage.setItem(key, JSON.stringify(obj)); } catch (e) {} }
+function gcEl(tag, text) {
+  var e = document.createElement(tag);
+  if (text !== undefined && text !== null) e.textContent = text;
+  return e;
+}
+function gcInput(type, placeholder) {
+  var i = document.createElement('input');
+  i.type = type; i.placeholder = placeholder || '';
+  i.style.cssText = 'flex:1;padding:7px 8px;border:1px solid #ccc;border-radius:6px;font-size:14px;min-width:0;';
+  return i;
+}
+function gcBtn(label, primary) {
+  var b = gcEl('button', label);
+  b.style.cssText = 'padding:8px 14px;border-radius:6px;border:1px solid ' + (primary ? '#1a73e8' : '#ccc') + ';background:' + (primary ? '#1a73e8' : '#fff') + ';color:' + (primary ? '#fff' : '#222') + ';font-size:14px;cursor:pointer;';
+  return b;
+}
+function gcFieldRow(label, inputEl) {
+  var wrap = gcEl('div');
+  wrap.style.cssText = 'display:flex;align-items:center;gap:8px;margin-bottom:8px;';
+  var lab = gcEl('label', label);
+  lab.style.cssText = 'width:130px;flex-shrink:0;font-size:14px;';
+  wrap.appendChild(lab);
+  wrap.appendChild(inputEl);
+  return wrap;
+}
+function gcToday() {
+  var d = new Date();
+  function p(n) { return (n < 10 ? '0' : '') + n; }
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
 }
 
 var CALCS_C = [
@@ -1658,10 +2094,22 @@ var CALCS_C = [
       var steelKg = (wetCft / GC_CFT_PER_M3) * (thumb[el] || 50);
       var dia = GCn(inp.barDia) || 12;
       var kgPerM = dia * dia / 162;
+      var mr = gcMatRates(S);
+      var cR = gcUseRate(inp.cementRate, mr.cement);
+      var sR = gcUseRate(inp.sandRate, mr.sand);
+      var bR = gcUseRate(inp.bajriRate, mr.bajri);
+      var stR = gcUseRate(inp.steelRate, mr.sariaKg);
+      var usedNames = [];
+      if (cR.used) usedNames.push('Cement');
+      if (sR.used) usedNames.push('Sand');
+      if (bR.used) usedNames.push('Bajri');
+      if (stR.used) usedNames.push('Steel');
       var m = gcConcreteMaterials(wetCft, inp.mix, {
-        cement: inp.cementRate, sand: inp.sandRate, bajri: inp.bajriRate,
-        steel: inp.steelRate, steelKg: steelKg
+        cement: cR.rate, sand: sR.rate, bajri: bR.rate,
+        steel: stR.rate, steelKg: steelKg
       });
+      var note26 = 'Steel is a thumb-rule estimate (' + (thumb[el] || 50) + ' kg/m³ for ' + el + '); actual steel depends on the structural design.';
+      if (usedNames.length) note26 += ' Saved Material Rates used for: ' + usedNames.join(', ') + '. (Edit in #65 Material Rates.)';
       return {sections: [
         {title: 'Concrete', rows: [
           ['Wet Volume (cft)', GCfmt(wetCft) + ' cft'],
@@ -1681,7 +2129,7 @@ var CALCS_C = [
           ['Steel Cost', 'Rs ' + GCfmt(m.steelCost)],
           ['Total Cost', 'Rs ' + GCfmt(m.total)]
         ]}
-      ], note: 'Steel is a thumb-rule estimate (' + (thumb[el] || 50) + ' kg/m³ for ' + el + '); actual steel depends on the structural design.'};
+      ], note: note26};
     }
   },
   {
@@ -1718,7 +2166,8 @@ var CALCS_C = [
           var primerL = net / primerCov;
           var paintL = net * coats / cov;
           var waterL = paintL * 0.075; /* 5-10% water, midpoint 7.5% */
-          var paintCost = paintL * GCn(inp.em_paintRate);
+          var emR = gcUseRate(inp.em_paintRate, gcMatRates(S).paint);
+          var paintCost = paintL * emR.rate;
           var primerCost = primerL * GCn(inp.em_primerRate);
           var rows = [
             ['Wall Area', GCfmt(net) + ' sq ft'],
@@ -1732,6 +2181,7 @@ var CALCS_C = [
           ];
           var note = 'Standard: 1 primer + ' + coats + ' emulsion coats. Emulsion thins with WATER only (5-10%).';
           if (inp.em_thinner === 'Petrol / Thinner') note = '⚠️ WARNING: Petrol / thinner RUINS emulsion paint — use WATER only (5-10%) for emulsion. Petrol is only for oil-based enamel.';
+          if (emR.used) note += ' Saved Material Rates used for: Paint. (Edit in #65 Material Rates.)';
           return {sections: [{title: 'Emulsion', rows: rows}], note: note};
         }
       },
@@ -1759,8 +2209,11 @@ var CALCS_C = [
           var paintL = net * coats / cov;
           var ratio = inp.en_ratio === '4:1' ? 4 : 3;
           var thinnerL = paintL / ratio;
-          var paintCost = paintL * GCn(inp.en_paintRate);
+          var enR = gcUseRate(inp.en_paintRate, gcMatRates(S).paint);
+          var paintCost = paintL * enR.rate;
           var thinnerCost = thinnerL * GCn(inp.en_thinnerRate);
+          var enNote = 'Enamel is oil-based — thin with petrol / thinner only (' + ratio + ':1 paint:thinner).';
+          if (enR.used) enNote += ' Saved Material Rates used for: Paint. (Edit in #65 Material Rates.)';
           return {sections: [{title: 'Enamel', rows: [
             ['Surface Area', GCfmt(net) + ' sq ft'],
             ['Enamel Paint Needed', GCfmt(paintL) + ' litres'],
@@ -1769,7 +2222,7 @@ var CALCS_C = [
             ['Enamel Paint Cost', 'Rs ' + GCfmt(paintCost)],
             ['Thinner Cost', 'Rs ' + GCfmt(thinnerCost)],
             ['Enamel Total Cost', 'Rs ' + GCfmt(paintCost + thinnerCost)]
-          ]}], note: 'Enamel is oil-based — thin with petrol / thinner only (' + ratio + ':1 paint:thinner).'};
+          ]}], note: enNote};
         }
       }
     ],
@@ -1810,10 +2263,15 @@ var CALCS_C = [
       var wallNet = Math.max(0, GCn(inp.wallArea) - gcOpenings(inp, ''));
       var floorTiles = GCceil(floorArea / (tileSqft[inp.floorTile] || 4) * (1 + waste));
       var wallTiles = GCceil(wallNet / (tileSqft[inp.wallTile] || 2) * (1 + waste));
-      var floorCost = floorTiles * GCn(inp.floorTileRate);
-      var wallCost = wallTiles * GCn(inp.wallTileRate);
+      var mr29 = gcMatRates(S);
+      var fR = gcUseRate(inp.floorTileRate, mr29.tiles);
+      var wR = gcUseRate(inp.wallTileRate, mr29.tiles);
+      var floorCost = floorTiles * fR.rate;
+      var wallCost = wallTiles * wR.rate;
       var adhesiveBags = GCceil(floorArea / 60 + wallNet / 100);
       var adhesiveCost = adhesiveBags * GCn(inp.adhesiveRate);
+      var note29 = 'One 20 kg adhesive bag covers about 60 sq ft floor / 100 sq ft wall.';
+      if (fR.used || wR.used) note29 += ' Saved Material Rates used for: Tiles. (Edit in #65 Material Rates.)';
       return {sections: [
         {title: 'Floor Tiles', rows: [
           ['Floor Tiles Needed', GCint(floorTiles)],
@@ -1829,7 +2287,7 @@ var CALCS_C = [
           ['Adhesive Cost', 'Rs ' + GCfmt(adhesiveCost)],
           ['Total Cost', 'Rs ' + GCfmt(floorCost + wallCost + adhesiveCost)]
         ]}
-      ], note: 'One 20 kg adhesive bag covers about 60 sq ft floor / 100 sq ft wall.'};
+      ], note: note29};
     }
   },
   {
@@ -1942,12 +2400,15 @@ var CALCS_C = [
           var net = Math.max(0, gross - gcOpenings(inp, 'br_'));
           var per100 = inp.br_thickness === '9 in' ? 911 : 456;
           var bricks = GCceil(net / 100 * per100 * 1.05);
-          var cost = bricks * GCn(inp.br_rate);
+          var brR = gcUseRate(inp.br_rate, GCn(gcMatRates(S).bricks1000) / 1000);
+          var cost = bricks * brR.rate;
+          var brNote = 'Brick 9×4.5×3 in with 3/8 in joint; ' + per100 + ' per 100 sq ft + 5% wastage.';
+          if (brR.used) brNote += ' Saved Material Rates used for: Bricks. (Edit in #65 Material Rates.)';
           return {sections: [{title: 'Bricks', rows: [
             ['Brick Wall Area', GCfmt(net) + ' sq ft'],
             ['Bricks Needed', GCint(bricks)],
             ['Brick Cost', 'Rs ' + GCfmt(cost)]
-          ]}], note: 'Brick 9×4.5×3 in with 3/8 in joint; ' + per100 + ' per 100 sq ft + 5% wastage.'};
+          ]}], note: brNote};
         }
       },
       {
@@ -1967,12 +2428,15 @@ var CALCS_C = [
           var gross = GCn(inp.bl_wallLength) * GCn(inp.bl_wallHeight);
           var net = Math.max(0, gross - gcOpenings(inp, 'bl_'));
           var blocks = GCceil(net / 100 * 113 * 1.05);
-          var cost = blocks * GCn(inp.bl_rate);
+          var blR = gcUseRate(inp.bl_rate, gcMatRates(S).blocks);
+          var cost = blocks * blR.rate;
+          var blNote = 'Block face 16×8 in = 113 per 100 sq ft + 5% wastage (all sizes).';
+          if (blR.used) blNote += ' Saved Material Rates used for: Blocks. (Edit in #65 Material Rates.)';
           return {sections: [{title: 'Blocks', rows: [
             ['Block Wall Area', GCfmt(net) + ' sq ft'],
             ['Blocks Needed', GCint(blocks)],
             ['Block Cost', 'Rs ' + GCfmt(cost)]
-          ]}], note: 'Block face 16×8 in = 113 per 100 sq ft + 5% wastage (all sizes).'};
+          ]}], note: blNote};
         }
       }
     ],
@@ -2388,6 +2852,55 @@ var CALCS_C = [
         ['Status', 'Open the level screen — it uses your phone sensor.']
       ]}], note: 'Needs a phone with a motion sensor. If the sensor is unavailable, the screen shows a clear message.'};
     }
+  },
+  {
+    num: 62,
+    id: 'full-house-cost',
+    name: 'Full House Cost',
+    icon: '🏠',
+    group: 'C',
+    blurb: 'Total house construction cost in one calculation.',
+    fields: [
+      {key: 'coveredArea', label: 'Covered Area (sq ft)', type: 'number', placeholder: 'e.g. 1000', step: 'any'},
+      {key: 'type', label: 'Construction Type', type: 'select', options: ['Grey Structure', 'Grey + Finishing', 'Luxury Complete']},
+      {key: 'ratePerSqFt', label: 'Rate (Rs / sq ft) — leave empty for default', type: 'number', placeholder: 'e.g. 5000', step: 'any'}
+    ],
+    compute: function(inp, S) {
+      var type = inp.type || 'Grey Structure';
+      var defaults = {'Grey Structure': 3000, 'Grey + Finishing': 5000, 'Luxury Complete': 7500};
+      var rate = GCn(inp.ratePerSqFt) || defaults[type] || 3000;
+      var area = GCn(inp.coveredArea);
+      var total = area * rate;
+      var split = type === 'Grey + Finishing' ? [0.6, 0.4] : (type === 'Luxury Complete' ? [0.5, 0.5] : [1, 0]);
+      var structureCost = total * split[0];
+      var finishingCost = total * split[1];
+      return {sections: [{title: 'Full House Cost', rows: [
+        ['Covered Area', GCfmt(area) + ' sq ft'],
+        ['Construction Type', type],
+        ['Rate per Sq Ft', 'Rs ' + GCfmt(rate)],
+        ['Structure Cost', 'Rs ' + GCfmt(structureCost)],
+        ['Finishing Cost', 'Rs ' + GCfmt(finishingCost)],
+        ['Total Cost', 'Rs ' + GCfmt(total)]
+      ]}], note: 'Rates are Pakistan estimating defaults (editable) — actual cost varies by market, material and design. Structure/finishing split is a rough estimate.'};
+    }
+  },
+  {
+    num: 63,
+    id: 'hazri-attendance',
+    name: 'Mistri/Mazdoor Hazri',
+    icon: '👷',
+    group: 'C',
+    blurb: 'Daily attendance and wages record for mistri and mazdoor.',
+    custom: 'hazri'
+  },
+  {
+    num: 65,
+    id: 'material-rates',
+    name: 'Material Rates',
+    icon: '🧾',
+    group: 'C',
+    blurb: 'Your saved rates for cement, saria, sand, bajri, bricks and more.',
+    custom: 'material-rates'
   }
 ];
 
@@ -2494,6 +3007,271 @@ var CUSTOM_C = {
     } else {
       noSensor('This device or browser has no motion sensor. The digital level needs a phone with a tilt sensor.');
     }
+  },
+  'hazri': function(el, api) {
+    var KEY = 'grandcalc-hazri-v1';
+    var currentId = null; /* null = worker list, else detail view */
+    el.innerHTML = '';
+    var wrap = gcEl('div');
+    wrap.style.cssText = 'padding:12px;';
+    el.appendChild(wrap);
+    function toast(m) { if (api && api.toast) api.toast(m); }
+    function load() {
+      var d = gcLoadObj(KEY, null);
+      if (!d || !Array.isArray(d.workers)) return {workers: [], att: [], pays: []};
+      if (!Array.isArray(d.att)) d.att = [];
+      if (!Array.isArray(d.pays)) d.pays = [];
+      return d;
+    }
+    function save(d) { gcSaveObj(KEY, d); }
+    function totals(w, d) {
+      var att = d.att.filter(function(a) { return a.workerId === w.id; });
+      var pays = d.pays.filter(function(p) { return p.workerId === w.id; });
+      return gcHazriTotals(w, att, pays);
+    }
+    function render() {
+      wrap.innerHTML = '';
+      var d = load();
+      if (!currentId) renderList(d);
+      else {
+        var w = null;
+        d.workers.forEach(function(x) { if (x.id === currentId) w = x; });
+        if (!w) { currentId = null; renderList(d); return; }
+        renderDetail(d, w);
+      }
+    }
+    function renderList(d) {
+      var form = gcEl('div');
+      form.style.cssText = 'border:1px solid #ddd;border-radius:8px;padding:10px;margin-bottom:12px;';
+      var nameI = gcInput('text', 'Worker name, e.g. Ahmed');
+      var typeSel = document.createElement('select');
+      typeSel.style.cssText = 'flex:1;padding:7px 8px;border:1px solid #ccc;border-radius:6px;font-size:14px;min-width:0;';
+      ['Mistri', 'Mazdoor'].forEach(function(t) { var o = document.createElement('option'); o.value = t; o.textContent = t; typeSel.appendChild(o); });
+      var wageI = gcInput('number', 'Wage (Rs / day), e.g. 2500');
+      form.appendChild(gcFieldRow('Name', nameI));
+      form.appendChild(gcFieldRow('Type', typeSel));
+      form.appendChild(gcFieldRow('Wage / Day', wageI));
+      var addBtn = gcBtn('Add Worker', true);
+      addBtn.style.marginTop = '4px';
+      addBtn.onclick = function() {
+        var name = nameI.value.trim();
+        var wage = GCn(wageI.value);
+        if (!name || wage <= 0) { toast('Enter a name and a daily wage'); return; }
+        var dd = load();
+        dd.workers.push({id: gcUid(), name: name, type: typeSel.value, wage: wage});
+        save(dd);
+        nameI.value = ''; wageI.value = '';
+        toast('Worker added ✓');
+        render();
+      };
+      form.appendChild(addBtn);
+      wrap.appendChild(form);
+      var listEl = gcEl('div');
+      wrap.appendChild(listEl);
+      if (!d.workers.length) {
+        listEl.appendChild(gcEl('p', 'No workers yet. Add a mistri or mazdoor above.'));
+        return;
+      }
+      d.workers.forEach(function(w) {
+        var t = totals(w, d);
+        var card = gcEl('div');
+        card.style.cssText = 'border:1px solid #ddd;border-radius:8px;padding:10px;margin-bottom:8px;cursor:pointer;';
+        var head = gcEl('div');
+        head.style.cssText = 'display:flex;justify-content:space-between;align-items:center;';
+        var title = gcEl('div', w.name + ' (' + w.type + ')');
+        title.style.cssText = 'font-weight:700;font-size:15px;';
+        var del = gcBtn('✕', false);
+        del.style.cssText = 'padding:2px 9px;border-radius:6px;border:1px solid #ccc;background:#fff;font-size:14px;cursor:pointer;';
+        del.onclick = function(ev) {
+          ev.stopPropagation();
+          if (!window.confirm('Delete ' + w.name + ' and all their attendance and payments?')) return;
+          var dd = load();
+          dd.workers = dd.workers.filter(function(x) { return x.id !== w.id; });
+          dd.att = dd.att.filter(function(a) { return a.workerId !== w.id; });
+          dd.pays = dd.pays.filter(function(p) { return p.workerId !== w.id; });
+          save(dd);
+          toast('Worker deleted');
+          render();
+        };
+        head.appendChild(title);
+        head.appendChild(del);
+        card.appendChild(head);
+        card.appendChild(gcEl('div', 'Wage: Rs ' + GCfmt(GCn(w.wage)) + ' / day'));
+        card.appendChild(gcEl('div', 'Days: ' + GCfmt(t.days) + '   •   Due: Rs ' + GCfmt(t.due) + '   •   Paid: Rs ' + GCfmt(t.paid) + '   •   Balance: Rs ' + GCfmt(t.balance)));
+        card.onclick = function() { currentId = w.id; render(); };
+        listEl.appendChild(card);
+      });
+    }
+    function renderDetail(d, w) {
+      var t = totals(w, d);
+      var back = gcBtn('‹ Back', false);
+      back.onclick = function() { currentId = null; render(); };
+      wrap.appendChild(back);
+      var head = gcEl('div', w.name + ' (' + w.type + ')');
+      head.style.cssText = 'font-weight:700;font-size:17px;margin:12px 0 2px;';
+      wrap.appendChild(head);
+      wrap.appendChild(gcEl('div', 'Wage: Rs ' + GCfmt(GCn(w.wage)) + ' / day'));
+      var tot = gcEl('div', 'Days: ' + GCfmt(t.days) + '   •   Due: Rs ' + GCfmt(t.due) + '   •   Paid: Rs ' + GCfmt(t.paid) + '   •   Balance: Rs ' + GCfmt(t.balance));
+      tot.style.cssText = 'font-weight:700;margin:8px 0 12px;';
+      wrap.appendChild(tot);
+      /* Mark attendance */
+      var attForm = gcEl('div');
+      attForm.style.cssText = 'border:1px solid #ddd;border-radius:8px;padding:10px;margin-bottom:12px;';
+      attForm.appendChild(gcEl('div', 'Mark Attendance')).style.cssText = 'font-weight:700;margin-bottom:8px;';
+      var attDate = gcInput('date', '');
+      attDate.value = gcToday();
+      var attSel = document.createElement('select');
+      attSel.style.cssText = 'flex:1;padding:7px 8px;border:1px solid #ccc;border-radius:6px;font-size:14px;min-width:0;';
+      ['Present', 'Half Day', 'Absent'].forEach(function(s) { var o = document.createElement('option'); o.value = s; o.textContent = s; attSel.appendChild(o); });
+      var markBtn = gcBtn('Mark', true);
+      attForm.appendChild(gcFieldRow('Date', attDate));
+      attForm.appendChild(gcFieldRow('Status', attSel));
+      markBtn.onclick = function() {
+        var date = attDate.value;
+        if (!date) { toast('Pick a date'); return; }
+        var dd = load();
+        var found = null;
+        dd.att.forEach(function(a) { if (a.workerId === w.id && a.date === date) found = a; });
+        if (found) { found.status = attSel.value; toast('Attendance updated ✓'); }
+        else { dd.att.push({id: gcUid(), workerId: w.id, date: date, status: attSel.value}); toast('Attendance marked ✓'); }
+        save(dd);
+        render();
+      };
+      attForm.appendChild(markBtn);
+      wrap.appendChild(attForm);
+      /* Attendance list */
+      var attList = d.att.filter(function(a) { return a.workerId === w.id; }).sort(function(a, b) { return (b.date < a.date ? -1 : (b.date > a.date ? 1 : 0)); });
+      wrap.appendChild(gcEl('div', 'Attendance')).style.cssText = 'font-weight:700;margin-bottom:6px;';
+      if (!attList.length) wrap.appendChild(gcEl('p', 'No attendance marked yet.'));
+      attList.forEach(function(a) {
+        var row = gcEl('div');
+        row.style.cssText = 'display:flex;justify-content:space-between;align-items:center;border:1px solid #eee;border-radius:6px;padding:7px 10px;margin-bottom:6px;';
+        row.appendChild(gcEl('div', a.date + ' — ' + a.status));
+        var del = gcBtn('✕', false);
+        del.style.cssText = 'padding:2px 9px;border-radius:6px;border:1px solid #ccc;background:#fff;font-size:14px;cursor:pointer;';
+        del.onclick = function() {
+          if (!window.confirm('Delete this attendance entry?')) return;
+          var dd = load();
+          dd.att = dd.att.filter(function(x) { return x.id !== a.id; });
+          save(dd);
+          toast('Attendance deleted');
+          render();
+        };
+        row.appendChild(del);
+        wrap.appendChild(row);
+      });
+      /* Add payment */
+      var payForm = gcEl('div');
+      payForm.style.cssText = 'border:1px solid #ddd;border-radius:8px;padding:10px;margin:12px 0;';
+      payForm.appendChild(gcEl('div', 'Add Payment')).style.cssText = 'font-weight:700;margin-bottom:8px;';
+      var payDate = gcInput('date', '');
+      payDate.value = gcToday();
+      var payAmt = gcInput('number', 'Amount (Rs), e.g. 5000');
+      var payBtn = gcBtn('Add Payment', true);
+      payForm.appendChild(gcFieldRow('Date', payDate));
+      payForm.appendChild(gcFieldRow('Amount', payAmt));
+      payBtn.onclick = function() {
+        var date = payDate.value;
+        var amt = GCn(payAmt.value);
+        if (!date || amt <= 0) { toast('Enter a date and an amount'); return; }
+        var dd = load();
+        dd.pays.push({id: gcUid(), workerId: w.id, date: date, amount: amt});
+        save(dd);
+        toast('Payment added ✓');
+        render();
+      };
+      payForm.appendChild(payBtn);
+      wrap.appendChild(payForm);
+      /* Payments list */
+      var payList = d.pays.filter(function(p) { return p.workerId === w.id; }).sort(function(a, b) { return (b.date < a.date ? -1 : (b.date > a.date ? 1 : 0)); });
+      wrap.appendChild(gcEl('div', 'Payments')).style.cssText = 'font-weight:700;margin-bottom:6px;';
+      if (!payList.length) wrap.appendChild(gcEl('p', 'No payments yet.'));
+      payList.forEach(function(p) {
+        var row = gcEl('div');
+        row.style.cssText = 'display:flex;justify-content:space-between;align-items:center;border:1px solid #eee;border-radius:6px;padding:7px 10px;margin-bottom:6px;';
+        row.appendChild(gcEl('div', p.date + ' — Rs ' + GCfmt(GCn(p.amount))));
+        var del = gcBtn('✕', false);
+        del.style.cssText = 'padding:2px 9px;border-radius:6px;border:1px solid #ccc;background:#fff;font-size:14px;cursor:pointer;';
+        del.onclick = function() {
+          if (!window.confirm('Delete this payment?')) return;
+          var dd = load();
+          dd.pays = dd.pays.filter(function(x) { return x.id !== p.id; });
+          save(dd);
+          toast('Payment deleted');
+          render();
+        };
+        row.appendChild(del);
+        wrap.appendChild(row);
+      });
+    }
+    render();
+  },
+  'material-rates': function(el, api) {
+    var KEY = 'grandcalc-material-rates-v1';
+    el.innerHTML = '';
+    var wrap = gcEl('div');
+    wrap.style.cssText = 'padding:12px;';
+    el.appendChild(wrap);
+    function toast(m) { if (api && api.toast) api.toast(m); }
+    function load() {
+      var saved = gcLoadObj(KEY, null) || {};
+      var out = {};
+      Object.keys(GC_MAT_DEFAULTS).forEach(function(k) { out[k] = GCn(saved[k]) > 0 ? GCn(saved[k]) : GC_MAT_DEFAULTS[k]; });
+      return out;
+    }
+    var FIELDS = [
+      ['cement', 'Cement (Rs / 50 kg bag)'],
+      ['sariaKg', 'Saria / Steel (Rs / kg)'],
+      ['sariaTon', 'Saria / Steel (Rs / ton)'],
+      ['sand', 'Sand / Rait (Rs / cft)'],
+      ['bajri', 'Bajri / Crush (Rs / cft)'],
+      ['bricks1000', 'Bricks (Rs / 1,000)'],
+      ['blocks', 'Blocks (Rs / piece)'],
+      ['tiles', 'Tiles (Rs / tile)'],
+      ['paint', 'Paint (Rs / litre)']
+    ];
+    var inputs = {};
+    var form = gcEl('div');
+    form.style.cssText = 'border:1px solid #ddd;border-radius:8px;padding:10px;margin-bottom:12px;';
+    var vals = load();
+    FIELDS.forEach(function(f) {
+      var inp = gcInput('number', '');
+      inp.value = vals[f[0]];
+      inputs[f[0]] = inp;
+      form.appendChild(gcFieldRow(f[1], inp));
+    });
+    inputs.sariaKg.addEventListener('input', function() {
+      var kg = GCn(inputs.sariaKg.value);
+      if (kg > 0) inputs.sariaTon.value = GCround(kg * 1000, 2);
+    });
+    inputs.sariaTon.addEventListener('input', function() {
+      var ton = GCn(inputs.sariaTon.value);
+      if (ton > 0) inputs.sariaKg.value = GCround(ton / 1000, 2);
+    });
+    var btnRow = gcEl('div');
+    btnRow.style.cssText = 'display:flex;gap:8px;margin-top:8px;';
+    var saveBtn = gcBtn('Save Rates', true);
+    var resetBtn = gcBtn('Reset to Defaults', false);
+    saveBtn.onclick = function() {
+      var out = {};
+      FIELDS.forEach(function(f) { out[f[0]] = GCn(inputs[f[0]].value); });
+      gcSaveObj(KEY, out);
+      toast('Material rates saved ✓');
+    };
+    resetBtn.onclick = function() {
+      FIELDS.forEach(function(f) { inputs[f[0]].value = GC_MAT_DEFAULTS[f[0]]; });
+      var out = {};
+      FIELDS.forEach(function(f) { out[f[0]] = GC_MAT_DEFAULTS[f[0]]; });
+      gcSaveObj(KEY, out);
+      toast('Rates reset to defaults');
+    };
+    btnRow.appendChild(saveBtn);
+    btnRow.appendChild(resetBtn);
+    form.appendChild(btnRow);
+    wrap.appendChild(form);
+    var note = gcEl('p', 'These rates are used by the Concrete, Paint, Tiles and Brick calculators when their own rate field is left empty. Update them when market rates change.');
+    note.style.cssText = 'color:#666;font-size:13px;';
+    wrap.appendChild(note);
   }
 };
 
@@ -2514,7 +3292,15 @@ var TESTS_C = [
   {calc: 'electrical-materials-calculator', name: '3 rooms, 6 lights, 3 fans, 6 sockets, 1 AC 1.5T, 1 geyser, 1 HP pump', input: {rooms: 3, lights: 6, fans: 3, sockets: 6, ac15: 1, ac2: 0, geyser: 1, pumpHp: 1, wireRate: 60, pipeRate: 25}, settings: {marla: 272.25}, expect: {'Total Load': '6.21 kW', 'Total Current (230 V)': '27.00 A', 'Main DB Feed': '7/36 (4 mm²) — 35 A std, 30.45 A derated', 'Recommended Main Breaker': '30 A', 'Wire Needed': '485.00 ft', 'Pipe Needed': '243.00 ft', 'Total Cost': 'Rs 35,175.00'}},
   {calc: 'water-pump-motor-calculator', name: 'Level 100 ft, tank 30 ft, 40 LPM', input: {waterLevel: 100, tankHeight: 30, flow: 40, boreDepth: 200, boreDia: 4, motorRate: 15000, pipeRate: 120, wireRate: 80}, settings: {marla: 272.25}, expect: {'Total Head': '44.58 m', 'Calculated HP': '1.17 HP', 'Recommended Motor': '1.50 HP', 'Head Guide (~40 LPM)': '1.5 HP', 'Total Cost': 'Rs 48,500.00'}},
   {calc: 'false-ceiling-calculator', name: '100 sq ft, 2x2 panels @300, channel @80', input: {area: 100, panelSize: '2×2 ft', panelRate: 300, channelRate: 80}, settings: {marla: 272.25}, expect: {'Panels Needed': '27', 'Channels Needed': '35.00 ft', 'Total Cost': 'Rs 10,900.00'}},
-  {calc: 'septic-tank-calculator', name: '8 people, 5 ft deep, 4 ft wide', input: {people: 8, depth: 5, width: 4}, settings: {marla: 272.25}, expect: {'Tank Volume (litres)': '2,000.00 litres', 'Tank Length': '3.53 ft'}}
+  {calc: 'septic-tank-calculator', name: '8 people, 5 ft deep, 4 ft wide', input: {people: 8, depth: 5, width: 4}, settings: {marla: 272.25}, expect: {'Tank Volume (litres)': '2,000.00 litres', 'Tank Length': '3.53 ft'}},
+  {calc: 'full-house-cost', name: 'Grey Structure 1000 sq ft @3000', input: {coveredArea: 1000, type: 'Grey Structure', ratePerSqFt: 3000}, settings: {marla: 272.25}, expect: {'Total Cost': 'Rs 3,000,000.00', 'Structure Cost': 'Rs 3,000,000.00', 'Finishing Cost': 'Rs 0.00'}},
+  {calc: 'full-house-cost', name: 'Grey + Finishing 1000 sq ft @5000', input: {coveredArea: 1000, type: 'Grey + Finishing', ratePerSqFt: 5000}, settings: {marla: 272.25}, expect: {'Total Cost': 'Rs 5,000,000.00', 'Structure Cost': 'Rs 3,000,000.00', 'Finishing Cost': 'Rs 2,000,000.00'}},
+  {calc: 'full-house-cost', name: 'Luxury Complete 1000 sq ft @7500', input: {coveredArea: 1000, type: 'Luxury Complete', ratePerSqFt: 7500}, settings: {marla: 272.25}, expect: {'Total Cost': 'Rs 7,500,000.00', 'Structure Cost': 'Rs 3,750,000.00', 'Finishing Cost': 'Rs 3,750,000.00'}},
+  {calc: 'full-house-cost', name: 'Grey Structure 1000 sq ft, no rate (default 3000)', input: {coveredArea: 1000, type: 'Grey Structure'}, settings: {marla: 272.25}, expect: {'Total Cost': 'Rs 3,000,000.00', 'Rate per Sq Ft': 'Rs 3,000.00'}},
+  {calc: 'concrete-calculator', name: 'WIRING Lintel 10x1x1 M15, no rates, saved matRates', input: {element: 'Lintel', length: 10, width: 1, thickness: 1, mix: 'M15 (1:2:4)', barDia: '12'}, settings: {marla: 272.25, matRates: {cement: 1200, sand: 80, bajri: 120, sariaKg: 300}}, expect: {'Cement Bags': '1.80 bags', 'Steel (12 mm, 0.89 kg/m)': '14.16 kg', 'Cement Cost': 'Rs 2,154.34'}},
+  {calc: 'tiles-calculator', name: 'WIRING floor 100 24x24, wall 50 12x24, no rates, saved tiles 200', input: {floorArea: 100, floorTile: '24×24 in', wallArea: 50, wallTile: '12×24 in', doors: 1, doorArea: 21, windows: 0, winArea: 12, pattern: 'Straight (10% wastage)'}, settings: {marla: 272.25, matRates: {tiles: 200}}, expect: {'Floor Tile Cost': 'Rs 5,600.00', 'Wall Tile Cost': 'Rs 3,200.00'}},
+  {calc: 'brick-block-calculator', name: 'WIRING 10x10 walls, no rates, saved bricks 15000/1000, blocks 120', input: {br_wallLength: 10, br_wallHeight: 10, br_thickness: '4.5 in', br_doors: 0, br_doorArea: 21, br_windows: 0, br_winArea: 12, bl_wallLength: 10, bl_wallHeight: 10, bl_size: '16×8×8 in', bl_doors: 0, bl_doorArea: 21, bl_windows: 0, bl_winArea: 12}, settings: {marla: 272.25, matRates: {bricks1000: 15000, blocks: 120}}, expect: {'Brick Cost': 'Rs 7,185.00', 'Block Cost': 'Rs 14,280.00'}},
+  {calc: 'paint-calculator', name: 'WIRING emulsion 10x10, 1 door 21, 1 window 12, 2 coats @120, no paint rate, saved paint 800', input: {em_wallLength: 10, em_wallHeight: 10, em_doors: 1, em_doorArea: 21, em_windows: 1, em_winArea: 12, em_coats: 2, em_coverage: 120, em_primerCoverage: 110, em_thinner: 'Water', em_primerRate: 600, en_wallLength: 0, en_wallHeight: 0, en_doors: 0, en_doorArea: 21, en_windows: 0, en_winArea: 12, en_coats: 2, en_coverage: 140, en_ratio: '3:1', en_thinnerRate: 400}, settings: {marla: 272.25, matRates: {paint: 800}}, expect: {'Emulsion Paint Cost': 'Rs 893.33'}}
 ];
 
 if (typeof module !== 'undefined' && module.exports) { module.exports = {calcs: CALCS_C, tests: TESTS_C, custom: CUSTOM_C}; }
@@ -3696,7 +4482,7 @@ if (typeof module !== 'undefined' && module.exports) { module.exports = {calcs: 
 
 </script>
 <script>
-/* GrandCalc v1.0 — shell. Navigation, generic calculator renderer, history,
+/* GrandCalc v1.1 — shell. Navigation, generic calculator renderer, history,
    saved plots, settings, lock (PIN + standalone fingerprint), share/PDF. */
 (function () {
   'use strict';
@@ -3704,6 +4490,7 @@ if (typeof module !== 'undefined' && module.exports) { module.exports = {calcs: 
   var LS_HIST = 'grandcalc-history-v1';
   var LS_PLOTS = 'grandcalc-plots-v1';
   var LS_RATES = 'grandcalc-rates-v1';
+  var LS_MATRATES = 'grandcalc-material-rates-v1'; /* #65 Material Rates (v1.1) */
   var LS_PIN = 'grandcalc-lock-pin-v1';
   var LS_FP = 'grandcalc-lock-fp-v1';
 
@@ -3942,11 +4729,15 @@ if (typeof module !== 'undefined' && module.exports) { module.exports = {calcs: 
     return calc.fields || [];
   }
   function computeFor(calc) {
+    /* matRates: saved #65 Material Rates (null when never saved) — the
+       construction cost calculators (#26/#28/#29/#31) use them only when
+       their own rate field is left empty. */
+    var s = {marla: settings.marla, currency: settings.currency, matRates: lsGet(LS_MATRATES, null)};
     if (calc.tabs) {
       var t = calc.tabs.filter(function (x) { return x.id === curTab; })[0] || calc.tabs[0];
-      return t.compute(curInputs, {marla: settings.marla, currency: settings.currency});
+      return t.compute(curInputs, s);
     }
-    return calc.compute(curInputs, {marla: settings.marla, currency: settings.currency});
+    return calc.compute(curInputs, s);
   }
   function renderResult(out) {
     var box = $('calcResult');
@@ -4237,7 +5028,7 @@ if (typeof module !== 'undefined' && module.exports) { module.exports = {calcs: 
     lsSet(LS_HIST, []); toast('History cleared ✓'); renderHistoryTab();
   });
   $('btnOpenBackup').addEventListener('click', function () { location.hash = '#/calc/backup-lock'; });
-  $('btnAbout').addEventListener('click', function () { toast('GrandCalc v1.0 — 47 calculators. Data stays on your device.'); });
+  $('btnAbout').addEventListener('click', function () { toast('GrandCalc v1.1 — 52 calculators. Data stays on your device.'); });
 
   /* ---------- boot ---------- */
   route();
