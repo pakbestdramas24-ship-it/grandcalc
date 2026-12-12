@@ -414,12 +414,12 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 :root{
   --bg:#0b1220; --bg2:#0f1830; --card:#141f38; --card2:#182642;
   --text:#e8ecf3; --muted:#94a3b8; --line:#22304d;
-  --gold:#f2b234; --gold-t:#1a1405; --blue:#60a5fa; --green:#34d399; --red:#e63946;
+  --gold:#f2b234; --gold-t:#1a1405; --blue:#60a5fa; --green:#34d399; --red:#e63946; --diagram-label:#fbbf24;
   --radius:12px;
 }
 html[data-theme="light"]{
   --bg:#f2f4f8; --bg2:#ffffff; --card:#ffffff; --card2:#eef1f6;
-  --text:#101828; --muted:#5b6b82; --line:#d8dee8;
+  --text:#101828; --muted:#5b6b82; --line:#d8dee8; --diagram-label:#92400e;
 }
 *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
 html,body{margin:0;padding:0;}
@@ -453,10 +453,6 @@ main{padding:8px 12px 64px; max-width:640px; margin:0 auto;}
 .view.on{display:block;}
 h1.page{font-size:18px;margin:4px 2px 10px;}
 h2.sec{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin:10px 2px 6px;}
-.back-btn{
-  background:none;border:none;color:var(--blue);font-size:14px;
-  padding:2px 0 8px; display:inline-flex; gap:4px; align-items:center;
-}
 
 /* Search — hidden until the header search icon opens it (v2.1) */
 .searchbox{display:none; margin:2px 0 10px; position:relative;}
@@ -527,9 +523,10 @@ h2.sec{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing
 /* Calc header row (title/blurb left, shape diagram right) */
 .calc-head{display:flex; gap:12px; align-items:flex-start;}
 .calc-head .calc-head-text{flex:1; min-width:0;}
-/* Shape diagram (#7) — inline SVG, gold on dark navy */
-.shape-diagram{flex:none; width:118px; background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:6px; margin-top:2px;}
+/* Diagrams — larger, colorful 3D inline SVG (v5.9). */
+.shape-diagram{flex:none; width:min(152px,42vw); background:linear-gradient(145deg,rgba(14,165,233,.20),rgba(168,85,247,.16) 48%,rgba(249,115,22,.20)),var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:7px; margin-top:2px; box-shadow:0 5px 16px rgba(0,0,0,.14);}
 .shape-diagram svg{display:block; width:100%; height:auto;}
+.shape-diagram text{fill:var(--diagram-label) !important;}
 .shape-diagram[hidden]{display:none;}
 .fld label{display:block; font-size:12.5px; font-weight:600; color:var(--muted); margin:0 2px 5px;}
 .fld label .req{color:var(--red);}
@@ -788,13 +785,13 @@ h2.sec{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing
     <input class="lk-input" id="lockConfPin" type="password" inputmode="numeric" maxlength="4" placeholder="Confirm new PIN" autocomplete="off">
     <p class="lk-msg" id="lockForgotMsg"></p>
     <button class="btn primary" id="lockResetPinBtn" type="button">Reset PIN &amp; Unlock</button>
-    <button class="lk-link" id="lockForgotBack" type="button">← Back to PIN</button>
+    <button class="lk-link" id="lockForgotBack" type="button">Use PIN</button>
   </div>
 </div>
 
 <header class="app-head">
   <img class="logo" src="data:image/webp;base64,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" alt="GrandCalc logo">
-  <div class="ttl"><b>Grand<span>Calc</span></b><small><span data-i18n="Land • Construction • Daily">Land • Construction • Daily</span> • v5.8</small></div>
+  <div class="ttl"><b>Grand<span>Calc</span></b><small><span data-i18n="Land • Construction • Daily">Land • Construction • Daily</span> • v5.9</small></div>
   <button class="icon-btn" type="button" id="btnSearchToggle" aria-label="Search">🔍</button>
   <button class="icon-btn" type="button" data-goto="#/settings" aria-label="Settings">⚙️</button>
 </header>
@@ -808,21 +805,19 @@ h2.sec{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing
       <div class="chips" id="mostUsedRow"></div>
       <h2 class="sec" data-i18n="Categories">Categories</h2>
       <div class="cat-grid" id="catGrid"></div>
-      <p class="small" style="text-align:center;margin-top:8px;"><span data-i18n="49 calculators">49 calculators</span> • <span data-i18n="Data stays on your device">Data stays on your device</span> • v5.8</p>
+      <p class="small" style="text-align:center;margin-top:8px;"><span data-i18n="49 calculators">49 calculators</span> • <span data-i18n="Data stays on your device">Data stays on your device</span> • v5.9</p>
     </div>
     <div class="calc-list" id="searchResults" style="margin-top:4px;"></div>
   </section>
 
   <!-- GROUP LIST -->
   <section class="view" id="view-group">
-    <button class="back-btn" id="btnBackGroup" type="button">‹ <span data-i18n="Back">Back</span></button>
     <h1 class="page" id="groupTitle"></h1>
     <div class="calc-list" id="groupList"></div>
   </section>
 
   <!-- CALCULATOR -->
   <section class="view" id="view-calc">
-    <button class="back-btn" id="btnBackCalc" type="button">‹ <span data-i18n="Back">Back</span></button>
     <div class="calc-head">
       <div class="calc-head-text">
         <h1 class="page" id="calcTitle"></h1>
@@ -854,16 +849,15 @@ h2.sec{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing
     </div>
     <div class="setrow"><div class="sl"><b data-i18n="🔐 Backup &amp; Lock">🔐 Backup &amp; Lock</b><span data-i18n="Backup your data, set a PIN or fingerprint lock.">Backup your data, set a PIN or fingerprint lock.</span><span id="lockStatusLine" style="font-size:11px;color:var(--muted);margin-left:6px;"></span></div><button class="btn" id="btnOpenBackup" type="button" data-i18n="Open">Open</button></div>
     <div class="setrow"><div class="sl"><b data-i18n="🗑️ Reset All Data">🗑️ Reset All Data</b><span data-i18n="Delete all plots, rates, saved PDFs and lock settings.">Delete all plots, rates, saved PDFs and lock settings.</span></div><button class="btn danger" id="btnResetAll" type="button" data-i18n="Reset">Reset</button></div>
-    <div class="setrow"><div class="sl"><b data-i18n="ℹ️ About GrandCalc">ℹ️ About GrandCalc</b><span>Version 5.8 • <span data-i18n="49 calculators • Data stays on your device.">49 calculators • Data stays on your device.</span></span></div><button class="btn" id="btnAbout" type="button" data-i18n="About">About</button></div>
-    <p class="small" style="text-align:center;margin-top:16px;">GrandCalc v5.8 • <span data-i18n="Land, Construction &amp; Daily Calculators">Land, Construction &amp; Daily Calculators</span></p>
+    <div class="setrow"><div class="sl"><b data-i18n="ℹ️ About GrandCalc">ℹ️ About GrandCalc</b><span>Version 5.9 • <span data-i18n="49 calculators • Data stays on your device.">49 calculators • Data stays on your device.</span></span></div><button class="btn" id="btnAbout" type="button" data-i18n="About">About</button></div>
+    <p class="small" style="text-align:center;margin-top:16px;">GrandCalc v5.9 • <span data-i18n="Land, Construction &amp; Daily Calculators">Land, Construction &amp; Daily Calculators</span></p>
   </section>
 
   <!-- ABOUT -->
   <section class="view" id="view-about">
-    <button class="back-btn" id="btnBackAbout" type="button">‹ <span data-i18n="Back">Back</span></button>
     <div style="text-align:center;margin:8px 0 4px;"><img id="aboutLogo" class="logo" style="width:96px;height:96px;" alt="GrandCalc logo"></div>
     <h1 class="page" style="text-align:center;">GrandCalc</h1>
-    <p class="small" style="text-align:center;margin:-6px 0 14px;">Version 5.8 • <span data-i18n="49 calculators">49 calculators</span></p>
+    <p class="small" style="text-align:center;margin:-6px 0 14px;">Version 5.9 • <span data-i18n="49 calculators">49 calculators</span></p>
     <p style="margin:0 2px 12px;" data-i18n="GrandCalc is a land, construction and daily-life calculator app. Measure land in Marla, Kanal, Bigha, Acre and Murabba, price plots, plan construction, and do everyday calculations — all in one place, on your own device.">GrandCalc is a land, construction and daily-life calculator app. Measure land in Marla, Kanal, Bigha, Acre and Murabba, price plots, plan construction, and do everyday calculations — all in one place, on your own device.</p>
     <div class="setrow"><div class="sl"><b data-i18n="📐 Land &amp; Area">📐 Land &amp; Area</b><span data-i18n="Unit Conversion, Shape, GPS Area, Crop and more.">Unit Conversion, Shape, GPS Area, Crop and more.</span></div><b>6</b></div>
     <div class="setrow"><div class="sl"><b data-i18n="💰 Price, Plots &amp; Money">💰 Price, Plots &amp; Money</b><span data-i18n="Price, Plot Record, Currency, Loan, Zakat, Tax.">Price, Plot Record, Currency, Loan, Zakat, Tax.</span></div><b>10</b></div>
@@ -984,6 +978,179 @@ function GClandFromSqft(sqft, unit, marla) {
     default: return sqft;
   }
 }
+/* v5.9: phone/browser Back is the only screen-level way back.
+   Screens use hash history. Temporary layers (dropdown, dialog, search,
+   worker detail, lock recovery) push one same-hash history entry, so Back
+   closes the layer first instead of leaving the screen underneath. Closing
+   a layer with its own control consumes that entry. */
+var GC_overlayStack = [];
+var GC_pendingOverlayOpens = [];
+var GC_overlaySeq = 0;
+var GC_suppressPops = 0;
+var GC_pendingRoute = null;
+var GC_lastOwnCloseAt = 0;
+var GC_lastOwnCloseDistance = 1;
+var GC_pendingRouteDistance = 0;
+var GC_pendingCloseRoute = null;
+var GC_recoveringRoute = null;
+function GC_openOverlay(id, closeFn) {
+  for (var i = 0; i < GC_overlayStack.length; i++) {
+    if (GC_overlayStack[i].id === id) {
+      GC_overlayStack[i].close = closeFn;
+      GC_overlayStack[i].route = location.hash || '#/home';
+      return GC_overlayStack[i].seq;
+    }
+  }
+  for (var j = 0; j < GC_pendingOverlayOpens.length; j++) {
+    if (GC_pendingOverlayOpens[j].id === id) {
+      GC_pendingOverlayOpens[j].close = closeFn;
+      GC_pendingOverlayOpens[j].route = location.hash || '#/home';
+      return 0;
+    }
+  }
+  var route = location.hash || '#/home';
+  /* If the previous layer's own-close history traversal has not landed yet,
+     wait for it before pushing this layer. Pushing immediately would let
+     that queued traversal land underneath the new layer and then leave the
+     screen when Back is pressed (dropdown -> confirm dialog). */
+  if (GC_suppressPops > 0) {
+    GC_pendingOverlayOpens.push({id: id, route: route, close: closeFn});
+    return 0;
+  }
+  var seq = ++GC_overlaySeq;
+  GC_overlayStack.push({id: id, seq: seq, route: route, close: closeFn});
+  try { history.pushState({gcOverlay: id, gcOverlaySeq: seq, gcRoute: route}, '', location.href); } catch (e) {}
+  return seq;
+}
+function GC_flushPendingOverlays() {
+  if (GC_suppressPops > 0) return;
+  var pending = GC_pendingOverlayOpens;
+  GC_pendingOverlayOpens = [];
+  pending.forEach(function (entry) {
+    if ((location.hash || '#/home') === entry.route) GC_openOverlay(entry.id, entry.close);
+    else if (entry.close) entry.close();
+  });
+}
+function GC_closeOverlay(id, consume) {
+  for (var p = GC_pendingOverlayOpens.length - 1; p >= 0; p--) {
+    if (GC_pendingOverlayOpens[p].id === id) {
+      GC_pendingOverlayOpens.splice(p, 1);
+      return true;
+    }
+  }
+  for (var i = GC_overlayStack.length - 1; i >= 0; i--) {
+    if (GC_overlayStack[i].id !== id) continue;
+    var entry = GC_overlayStack[i];
+    var isTop = i === GC_overlayStack.length - 1;
+    GC_overlayStack.splice(i, 1);
+    if (entry.close) entry.close();
+    if (consume !== false && isTop && history.state && history.state.gcOverlaySeq === entry.seq) {
+      GC_suppressPops++;
+      GC_lastOwnCloseAt = Date.now();
+      GC_lastOwnCloseDistance = 1;
+      GC_pendingCloseRoute = entry.route;
+      history.back();
+    }
+    return true;
+  }
+  return false;
+}
+function GC_closeOverlays(ids) {
+  GC_pendingOverlayOpens = GC_pendingOverlayOpens.filter(function (e) { return ids.indexOf(e.id) === -1; });
+  var entries = [];
+  ids.forEach(function (id) {
+    for (var i = 0; i < GC_overlayStack.length; i++) {
+      if (GC_overlayStack[i].id === id) entries.push(GC_overlayStack[i]);
+    }
+  });
+  if (!entries.length) return false;
+  var top = GC_overlayStack[GC_overlayStack.length - 1];
+  var consume = entries.indexOf(top) !== -1 && history.state && history.state.gcOverlaySeq === top.seq;
+  GC_overlayStack = GC_overlayStack.filter(function (e) { return entries.indexOf(e) === -1; });
+  entries.slice().reverse().forEach(function (e) { if (e.close) e.close(); });
+  if (consume) {
+    GC_suppressPops += entries.length;
+    GC_lastOwnCloseAt = Date.now();
+    GC_lastOwnCloseDistance = entries.length;
+    GC_pendingCloseRoute = entries[0].route;
+    history.go(-entries.length);
+  }
+  return true;
+}
+function GC_closeOverlaysForRoute(route) {
+  var pending = GC_pendingOverlayOpens;
+  GC_pendingOverlayOpens = [];
+  pending.forEach(function (entry) {
+    if (entry.route === route) GC_pendingOverlayOpens.push(entry);
+    else if (entry.close) entry.close();
+  });
+  while (GC_overlayStack.length && GC_overlayStack[GC_overlayStack.length - 1].route !== route) {
+    var entry = GC_overlayStack.pop();
+    if (entry.close) entry.close();
+  }
+}
+window.addEventListener('hashchange', function (e) {
+  /* A route chosen immediately after a layer's own close can be overtaken
+     by that layer's queued history traversal; remember it and re-apply it
+     when the traversal lands. The intended hashchange may also arrive
+     after the traversal, in which case its old/new URLs identify it. */
+  function hashOf(url) {
+    var i = String(url || '').indexOf('#');
+    return i === -1 ? '#/home' : String(url).slice(i);
+  }
+  var newHash = hashOf(e.newURL), oldHash = hashOf(e.oldURL);
+  if (GC_suppressPops > 0 && !GC_recoveringRoute) {
+    GC_pendingRoute = newHash;
+    GC_pendingRouteDistance = GC_suppressPops + 1;
+  } else if (GC_lastOwnCloseAt && Date.now() - GC_lastOwnCloseAt < 1000 &&
+           newHash !== (location.hash || '#/home') && oldHash === (location.hash || '#/home')) {
+    GC_lastOwnCloseAt = 0;
+    GC_recoveringRoute = newHash;
+    GC_suppressPops++;
+    history.go(1);
+  }
+});
+window.addEventListener('popstate', function (e) {
+  var hash = location.hash || '#/home';
+  if (GC_suppressPops > 0) {
+    /* A hash assignment made while the own-close traversal is queued can
+       fire its own popstate first; that is not the traversal landing. */
+    if (!GC_recoveringRoute && GC_pendingCloseRoute && hash !== GC_pendingCloseRoute) {
+      GC_pendingRoute = hash;
+      return;
+    }
+    GC_suppressPops--;
+    if (GC_suppressPops > 0) return;
+    GC_pendingCloseRoute = null;
+    if (GC_recoveringRoute) {
+      if (hash !== GC_recoveringRoute) {
+        GC_suppressPops++;
+        history.go(1);
+      } else {
+        GC_recoveringRoute = null;
+        GC_pendingRoute = null;
+        GC_flushPendingOverlays();
+      }
+      return;
+    }
+    var route = GC_pendingRoute;
+    GC_pendingRoute = null;
+    GC_pendingRouteDistance = 0;
+    if (route && hash !== route) {
+      GC_recoveringRoute = route;
+      GC_suppressPops++;
+      history.go(1);
+    } else {
+      GC_flushPendingOverlays();
+    }
+    return;
+  }
+  var top = GC_overlayStack[GC_overlayStack.length - 1];
+  if (top && !(e.state && e.state.gcOverlaySeq === top.seq)) {
+    GC_overlayStack.pop();
+    if (top.close) top.close();
+  }
+});
 /* Custom confirm dialog (replaces native confirm(), which shows the site
    domain above the message). Shows ONLY the message + Cancel / OK.
    Returns a Promise<boolean>: true on OK, false on Cancel, backdrop tap or Escape. */
@@ -994,8 +1161,9 @@ function GCconfirm(msg) {
     var okBtn = document.getElementById('gcConfirmOk');
     var cancelBtn = document.getElementById('gcConfirmCancel');
     var done = false;
-    function close(val) {
+    function close(val, consume) {
       if (done) return; done = true;
+      GC_closeOverlay('confirm', consume);
       modal.classList.remove('on');
       okBtn.removeEventListener('click', onOk);
       cancelBtn.removeEventListener('click', onCancel);
@@ -1013,6 +1181,7 @@ function GCconfirm(msg) {
     modal.addEventListener('click', onBg);
     document.addEventListener('keydown', onKey);
     modal.classList.add('on');
+    GC_openOverlay('confirm', function () { close(false, false); });
   });
 }
 if (typeof module !== 'undefined' && module.exports) {
@@ -1189,74 +1358,99 @@ function _shapeCompute(inp, S) {
   ]}], note: 'Marla size used: ' + marla + ' sq ft. Pick "Free Shape" above to tap corners on the canvas.'};
 }
 
-/* Shape diagram (SVG) for #7 Shape Calculator — drawn next to the title,
-   sides labeled A, B, Base, Height, Radius. Gold on dark navy. */
+/* Shape diagram (SVG) for #7 Shape Calculator — v5.9: colorful
+   extruded 3D shapes with shaded side faces, sides labeled. */
 function _shapeDiagramSVG(shape) {
-  var gold = '#f2b234', fill = 'rgba(242,178,52,0.10)', mut = '#94a3b8';
-  function t(x, y, s, size) { return '<text x="' + x + '" y="' + y + '" fill="' + gold + '" font-size="' + (size || 11) + '" font-weight="700" text-anchor="middle">' + s + '</text>'; }
+  var ink = '#1e3a8a', mut = '#64748b';
+  var sideColors = ['#f97316', '#ec4899', '#14b8a6', '#eab308', '#06b6d4', '#8b5cf6'];
+  function t(x, y, s, size) { return '<text x="' + x + '" y="' + y + '" font-size="' + (size || 11) + '" font-weight="800" text-anchor="middle">' + s + '</text>'; }
+  function pts(list, dx, dy) {
+    return list.map(function (p) { return (p[0] + (dx || 0)) + ',' + (p[1] + (dy || 0)); }).join(' ');
+  }
+  function extrude(list, front) {
+    var dx = 14, dy = -10, out = '';
+    out += '<polygon points="' + pts(list, dx, dy) + '" fill="#7c3aed" stroke="' + ink + '" stroke-width="1.7" stroke-linejoin="round"/>';
+    for (var i = 0; i < list.length; i++) {
+      var a = list[i], b = list[(i + 1) % list.length];
+      out += '<polygon points="' + a[0] + ',' + a[1] + ' ' + b[0] + ',' + b[1] + ' ' + (b[0] + dx) + ',' + (b[1] + dy) + ' ' + (a[0] + dx) + ',' + (a[1] + dy) + '" fill="' + sideColors[i % sideColors.length] + '" stroke="' + ink + '" stroke-width="1.3" stroke-linejoin="round"/>';
+    }
+    out += '<polygon points="' + pts(list) + '" fill="' + front + '" stroke="' + ink + '" stroke-width="2" stroke-linejoin="round"/>';
+    return out;
+  }
+  function extrudeEllipse(cx, cy, rx, ry, front, side) {
+    var dx = 14, dy = -10;
+    return '<ellipse cx="' + (cx + dx) + '" cy="' + (cy + dy) + '" rx="' + rx + '" ry="' + ry + '" fill="#7c3aed" stroke="' + ink + '" stroke-width="1.7"/>' +
+      '<path d="M' + (cx - rx) + ',' + cy + ' L' + (cx - rx + dx) + ',' + (cy + dy) +
+        ' A' + rx + ',' + ry + ' 0 0 1 ' + (cx + rx + dx) + ',' + (cy + dy) +
+        ' L' + (cx + rx) + ',' + cy + ' A' + rx + ',' + ry + ' 0 0 0 ' + (cx - rx) + ',' + cy + ' Z" fill="' + side + '" stroke="' + ink + '" stroke-width="1.5" stroke-linejoin="round"/>' +
+      '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '" fill="' + front + '" stroke="' + ink + '" stroke-width="2"/>' +
+      '<ellipse cx="' + (cx - rx * 0.34) + '" cy="' + (cy - ry * 0.38) + '" rx="' + (rx * 0.28) + '" ry="' + (ry * 0.18) + '" fill="rgba(255,255,255,0.55)" transform="rotate(-24 ' + (cx - rx * 0.34) + ' ' + (cy - ry * 0.38) + ')"/>';
+  }
   var open = '<svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + shape + ' diagram">';
   var close = '</svg>';
   if (shape === 'Square') {
-    return open + '<rect x="32" y="26" width="56" height="56" fill="' + fill + '" stroke="' + gold + '" stroke-width="2"/>' + t(60, 18, 'A') + close;
+    return open + extrude([[28,34],[78,34],[78,84],[28,84]], '#22c55e') + t(53, 20, 'A') + close;
   }
   if (shape === 'Rectangle') {
-    return open + '<rect x="12" y="30" width="88" height="50" fill="' + fill + '" stroke="' + gold + '" stroke-width="2"/>' + t(56, 22, 'A') + t(108, 58, 'B') + close;
+    return open + extrude([[10,42],[88,42],[88,82],[10,82]], '#38bdf8') + t(49, 28, 'A') + t(108, 66, 'B') + close;
   }
   if (shape === 'Triangle') {
-    return open + '<polygon points="60,14 14,92 106,92" fill="' + fill + '" stroke="' + gold + '" stroke-width="2"/>' +
-      '<line x1="60" y1="14" x2="60" y2="92" stroke="' + mut + '" stroke-width="1" stroke-dasharray="4 3"/>' +
-      '<text x="70" y="60" fill="' + gold + '" font-size="10" font-weight="700" text-anchor="middle" transform="rotate(-90 70 60)">Height</text>' +
-      t(60, 105, 'Base', 10) + close;
+    return open + extrude([[54,26],[12,88],[94,88]], '#facc15') +
+      '<line x1="54" y1="26" x2="54" y2="88" stroke="' + ink + '" stroke-width="1.4" stroke-dasharray="4 3"/>' +
+      '<text x="64" y="60" font-size="10" font-weight="800" text-anchor="middle" transform="rotate(-90 64 60)">Height</text>' +
+      t(53, 104, 'Base', 10) + close;
   }
   if (shape === 'Circle') {
-    return open + '<circle cx="60" cy="55" r="38" fill="' + fill + '" stroke="' + gold + '" stroke-width="2"/>' +
-      '<line x1="60" y1="55" x2="98" y2="55" stroke="' + gold + '" stroke-width="2"/>' +
-      '<circle cx="60" cy="55" r="3" fill="' + gold + '"/>' + t(79, 47, 'Radius', 10) + close;
+    return open + extrudeEllipse(52, 60, 36, 36, '#38bdf8', '#f97316') +
+      '<line x1="52" y1="60" x2="88" y2="60" stroke="' + ink + '" stroke-width="2.2"/>' +
+      '<circle cx="52" cy="60" r="3.2" fill="#dc2626"/>' + t(70, 52, 'Radius', 10) + close;
   }
   if (shape === 'Irregular (Trapezoid)') {
-    return open + '<polygon points="36,26 84,26 104,86 16,86" fill="' + fill + '" stroke="' + gold + '" stroke-width="2"/>' +
-      '<line x1="60" y1="26" x2="60" y2="86" stroke="' + mut + '" stroke-width="1" stroke-dasharray="4 3"/>' +
-      t(60, 18, 'A') + t(68, 58, 'H') + t(60, 100, 'B') + close;
+    return open + extrude([[32,36],[76,36],[96,86],[12,86]], '#34d399') +
+      '<line x1="54" y1="36" x2="54" y2="86" stroke="' + ink + '" stroke-width="1.4" stroke-dasharray="4 3"/>' +
+      t(54, 22, 'A') + t(62, 64, 'H') + t(54, 102, 'B') + close;
   }
   if (shape === 'Pentagon') {
-    return open + '<polygon points="60,17 96,43 82,86 38,86 24,43" fill="' + fill + '" stroke="' + gold + '" stroke-width="2"/>' + t(60, 12, 'A') + close;
+    return open + extrude([[54,24],[88,48],[76,86],[32,86],[20,48]], '#fb7185') + t(54, 14, 'A') + close;
   }
   if (shape === 'Hexagon') {
-    return open + '<polygon points="98,55 79,88 41,88 22,55 41,22 79,22" fill="' + fill + '" stroke="' + gold + '" stroke-width="2"/>' + t(60, 14, 'A') + close;
+    return open + extrude([[90,58],[72,88],[36,88],[18,58],[36,28],[72,28]], '#2dd4bf') + t(54, 16, 'A') + close;
   }
   if (shape === 'Octagon') {
-    return open + '<polygon points="98,55 87,82 60,93 33,82 22,55 33,28 60,17 87,28" fill="' + fill + '" stroke="' + gold + '" stroke-width="2"/>' + t(60, 12, 'A') + close;
+    return open + extrude([[90,58],[80,82],[56,92],[32,82],[22,58],[32,34],[56,24],[80,34]], '#a78bfa') + t(56, 14, 'A') + close;
   }
   if (shape === 'Parallelogram') {
-    return open + '<polygon points="30,30 80,30 100,85 50,85" fill="' + fill + '" stroke="' + gold + '" stroke-width="2"/>' +
-      '<line x1="65" y1="30" x2="65" y2="85" stroke="' + mut + '" stroke-width="1" stroke-dasharray="4 3"/>' +
-      t(75, 100, 'Base', 10) + t(73, 58, 'H') + close;
+    return open + extrude([[28,36],[76,36],[92,86],[44,86]], '#f59e0b') +
+      '<line x1="60" y1="36" x2="60" y2="86" stroke="' + ink + '" stroke-width="1.4" stroke-dasharray="4 3"/>' +
+      t(68, 102, 'Base', 10) + t(68, 64, 'H') + close;
   }
   if (shape === 'Rhombus') {
-    return open + '<polygon points="60,14 100,55 60,96 20,55" fill="' + fill + '" stroke="' + gold + '" stroke-width="2"/>' +
-      '<line x1="20" y1="55" x2="100" y2="55" stroke="' + mut + '" stroke-width="1" stroke-dasharray="4 3"/>' +
-      '<line x1="60" y1="14" x2="60" y2="96" stroke="' + mut + '" stroke-width="1" stroke-dasharray="4 3"/>' +
-      t(85, 48, 'D1', 10) + t(69, 32, 'D2', 10) + close;
+    return open + extrude([[54,22],[92,58],[54,94],[16,58]], '#38bdf8') +
+      '<line x1="16" y1="58" x2="92" y2="58" stroke="' + ink + '" stroke-width="1.3" stroke-dasharray="4 3"/>' +
+      '<line x1="54" y1="22" x2="54" y2="94" stroke="' + ink + '" stroke-width="1.3" stroke-dasharray="4 3"/>' +
+      t(78, 50, 'D1', 10) + t(63, 38, 'D2', 10) + close;
   }
   if (shape === 'Ellipse') {
-    return open + '<ellipse cx="60" cy="55" rx="44" ry="30" fill="' + fill + '" stroke="' + gold + '" stroke-width="2"/>' +
-      '<line x1="60" y1="55" x2="104" y2="55" stroke="' + gold + '" stroke-width="2"/>' +
-      '<line x1="60" y1="55" x2="60" y2="25" stroke="' + gold + '" stroke-width="2"/>' +
-      '<circle cx="60" cy="55" r="3" fill="' + gold + '"/>' + t(82, 47, 'a', 10) + t(68, 40, 'b', 10) + close;
+    return open + extrudeEllipse(50, 62, 42, 29, '#f472b6', '#14b8a6') +
+      '<line x1="50" y1="62" x2="92" y2="62" stroke="' + ink + '" stroke-width="2.2"/>' +
+      '<line x1="50" y1="62" x2="50" y2="33" stroke="' + ink + '" stroke-width="2.2"/>' +
+      '<circle cx="50" cy="62" r="3.2" fill="#dc2626"/>' + t(72, 54, 'a', 10) + t(58, 46, 'b', 10) + close;
   }
-  /* Free Shape: generic irregular polygon, no fixed sides. */
-  return open + '<polygon points="28,20 82,16 106,54 86,96 30,88" fill="' + fill + '" stroke="' + gold + '" stroke-width="2"/>' +
-    '<circle cx="28" cy="20" r="3" fill="' + gold + '"/><circle cx="82" cy="16" r="3" fill="' + gold + '"/><circle cx="106" cy="54" r="3" fill="' + gold + '"/><circle cx="86" cy="96" r="3" fill="' + gold + '"/><circle cx="30" cy="88" r="3" fill="' + gold + '"/>' + close;
+  /* Free Shape: generic colorful extruded irregular polygon. */
+  var free = [[24,30],[74,24],[98,56],[80,92],[26,86]];
+  return open + extrude(free, '#4ade80') + free.map(function (p) {
+    return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="3.4" fill="#dc2626" stroke="#fff" stroke-width="1"/>';
+  }).join('') + close;
 }
 
-/* Element diagram (SVG) for #26 Concrete Calculator — v5.5: 3D isometric
-   solids with shaded top/side/front faces, gold on dark navy, drawn next
+/* Element diagram (SVG) for #26 Concrete Calculator — v5.5: colorful 3D isometric
+   solids with shaded top/side/front faces, drawn next
    to the title. Dimensions labeled Length / Width / Thickness (Depth for
    Footing); Stairs (merged from old #35) show Straight / Spiral /
    Dog-legged in 3D. */
 function _concreteDiagramSVG(el, stairType) {
-  var gold = '#f2b234', mut = '#94a3b8';
-  var top = 'rgba(242,178,52,0.38)', front = 'rgba(242,178,52,0.13)', side = 'rgba(242,178,52,0.24)';
+  var gold = '#f59e0b', mut = '#64748b';
+  var top = '#fbbf24', front = '#14b8a6', side = '#f97316';
   function t(x, y, s, size) { return '<text x="' + x + '" y="' + y + '" fill="' + gold + '" font-size="' + (size || 10) + '" font-weight="700" text-anchor="middle">' + s + '</text>'; }
   function tr(x, y, s, size) { return '<text x="' + x + '" y="' + y + '" fill="' + gold + '" font-size="' + (size || 10) + '" font-weight="700" text-anchor="middle" transform="rotate(-90 ' + x + ' ' + y + ')">' + s + '</text>'; }
   /* Isometric box: front face (x,y,w,h), depth offset (dx,dy) up-right. */
@@ -1311,8 +1505,9 @@ function _concreteDiagramSVG(el, stairType) {
     for (var wi = 0; wi < 12; wi++) {
       var a1 = -Math.PI / 2 + wi * Math.PI / 6, a2 = a1 + Math.PI / 6;
       function P(r, a) { return (cx + r * Math.cos(a)).toFixed(1) + ',' + (cy + r * Math.sin(a) * 0.55).toFixed(1); }
+      var wedgeColors = ['#ef4444','#f97316','#facc15','#22c55e','#14b8a6','#38bdf8','#6366f1','#a855f7','#ec4899','#fb7185','#84cc16','#06b6d4'];
       wedges += '<polygon points="' + P(rI, a1) + ' ' + P(rO, a1) + ' ' + P(rO, a2) + ' ' + P(rI, a2) +
-        '" fill="rgba(242,178,52,' + (0.10 + wi * 0.035).toFixed(2) + ')" stroke="' + gold + '" stroke-width="1.2" stroke-linejoin="round"/>';
+        '" fill="' + wedgeColors[wi % wedgeColors.length] + '" stroke="' + gold + '" stroke-width="1.2" stroke-linejoin="round"/>';
     }
     var arc = '';
     for (var ai = 0; ai <= 10; ai++) {
@@ -1321,9 +1516,9 @@ function _concreteDiagramSVG(el, stairType) {
     }
     return open +
       '<ellipse cx="58" cy="62" rx="42" ry="23" fill="none" stroke="' + gold + '" stroke-width="1.4"/>' + wedges +
-      '<rect x="53" y="26" width="10" height="60" fill="' + side + '" stroke="' + gold + '" stroke-width="1.5"/>' +
+      '<rect x="53" y="26" width="10" height="60" fill="#7c3aed" stroke="' + gold + '" stroke-width="1.5"/>' +
       '<ellipse cx="58" cy="26" rx="5" ry="2.4" fill="' + top + '" stroke="' + gold + '" stroke-width="1.4"/>' +
-      '<path d="' + arc + '" fill="none" stroke="#5db2e8" stroke-width="2"/>' +
+      '<path d="' + arc + '" fill="none" stroke="#93c5fd" stroke-width="2"/>' +
       '<polygon points="96,38 104,44 94,47" fill="#5db2e8"/>' +
       t(58, 14, T('Diameter'), 10) + t(58, 104, T('Central Pole'), 9) + close;
   }
@@ -1342,15 +1537,15 @@ function _concreteDiagramSVG(el, stairType) {
 }
 
 
-/* ---------- v2.4 diagrams, v5.5 in 3D: gold-on-navy isometric SVG next
+/* ---------- v2.4 diagrams, v5.9 colorful 3D isometric SVG next
    to the title, dimensions labeled. Liquid Volume (#9) shows the
    selected container shape; Septic Tank and Fencing show their fixed
    solid. Diagram words go through T() so they translate when Urdu is
    selected; single-letter sides (L, W, H, D) are language-neutral. */
 function _liquidDiagramSVG(shape) {
-  var gold = '#f2b234', mut = '#94a3b8';
-  var top = 'rgba(242,178,52,0.38)', front = 'rgba(242,178,52,0.13)', side = 'rgba(242,178,52,0.24)';
-  var water = 'rgba(56,150,220,0.35)';
+  var gold = '#f59e0b', mut = '#64748b';
+  var top = '#38bdf8', front = '#2dd4bf', side = '#8b5cf6';
+  var water = 'rgba(37,99,235,0.72)';
   function t(x, y, s, size) { return '<text x="' + x + '" y="' + y + '" fill="' + gold + '" font-size="' + (size || 11) + '" font-weight="700" text-anchor="middle">' + s + '</text>'; }
   function tr(x, y, s, size) { return '<text x="' + x + '" y="' + y + '" fill="' + gold + '" font-size="' + (size || 10) + '" font-weight="700" text-anchor="middle" transform="rotate(-90 ' + x + ' ' + y + ')">' + s + '</text>'; }
   function box(x, y, w, h, dx, dy) {
@@ -1364,7 +1559,7 @@ function _liquidDiagramSVG(shape) {
     return open + box(14, 42, 62, 44, 20, -16) +
       '<rect x="14" y="62" width="62" height="24" fill="' + water + '"/>' +
       '<polygon points="76,62 96,46 96,70 76,86" fill="' + water + '"/>' +
-      '<line x1="14" y1="62" x2="76" y2="62" stroke="#5db2e8" stroke-width="1.4"/>' +
+      '<line x1="14" y1="62" x2="76" y2="62" stroke="#93c5fd" stroke-width="1.4"/>' +
       t(45, 20, 'L') + t(7, 68, 'H') + t(103, 34, 'W', 9) + close;
   }
   if (shape === 'Cylindrical Tank (Vertical)') {
@@ -1373,7 +1568,7 @@ function _liquidDiagramSVG(shape) {
       '<path d="M36,32 L36,88 A24,7.5 0 0 0 60,95.5 L60,32 Z" fill="' + front + '"/>' +
       '<path d="M36,64 A24,7.5 0 0 0 84,64 L84,88 A24,7.5 0 0 1 36,88 Z" fill="' + water + '"/>' +
       '<ellipse cx="60" cy="32" rx="24" ry="7.5" fill="' + top + '" stroke="' + gold + '" stroke-width="1.8"/>' +
-      '<line x1="44" y1="38" x2="44" y2="86" stroke="rgba(242,178,52,0.55)" stroke-width="3"/>' +
+      '<line x1="44" y1="38" x2="44" y2="86" stroke="rgba(255,255,255,0.75)" stroke-width="3"/>' +
       t(60, 18, 'D') + tr(26, 62, 'H') + close;
   }
   if (shape === 'Cylindrical Tank (Horizontal)') {
@@ -1403,7 +1598,7 @@ function _liquidDiagramSVG(shape) {
       '<path d="M33,50 A27,6 0 0 0 87,50" fill="none" stroke="' + gold + '" stroke-width="1.4"/>' +
       '<path d="M33,72 A27,6 0 0 0 87,72" fill="none" stroke="' + gold + '" stroke-width="1.4"/>' +
       '<ellipse cx="60" cy="30" rx="22" ry="6.5" fill="' + top + '" stroke="' + gold + '" stroke-width="1.8"/>' +
-      '<line x1="45" y1="36" x2="43" y2="86" stroke="rgba(242,178,52,0.55)" stroke-width="3"/>' +
+      '<line x1="45" y1="36" x2="43" y2="86" stroke="rgba(255,255,255,0.75)" stroke-width="3"/>' +
       t(60, 17, 'D') + tr(23, 62, 'H') + close;
   }
   /* Spherical Tank: shaded ball, equator + meridian ellipses, diameter. */
@@ -1411,8 +1606,8 @@ function _liquidDiagramSVG(shape) {
     '<circle cx="60" cy="56" r="37" fill="' + front + '" stroke="' + gold + '" stroke-width="1.8"/>' +
     '<path d="M60,19 A37,37 0 0 1 60,93 A26,37 0 0 0 60,19 Z" fill="' + side + '"/>' +
     '<ellipse cx="60" cy="56" rx="37" ry="11" fill="none" stroke="' + gold + '" stroke-width="1.2"/>' +
-    '<ellipse cx="60" cy="56" rx="13" ry="37" fill="none" stroke="rgba(242,178,52,0.6)" stroke-width="1.2"/>' +
-    '<ellipse cx="45" cy="40" rx="11" ry="7" fill="rgba(255,225,160,0.35)" transform="rotate(-30 45 40)"/>' +
+    '<ellipse cx="60" cy="56" rx="13" ry="37" fill="none" stroke="rgba(255,255,255,0.70)" stroke-width="1.2"/>' +
+    '<ellipse cx="45" cy="40" rx="11" ry="7" fill="rgba(255,255,255,0.55)" transform="rotate(-30 45 40)"/>' +
     '<line x1="23" y1="56" x2="97" y2="56" stroke="' + gold + '" stroke-width="1.6"/>' +
     '<circle cx="60" cy="56" r="3" fill="' + gold + '"/>' + t(60, 47, 'D') + close;
 }
@@ -1420,8 +1615,8 @@ function _liquidDiagramSVG(shape) {
 /* Septic Tank — 3D tank box with lid slab and inlet/outlet pipes:
    Length on top, Depth on the left, Width as the depth edge. */
 function _septicDiagramSVG() {
-  var gold = '#f2b234', mut = '#94a3b8';
-  var top = 'rgba(242,178,52,0.38)', front = 'rgba(242,178,52,0.13)', side = 'rgba(242,178,52,0.24)';
+  var gold = '#f59e0b', mut = '#64748b';
+  var top = '#22c55e', front = '#0ea5e9', side = '#f97316';
   function t(x, y, s, size) { return '<text x="' + x + '" y="' + y + '" fill="' + gold + '" font-size="' + (size || 11) + '" font-weight="700" text-anchor="middle">' + s + '</text>'; }
   function tr(x, y, s, size) { return '<text x="' + x + '" y="' + y + '" fill="' + gold + '" font-size="' + (size || 10) + '" font-weight="700" text-anchor="middle" transform="rotate(-90 ' + x + ' ' + y + ')">' + s + '</text>'; }
   function box(x, y, w, h, dx, dy) {
@@ -1442,8 +1637,8 @@ function _septicDiagramSVG() {
 /* Fencing / Boundary Wall — 3D wall with coping, pillars and wire
    strands on top: Length on top, Height on the left, ground below. */
 function _fenceDiagramSVG() {
-  var gold = '#f2b234', mut = '#94a3b8';
-  var top = 'rgba(242,178,52,0.38)', front = 'rgba(242,178,52,0.13)', side = 'rgba(242,178,52,0.24)';
+  var gold = '#f59e0b', mut = '#64748b';
+  var top = '#fb923c', front = '#dc2626', side = '#0ea5e9';
   function t(x, y, s, size) { return '<text x="' + x + '" y="' + y + '" fill="' + gold + '" font-size="' + (size || 11) + '" font-weight="700" text-anchor="middle">' + s + '</text>'; }
   function tr(x, y, s, size) { return '<text x="' + x + '" y="' + y + '" fill="' + gold + '" font-size="' + (size || 10) + '" font-weight="700" text-anchor="middle" transform="rotate(-90 ' + x + ' ' + y + ')">' + s + '</text>'; }
   function box(x, y, w, h, dx, dy) {
@@ -1453,8 +1648,8 @@ function _fenceDiagramSVG() {
   }
   var open = '<svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="boundary wall diagram">';
   var bricks = '';
-  [62, 72, 82].forEach(function (y) { bricks += '<line x1="16" y1="' + y + '" x2="94" y2="' + y + '" stroke="rgba(242,178,52,0.45)" stroke-width="1"/>'; });
-  [34, 52, 70].forEach(function (x) { bricks += '<line x1="' + x + '" y1="52" x2="' + x + '" y2="88" stroke="rgba(242,178,52,0.35)" stroke-width="1"/>'; });
+  [62, 72, 82].forEach(function (y) { bricks += '<line x1="16" y1="' + y + '" x2="94" y2="' + y + '" stroke="rgba(255,255,255,0.50)" stroke-width="1"/>'; });
+  [34, 52, 70].forEach(function (x) { bricks += '<line x1="' + x + '" y1="52" x2="' + x + '" y2="88" stroke="rgba(255,255,255,0.38)" stroke-width="1"/>'; });
   return open + box(16, 52, 78, 36, 14, -10) + bricks +
     box(12, 44, 10, 44, 6, -5) + box(50, 44, 10, 44, 6, -5) + box(88, 44, 10, 44, 6, -5) +
     '<line x1="17" y1="40" x2="93" y2="40" stroke="' + gold + '" stroke-width="1.2"/>' +
@@ -1466,18 +1661,18 @@ function _fenceDiagramSVG() {
 /* Whole House Material (#67) — 3D house: roof slab on top, front wall
    with door + window, side wall, L / W / H labels. */
 function _houseDiagramSVG() {
-  var gold = '#f2b234', mut = '#94a3b8';
-  var top = 'rgba(242,178,52,0.38)', front = 'rgba(242,178,52,0.13)', side = 'rgba(242,178,52,0.24)';
+  var gold = '#f59e0b', mut = '#64748b';
+  var top = '#ef4444', front = '#facc15', side = '#14b8a6';
   function t(x, y, s, size) { return '<text x="' + x + '" y="' + y + '" fill="' + gold + '" font-size="' + (size || 11) + '" font-weight="700" text-anchor="middle">' + s + '</text>'; }
   return '<svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="house diagram">' +
     '<polygon points="20,46 40,32 102,32 82,46" fill="' + top + '" stroke="' + gold + '" stroke-width="1.6" stroke-linejoin="round"/>' +
     '<polygon points="82,46 102,32 102,76 82,90" fill="' + side + '" stroke="' + gold + '" stroke-width="1.5" stroke-linejoin="round"/>' +
     '<rect x="22" y="46" width="60" height="44" fill="' + front + '" stroke="' + gold + '" stroke-width="1.7"/>' +
     '<line x1="20" y1="46" x2="82" y2="46" stroke="' + gold + '" stroke-width="2.4"/>' +
-    '<rect x="34" y="62" width="13" height="28" fill="rgba(242,178,52,0.30)" stroke="' + gold + '" stroke-width="1.4"/>' +
-    '<rect x="58" y="55" width="15" height="13" fill="rgba(242,178,52,0.30)" stroke="' + gold + '" stroke-width="1.4"/>' +
+    '<rect x="34" y="62" width="13" height="28" fill="#92400e" stroke="' + gold + '" stroke-width="1.4"/>' +
+    '<rect x="58" y="55" width="15" height="13" fill="#38bdf8" stroke="' + gold + '" stroke-width="1.4"/>' +
     '<line x1="65.5" y1="55" x2="65.5" y2="68" stroke="' + gold + '" stroke-width="1"/>' +
-    '<polygon points="88,54 96,49 96,60 88,65" fill="rgba(242,178,52,0.30)" stroke="' + gold + '" stroke-width="1.2" stroke-linejoin="round"/>' +
+    '<polygon points="88,54 96,49 96,60 88,65" fill="#38bdf8" stroke="' + gold + '" stroke-width="1.2" stroke-linejoin="round"/>' +
     '<line x1="8" y1="94" x2="112" y2="94" stroke="' + mut + '" stroke-width="1"/>' +
     t(52, 104, 'L') + t(108, 62, 'W', 10) + t(11, 70, 'H') + '</svg>';
 }
@@ -2964,12 +3159,15 @@ function GC_makeDD(options, current) {
     var panels = document.querySelectorAll('.dd-panel');
     for (var i = 0; i < panels.length; i++) panels[i].hidden = true;
     panel.hidden = !wasHidden;
+    if (panel.hidden) GC_closeOverlay('dropdown');
+    else GC_openOverlay('dropdown', function () { panel.hidden = true; });
   });
   var optBtns = panel.querySelectorAll('.dd-opt');
   for (var j = 0; j < optBtns.length; j++) {
     optBtns[j].addEventListener('click', function () {
       setVal(this.getAttribute('data-val'));
       panel.hidden = true;
+      GC_closeOverlay('dropdown');
       dd.dispatchEvent(new Event('change'));
     });
   }
@@ -5212,15 +5410,12 @@ var CUSTOM_C = {
         card.appendChild(head);
         card.appendChild(gcEl('div', 'Wage: Rs ' + GCfmt(GCn(w.wage)) + ' / day'));
         card.appendChild(gcEl('div', 'Days: ' + GCfmt(t.days) + '   •   Due: Rs ' + GCfmt(t.due) + '   •   Paid: Rs ' + GCfmt(t.paid) + '   •   Balance: Rs ' + GCfmt(t.balance)));
-        card.onclick = function() { currentId = w.id; render(); };
+        card.onclick = function() { currentId = w.id; GC_openOverlay('attendance-worker', function() { currentId = null; render(); }); render(); };
         listEl.appendChild(card);
       });
     }
     function renderDetail(d, w) {
       var t = totals(w, d);
-      var back = gcBtn('‹ Back', false);
-      back.onclick = function() { currentId = null; render(); };
-      wrap.appendChild(back);
       var head = gcEl('div', w.name + ' (' + w.type + ')');
       head.style.cssText = 'font-weight:700;font-size:17px;margin:12px 0 2px;';
       wrap.appendChild(head);
@@ -7016,6 +7211,9 @@ function T(s) { return (GC_LANG === 'ur' && s != null && UR[s] != null) ? UR[s] 
   function showLock() {
     if (!lockEnabled()) return;
     lockShown = true;
+    GC_openOverlay('lock', function () {
+      if (lockShown) setTimeout(function () { if (lockShown) showLock(); }, 0);
+    });
     $('lockScreen').classList.add('on');
     $('lockPinRow').style.display = GCAuth.hasPin() ? 'flex' : 'none';
     $('lockFpBtn').style.display = GCAuth.enrolled() ? '' : 'none';
@@ -7035,6 +7233,8 @@ function T(s) { return (GC_LANG === 'ur' && s != null && UR[s] != null) ? UR[s] 
   }
   function hideLock() {
     lockShown = false; lastUnlockAt = Date.now();
+    GC_closeOverlays(['lock-forgot', 'lock']);
+    $('lockForgotState').hidden = true;
     $('lockScreen').classList.remove('on');
   }
   document.querySelectorAll('#lockPinRow input').forEach(function (inp, i, all) {
@@ -7069,9 +7269,11 @@ function T(s) { return (GC_LANG === 'ur' && s != null && UR[s] != null) ? UR[s] 
     $('lockForgotBtn').style.display = 'none';
     $('lockPinMsg').textContent = '';
     $('lockForgotState').hidden = false;
+    GC_openOverlay('lock-forgot', function () { $('lockForgotState').hidden = true; if (lockShown) showLock(); });
     setTimeout(function () { $('lockForgotAns').focus(); }, 60);
   });
   $('lockForgotBack').addEventListener('click', function () {
+    GC_closeOverlay('lock-forgot');
     $('lockForgotState').hidden = true;
     showLock();
   });
@@ -7300,7 +7502,7 @@ function T(s) { return (GC_LANG === 'ur' && s != null && UR[s] != null) ? UR[s] 
 
 
   /* ---------- custom dropdown (compact 30px rows) ---------- */
-  function closeAllDD() { document.querySelectorAll('.dd-panel').forEach(function (p) { p.hidden = true; }); }
+  function closeAllDD(consume) { document.querySelectorAll('.dd-panel').forEach(function (p) { p.hidden = true; }); GC_closeOverlay('dropdown', consume); }
   document.addEventListener('click', function (e) {
     if (!e.target.closest('.dd')) closeAllDD();
   });
@@ -7321,8 +7523,10 @@ function T(s) { return (GC_LANG === 'ur' && s != null && UR[s] != null) ? UR[s] 
     btn.addEventListener('click', function (e) {
       e.stopPropagation();
       var wasHidden = panel.hidden;
-      closeAllDD();
+      closeAllDD(false);
       panel.hidden = !wasHidden;
+      if (panel.hidden) GC_closeOverlay('dropdown');
+      else GC_openOverlay('dropdown', function () { panel.hidden = true; });
     });
     panel.querySelectorAll('.dd-opt').forEach(function (opt) {
       opt.addEventListener('click', function () {
@@ -7332,6 +7536,7 @@ function T(s) { return (GC_LANG === 'ur' && s != null && UR[s] != null) ? UR[s] 
         dd.querySelector('.dd-val').classList.remove('ph');
         panel.querySelectorAll('.dd-opt').forEach(function (o) { o.classList.toggle('selected', o === opt); });
         panel.hidden = true;
+        GC_closeOverlay('dropdown');
       });
     });
   }
@@ -8296,7 +8501,7 @@ function T(s) { return (GC_LANG === 'ur' && s != null && UR[s] != null) ? UR[s] 
       var dd = dds[i];
       if (!dd) return;
       var btn = dd.querySelector('.dd-field'), panel = dd.querySelector('.dd-panel');
-      btn.addEventListener('click', function (e) { e.stopPropagation(); var h = panel.hidden; closeAllDD(); panel.hidden = !h; });
+      btn.addEventListener('click', function (e) { e.stopPropagation(); var h = panel.hidden; closeAllDD(false); panel.hidden = !h; if (panel.hidden) GC_closeOverlay('dropdown'); else GC_openOverlay('dropdown', function () { panel.hidden = true; }); });
       panel.querySelectorAll('.dd-opt').forEach(function (opt) {
         opt.addEventListener('click', function () {
           var v = opt.getAttribute('data-val');
@@ -8305,6 +8510,7 @@ function T(s) { return (GC_LANG === 'ur' && s != null && UR[s] != null) ? UR[s] 
           dd.querySelector('.dd-val').classList.remove('ph');
           panel.querySelectorAll('.dd-opt').forEach(function (o) { o.classList.toggle('selected', o === opt); });
           panel.hidden = true;
+          GC_closeOverlay('dropdown');
           syncShapeUI();
           syncConcreteUI();
           syncLiquidUI();
@@ -8508,6 +8714,7 @@ function T(s) { return (GC_LANG === 'ur' && s != null && UR[s] != null) ? UR[s] 
     }
     syncChoiceUI();
     $('savePlotModal').classList.add('on');
+    GC_openOverlay('save-plot', function () { $('savePlotModal').classList.remove('on'); });
     $('plotNameInput').focus();
     var btnA = $('btnChoiceA'), btnB = $('btnChoiceB');
     if (btnA) btnA.onclick = function () { choice = 'A'; syncChoiceUI(); };
@@ -8518,12 +8725,13 @@ function T(s) { return (GC_LANG === 'ur' && s != null && UR[s] != null) ? UR[s] 
       if (!isValid(v)) { toast('Enter an area first'); return; }
       var name = $('plotNameInput').value.trim() || 'My Plot';
       savePlot(name, v.areaSqFt, summary, v.rate);
+      GC_closeOverlay('save-plot');
       $('savePlotModal').classList.remove('on');
       toast('Plot saved ✓');
     };
   }
-  $('btnSavePlotCancel').addEventListener('click', function () { $('savePlotModal').classList.remove('on'); });
-  $('savePlotModal').addEventListener('click', function (e) { if (e.target === this) this.classList.remove('on'); });
+  $('btnSavePlotCancel').addEventListener('click', function () { GC_closeOverlay('save-plot'); $('savePlotModal').classList.remove('on'); });
+  $('savePlotModal').addEventListener('click', function (e) { if (e.target === this) { GC_closeOverlay('save-plot'); this.classList.remove('on'); } });
 
   function shareCurrentCalc() {
     if (!curCalc || !curResult) { toast('Calculate first, then share.'); return; }
@@ -8573,6 +8781,7 @@ function T(s) { return (GC_LANG === 'ur' && s != null && UR[s] != null) ? UR[s] 
     if (window.__openSearchAfterHome) {
       window.__openSearchAfterHome = false;
       $('homeSearchBox').classList.add('open');
+      GC_openOverlay('search', function () { closeHomeSearch(false); });
       setTimeout(function () { $('homeSearch').focus(); }, 60);
     }
   }
@@ -8616,6 +8825,10 @@ function T(s) { return (GC_LANG === 'ur' && s != null && UR[s] != null) ? UR[s] 
   }
   function route() {
     var h = location.hash || '#/home';
+    GC_closeOverlaysForRoute(h);
+    if (!(history.state && history.state.gcOverlaySeq)) {
+      try { history.replaceState({gcRoute: h}, '', location.href); } catch (e) {}
+    }
     var parts = h.replace(/^#\//, '').split('/');
     if (parts[0] === 'group') renderGroup(parts[1] || 'A');
     else if (parts[0] === 'calc') renderCalcView(parts[1]);
@@ -8662,7 +8875,8 @@ function T(s) { return (GC_LANG === 'ur' && s != null && UR[s] != null) ? UR[s] 
   /* v2.1: header search icon opens/closes the home search field. From
      another view it first goes home, then opens search (renderHome honours
      the __openSearchAfterHome flag). Closing clears the query + results. */
-  function closeHomeSearch() {
+  function closeHomeSearch(consume) {
+    GC_closeOverlay('search', consume);
     $('homeSearchBox').classList.remove('open');
     $('homeSearch').value = '';
     $('homeSearch').dispatchEvent(new Event('input', { bubbles: true }));
@@ -8676,14 +8890,13 @@ function T(s) { return (GC_LANG === 'ur' && s != null && UR[s] != null) ? UR[s] 
       return;
     }
     box.classList.add('open');
+    GC_openOverlay('search', function () { closeHomeSearch(false); });
     $('homeSearch').focus();
   });
-  $('btnSearchClose').addEventListener('click', closeHomeSearch);
+  $('btnSearchClose').addEventListener('click', function () { closeHomeSearch(); });
   $('homeSearch').addEventListener('keydown', function (e) {
     if (e.key === 'Escape') closeHomeSearch();
   });
-  $('btnBackGroup').addEventListener('click', function () { history.back(); });
-  $('btnBackCalc').addEventListener('click', function () { history.back(); });
   $('themeToggle').addEventListener('change', function () { settings.theme = this.checked ? 'light' : 'dark'; saveSettings(); });
   /* v2.2: Settings selects are compact custom dropdowns (no native <select>).
      The .dd elements keep the same ids, expose .value and fire 'change',
@@ -8709,7 +8922,6 @@ function T(s) { return (GC_LANG === 'ur' && s != null && UR[s] != null) ? UR[s] 
   });
   $('btnOpenBackup').addEventListener('click', function () { location.hash = '#/calc/backup-lock'; });
   $('btnAbout').addEventListener('click', function () { location.hash = '#/about'; });
-  $('btnBackAbout').addEventListener('click', function () { history.back(); });
 
   /* ---------- v1.8 plot merge: one-time migration ---------- */
   /* Save Plot (grandcalc-plots-v1) + Plot Record (grandcalc-plot-records-v1)
@@ -8743,6 +8955,35 @@ function T(s) { return (GC_LANG === 'ur' && s != null && UR[s] != null) ? UR[s] 
 
   /* v5.0: History removed — wipe any old history data so it never comes back. */
   try { localStorage.removeItem('grandcalc-history-v1'); } catch (e) { /* storage unavailable */ }
+
+
+  /* v5.9: if the app is opened directly on a deep screen, seed Home (and
+     the parent category/Settings where relevant) underneath it. The current
+     screen stays rendered; phone/browser Back then walks to its parent
+     instead of leaving the app or landing on a blank page. Entries created
+     during normal in-app navigation are marked by route(), so reloads of
+     those entries keep their real history. */
+  (function seedInitialHistory() {
+    if (history.state && (history.state.gcRoute || history.state.gcOverlaySeq)) return;
+    var h = location.hash || '#/home';
+    var parts = h.replace(/^#\//, '').split('/');
+    var stack = ['#/home'];
+    if (parts[0] === 'group') stack.push('#/group/' + (parts[1] || 'A'));
+    else if (parts[0] === 'plots' || parts[0] === 'settings') stack.push(h);
+    else if (parts[0] === 'about') { stack.push('#/settings'); stack.push('#/about'); }
+    else if (parts[0] === 'calc') {
+      var calc = calcById(parts[1]);
+      if (!calc) stack = ['#/home'];
+      else if (calc.id === 'backup-lock') { stack.push('#/settings'); stack.push(h); }
+      else { stack.push('#/group/' + calc.group); stack.push(h); }
+    }
+    try {
+      history.replaceState({gcRoute: stack[0]}, '', stack[0]);
+      for (var i = 1; i < stack.length; i++) {
+        history.pushState({gcRoute: stack[i]}, '', stack[i]);
+      }
+    } catch (e) {}
+  })();
 
   /* ---------- boot ---------- */
   applyLang();
