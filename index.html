@@ -515,10 +515,15 @@ h2.sec{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing
 /* Form fields */
 .fld{margin-bottom:12px; min-width:0;}
 /* Calc header row (title/blurb left, shape diagram right) */
-.calc-head{display:flex; gap:12px; align-items:flex-start;}
+.calc-head{display:flex; gap:10px; align-items:flex-start;}
 .calc-head .calc-head-text{flex:1; min-width:0;}
-/* Diagrams — larger, colorful 3D inline SVG (v5.9). */
-.shape-diagram{flex:none; width:min(152px,42vw); background:linear-gradient(145deg,rgba(14,165,233,.20),rgba(168,85,247,.16) 48%,rgba(249,115,22,.20)),var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:7px; margin-top:2px; box-shadow:0 5px 16px rgba(0,0,0,.14);}
+/* v5.22 (Boss screenshot): title a bit smaller, diagram box bigger. */
+.calc-head h1.page{font-size:16px; margin:2px 0 8px; line-height:1.25;}
+.calc-head-marla{max-width:178px;}
+.calc-head-marla .fld{margin:0;}
+.calc-head-marla .fld label{font-size:11.5px; margin-bottom:3px;}
+/* Diagrams — larger, colorful 3D inline SVG (v5.9; bigger v5.22). */
+.shape-diagram{flex:none; width:min(178px,47vw); background:linear-gradient(145deg,rgba(14,165,233,.20),rgba(168,85,247,.16) 48%,rgba(249,115,22,.20)),var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:7px; margin-top:2px; box-shadow:0 5px 16px rgba(0,0,0,.14);}
 .shape-diagram svg{display:block; width:100%; height:auto;}
 .shape-diagram text{fill:var(--diagram-label) !important;}
 .shape-diagram[hidden]{display:none;}
@@ -616,6 +621,16 @@ h2.sec{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing
 .btn.block{width:100%;}
 .btn:disabled{opacity:.45; cursor:not-allowed;}
 .btnrow{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;}
+/* v5.22 (Boss): PDF button small and ROUND, neat in the result corner
+   (in-flow, right-aligned — never covers result text or bottom tabs). */
+.pdf-fab-row{display:flex; justify-content:flex-end; margin-top:10px;}
+.pdf-fab{width:58px; height:58px; border-radius:50%; border:1px solid var(--gold);
+  background:var(--gold); color:var(--gold-t); box-shadow:0 6px 16px rgba(0,0,0,.28);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:0; line-height:1; padding:0; flex:none;}
+.pdf-fab .pi{font-size:20px; line-height:1;}
+.pdf-fab .pl{font-size:10px; font-weight:800; letter-spacing:.4px; margin-top:2px;}
+.pdf-fab:disabled{opacity:.45; cursor:not-allowed; box-shadow:none;}
 .btnrow .btn{flex:1 1 auto;}
 
 /* Result */
@@ -806,7 +821,7 @@ h2.sec{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing
 
 <header class="app-head">
   <img class="logo" src="data:image/webp;base64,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" alt="GrandCalc logo">
-  <div class="ttl"><b>Grand<span>Calc</span></b><small><span data-i18n="Land • Construction • Daily">Land • Construction • Daily</span> • v5.21</small></div>
+  <div class="ttl"><b>Grand<span>Calc</span></b><small><span data-i18n="Land • Construction • Daily">Land • Construction • Daily</span> • v5.22</small></div>
   <button class="icon-btn" type="button" id="btnSearchToggle" aria-label="Search">🔍</button>
   <button class="icon-btn" type="button" data-goto="#/settings" aria-label="Settings">⚙️</button>
 </header>
@@ -825,6 +840,7 @@ h2.sec{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing
     <div class="calc-head">
       <div class="calc-head-text">
         <h1 class="page" id="calcTitle"></h1>
+        <div id="calcHeadMarla" class="calc-head-marla"></div>
       </div>
       <div id="shapeDiagram" class="shape-diagram" hidden></div>
       <div id="concreteDiagram" class="shape-diagram" hidden></div>
@@ -853,15 +869,15 @@ h2.sec{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing
     <div class="setrow"><div class="sl"><b data-i18n="📌 Saved Plots">📌 Saved Plots</b><span data-i18n="View all your saved plots.">View all your saved plots.</span></div><button class="btn" type="button" data-goto="#/plots" data-i18n="Open">Open</button></div>
     <div class="setrow"><div class="sl"><b data-i18n="🔐 Backup &amp; Lock">🔐 Backup &amp; Lock</b><span data-i18n="Backup your data, set a PIN or fingerprint lock.">Backup your data, set a PIN or fingerprint lock.</span><span id="lockStatusLine" style="font-size:11px;color:var(--muted);margin-left:6px;"></span></div><button class="btn" id="btnOpenBackup" type="button" data-i18n="Open">Open</button></div>
     <div class="setrow"><div class="sl"><b data-i18n="🗑️ Reset All Data">🗑️ Reset All Data</b><span data-i18n="Delete all plots, rates, saved PDFs and lock settings.">Delete all plots, rates, saved PDFs and lock settings.</span></div><button class="btn danger" id="btnResetAll" type="button" data-i18n="Reset">Reset</button></div>
-    <div class="setrow"><div class="sl"><b data-i18n="ℹ️ About GrandCalc">ℹ️ About GrandCalc</b><span>Version 5.21 • <span data-i18n="43 calculators • Data stays on your device.">43 calculators • Data stays on your device.</span></span></div><button class="btn" id="btnAbout" type="button" data-i18n="About">About</button></div>
-    <p class="small" style="text-align:center;margin-top:16px;">GrandCalc v5.21 • <span data-i18n="Land, Construction &amp; Daily Calculators">Land, Construction &amp; Daily Calculators</span></p>
+    <div class="setrow"><div class="sl"><b data-i18n="ℹ️ About GrandCalc">ℹ️ About GrandCalc</b><span>Version 5.22 • <span data-i18n="43 calculators • Data stays on your device.">43 calculators • Data stays on your device.</span></span></div><button class="btn" id="btnAbout" type="button" data-i18n="About">About</button></div>
+    <p class="small" style="text-align:center;margin-top:16px;">GrandCalc v5.22 • <span data-i18n="Land, Construction &amp; Daily Calculators">Land, Construction &amp; Daily Calculators</span></p>
   </section>
 
   <!-- ABOUT -->
   <section class="view" id="view-about">
     <div style="text-align:center;margin:8px 0 4px;"><img id="aboutLogo" class="logo" style="width:96px;height:96px;" alt="GrandCalc logo"></div>
     <h1 class="page" style="text-align:center;">GrandCalc</h1>
-    <p class="small" style="text-align:center;margin:-6px 0 14px;">Version 5.21 • <span data-i18n="43 calculators">43 calculators</span></p>
+    <p class="small" style="text-align:center;margin:-6px 0 14px;">Version 5.22 • <span data-i18n="43 calculators">43 calculators</span></p>
     <p style="margin:0 2px 12px;" data-i18n="GrandCalc is a land, construction and daily-life calculator app. Measure land in Marla, Kanal, Bigha, Acre and Murabba, price plots, plan construction, and do everyday calculations — all in one place, on your own device.">GrandCalc is a land, construction and daily-life calculator app. Measure land in Marla, Kanal, Bigha, Acre and Murabba, price plots, plan construction, and do everyday calculations — all in one place, on your own device.</p>
     <div class="setrow"><div class="sl"><b data-i18n="📐 Land &amp; Area">📐 Land &amp; Area</b><span data-i18n="Unit Converter, Shape, GPS Area, Crop and more.">Unit Converter, Shape, GPS Area, Crop and more.</span></div><b>5</b></div>
     <div class="setrow"><div class="sl"><b data-i18n="💰 Price, Plots &amp; Money">💰 Price, Plots &amp; Money</b><span data-i18n="Rate Book + Plot Record, Currency, Loan, Zakat, Tax.">Rate Book + Plot Record, Currency, Loan, Zakat, Tax.</span></div><b>7</b></div>
@@ -990,42 +1006,21 @@ function GClandFromSqft(sqft, unit, marla) {
   }
 }
 
-/* v5.20: ONE Marla-size selector everywhere — three sizes as compact
-   icon chips, all visible on one page width (Boss 2026-12-16: add the
-   250 sq ft size used in some schemes). Behaves like the old dropdown:
-   .value reads/writes the size and a 'change' event fires on tap. */
+/* v5.22 (Boss 2026-12-16): Marla size is ONE compact DROPDOWN again
+   ("Marla ka drop-down hi acha hy") — 272.25 / 225 / 250 sq ft, same
+   .value + 'change' behaviour as before, so every call site is
+   unchanged. Category tabs / mode icon-chips from v5.19 stay. */
 var GC_MARLA_SIZES = [272.25, 225, 250];
 function GC_makeMarlaChips(current, includeAll) {
-  var wrap = document.createElement('div');
-  wrap.className = 'chip-tabs marla-chips';
   var val = String(current == null || current === '' ? '272.25' : current);
-  var opts = (includeAll ? [['All', 'All Marla Units', '🔖']] : []).concat(
-    GC_MARLA_SIZES.map(function (v) { return [String(v), v + ' sq ft', '📐']; }));
-  function sync() {
-    var btns = wrap.querySelectorAll('.chip-tab');
-    for (var i = 0; i < btns.length; i++)
-      btns[i].classList.toggle('on', btns[i].getAttribute('data-chipval') === val);
-  }
-  opts.forEach(function (o) {
-    var b = document.createElement('button');
-    b.type = 'button'; b.className = 'chip-tab';
-    b.setAttribute('data-chipval', o[0]);
-    var lab = (typeof T === 'function') ? T(o[1]) : o[1];
-    b.innerHTML = '<span class="ti"></span><span class="tl"></span>';
-    b.querySelector('.ti').textContent = o[2];
-    b.querySelector('.tl').textContent = lab;
-    b.addEventListener('click', function () {
-      val = o[0]; sync();
-      wrap.dispatchEvent(new Event('change', {bubbles: true}));
-    });
-    wrap.appendChild(b);
-  });
-  Object.defineProperty(wrap, 'value', {
-    get: function () { return val; },
-    set: function (v) { val = String(v); sync(); }
-  });
-  sync();
-  return wrap;
+  var opts = (includeAll ? [['All', (typeof T === 'function') ? T('All Marla Units') : 'All Marla Units']] : []).concat(
+    GC_MARLA_SIZES.map(function (v) {
+      var lab = v + ' sq ft';
+      return [String(v), (typeof T === 'function') ? T(lab) : lab];
+    }));
+  var dd = GC_makeDD(opts, val);
+  dd.classList.add('marla-dd');
+  return dd;
 }
 
 /* v5.9: phone/browser Back is the only screen-level way back.
@@ -2387,6 +2382,18 @@ const CUSTOM_A = {
       '<button id="gps-save-btn" style="padding:8px 12px;margin-top:6px;background:#1a73e8;color:#fff;border:0;border-radius:4px;">💾 Save Measurement</button>' +
       '<p style="font-size:12px;color:#666;">Walk slowly around the boundary. GPS accuracy depends on signal; best outdoors with a clear sky.</p>';
     el.appendChild(wrap);
+    var gpsMarlaRow = document.createElement('div'); gpsMarlaRow.className = 'fld';
+    gpsMarlaRow.style.maxWidth = '178px';
+    var gpsMarlaLab = document.createElement('label'); gpsMarlaLab.textContent = T('📐 Marla Size');
+    var gpsMarlaDD = GC_makeMarlaChips(String((api && api.settings && api.settings.marla) || 272.25));
+    gpsMarlaDD.id = 'gpsMarlaSize';
+    gpsMarlaRow.appendChild(gpsMarlaLab); gpsMarlaRow.appendChild(gpsMarlaDD);
+    wrap.insertBefore(gpsMarlaRow, wrap.firstChild);
+    gpsMarlaDD.addEventListener('change', function() {
+      if (api && api.settings) api.settings.marla = parseFloat(gpsMarlaDD.value) || 272.25;
+      if (api && api.saveSettings) api.saveSettings();
+      showArea();
+    });
     var status = wrap.querySelector('#gps-status');
     var list = wrap.querySelector('#gps-list');
     var out = wrap.querySelector('#gps-out');
@@ -2495,6 +2502,19 @@ const CUSTOM_A = {
       '<button id="gm-show-btn" type="button" style="padding:8px 12px;margin-top:6px;background:#1a73e8;color:#fff;border:0;border-radius:4px;">Show on Map</button>' +
       '</details>';
     el.appendChild(wrap);
+    var gmMarlaRow = document.createElement('div'); gmMarlaRow.className = 'fld';
+    gmMarlaRow.style.maxWidth = '178px';
+    var gmMarlaLab = document.createElement('label'); gmMarlaLab.textContent = T('📐 Marla Size');
+    var gmMarlaDD = GC_makeMarlaChips(String(marla));
+    gmMarlaDD.id = 'gmMarlaSize';
+    gmMarlaRow.appendChild(gmMarlaLab); gmMarlaRow.appendChild(gmMarlaDD);
+    wrap.insertBefore(gmMarlaRow, wrap.firstChild);
+    gmMarlaDD.addEventListener('change', function() {
+      marla = parseFloat(gmMarlaDD.value) || 272.25;
+      if (api && api.settings) api.settings.marla = marla;
+      if (api && api.saveSettings) api.saveSettings();
+      updateArea(); renderList();
+    });
     var listEl = wrap.querySelector('#gm-list');
     var statusEl = wrap.querySelector('#gm-status');
     var noteEl = wrap.querySelector('#gm-note');
@@ -2863,11 +2883,11 @@ const CALCS_B = [
       {key: 'aArea', label: 'Plot A — Area', type: 'text', placeholder: 'e.g. 10 or 30x60', areaInput: 'unit', hint: 'Type area, or Length x Width e.g. 30x60'},
       {key: 'aUnit', label: 'Plot A — Area Unit', type: 'select', options: GC_LAND},
       {key: 'aRate', label: 'Plot A — Rate per Marla (Rs)', type: 'number', placeholder: 'e.g. 500000', step: 'any'},
-      {key: 'aMarla', label: 'Plot A — Marla Unit (sq ft)', type: 'select', options: ['272.25', '225', '250'], default: '272.25', hint: 'Marla size for Plot A only'},
+      {key: 'aMarla', label: 'Plot A — Marla Unit', type: 'select', options: ['272.25', '225', '250'], optionLabels: {'272.25': '272.25 sq ft', '225': '225 sq ft', '250': '250 sq ft'}, default: '272.25', hint: 'Marla size for Plot A only'},
       {key: 'bArea', label: 'Plot B — Area', type: 'text', placeholder: 'e.g. 1 or 30x60', areaInput: 'unit', hint: 'Type area, or Length x Width e.g. 30x60'},
       {key: 'bUnit', label: 'Plot B — Area Unit', type: 'select', options: GC_LAND},
       {key: 'bRate', label: 'Plot B — Rate per Marla (Rs)', type: 'number', placeholder: 'e.g. 450000', step: 'any'},
-      {key: 'bMarla', label: 'Plot B — Marla Unit (sq ft)', type: 'select', options: ['272.25', '225', '250'], default: '272.25', hint: 'Marla size for Plot B only — can differ from Plot A'}
+      {key: 'bMarla', label: 'Plot B — Marla Unit', type: 'select', options: ['272.25', '225', '250'], optionLabels: {'272.25': '272.25 sq ft', '225': '225 sq ft', '250': '250 sq ft'}, default: '272.25', hint: 'Marla size for Plot B only — can differ from Plot A'}
     ],
     compute: function(inp, S) {
       /* v5.16: each plot uses ONLY its own Marla unit below; there is
@@ -3321,15 +3341,15 @@ const CUSTOM_B = {
     var ownerI = GC_input('text', 'Owner name'); ownerI.id = 'rbOwner';
     var dateI = GC_input('date', ''); dateI.id = 'rbDate';
     var noteI = GC_input('text', 'Note (optional)'); noteI.id = 'rbNote';
-    form.appendChild(miniField('Marla Unit', marlaSel));
-    form.appendChild(pair(miniField('Location', locI), miniField('Rate per Marla (Rs)', rateI)));
-    form.appendChild(pair(miniField('Total Marla', totalMarlaI), miniField('Amount (Rs)', amountI)));
-    form.appendChild(pair(miniField('Plot Size (sq ft)', sqftI), miniField('Plot Name (optional)', nameI)));
+    form.appendChild(pair(miniField('Marla Unit', marlaSel), miniField('Location', locI)));
+    form.appendChild(pair(miniField('Rate per Marla (Rs)', rateI), miniField('Total Marla', totalMarlaI)));
+    form.appendChild(pair(miniField('Amount (Rs)', amountI), miniField('Plot Size (sq ft)', sqftI)));
     var hint = GC_el('p', '', 'Amount = Total Marla x Rate per Marla. Plot Size (sq ft) = Total Marla x Marla Unit. Type any one — the others fill themselves.');
     hint.style.cssText = 'font-size:11.5px;color:var(--muted);margin:0 0 8px;';
     form.appendChild(hint);
-    form.appendChild(pair(miniField('Khasra Number', khasraI), miniField('Owner Name', ownerI)));
-    form.appendChild(pair(miniField('Date', dateI), miniField('Note', noteI)));
+    form.appendChild(pair(miniField('Plot Name (optional)', nameI), miniField('Khasra Number', khasraI)));
+    form.appendChild(pair(miniField('Owner Name', ownerI), miniField('Date', dateI)));
+    form.appendChild(miniField('Note', noteI));
     var btnRow = GC_el('div', '');
     btnRow.style.cssText = 'display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;';
     var saveBtn = GC_btn('Save Rate', true); saveBtn.id = 'rbSaveRate';
@@ -3347,7 +3367,6 @@ const CUSTOM_B = {
     var searchI = GC_input('text', T('Search rates…'));
     searchI.id = 'rbSearch';
     searchI.addEventListener('input', function() { searchQ = searchI.value.trim().toLowerCase(); render(); });
-    filterRow.style.gridTemplateColumns = 'minmax(0,1fr)';
     filterRow.appendChild(miniField('Marla Filter', filterSel));
     filterRow.appendChild(miniField('Search', searchI));
     wrap.appendChild(filterRow);
@@ -7322,6 +7341,13 @@ const CUSTOM_E = {
       var p = document.createElement('p');
       p.textContent = T('No calculation yet. Use any calculator first, then come back here to make a PDF.');
       el.appendChild(p);
+      var disRow = document.createElement('div'); disRow.className = 'pdf-fab-row';
+      var disBtn = document.createElement('button');
+      disBtn.id = 'gcShareMakePdf'; disBtn.type = 'button'; disBtn.className = 'pdf-fab'; disBtn.disabled = true;
+      disBtn.setAttribute('aria-label', T('📄 PDF')); disBtn.title = T('📄 PDF');
+      disBtn.innerHTML = '<span class="pi">📄</span><span class="pl"></span>';
+      disBtn.querySelector('.pl').textContent = T('📄 PDF').replace('📄 ', '');
+      disRow.appendChild(disBtn); el.appendChild(disRow);
     } else {
       /* v3.3: dark text on the light preview card (was white-on-white). */
       var box = document.createElement('div');
@@ -7332,8 +7358,10 @@ const CUSTOM_E = {
       el.appendChild(box);
       var pdfBtn = document.createElement('button');
       pdfBtn.id = 'gcShareMakePdf';
-      pdfBtn.textContent = T('📄 PDF');
-      pdfBtn.style.cssText = 'display:block;width:100%;min-height:38px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:14px;font-weight:600;';
+      pdfBtn.type = 'button'; pdfBtn.className = 'pdf-fab';
+      pdfBtn.setAttribute('aria-label', T('📄 PDF')); pdfBtn.title = T('📄 PDF');
+      pdfBtn.innerHTML = '<span class="pi">📄</span><span class="pl"></span>';
+      pdfBtn.querySelector('.pl').textContent = T('📄 PDF').replace('📄 ', '');
       pdfBtn.onclick = function () {
         if (window.jspdf && window.jspdf.jsPDF) {
           var lines = [(last.calcName || 'Calculation') + ' — GrandCalc'];
@@ -7345,7 +7373,8 @@ const CUSTOM_E = {
           toast('PDF could not be created on this device.');
         }
       };
-      el.appendChild(pdfBtn);
+      var pdfRow = document.createElement('div'); pdfRow.className = 'pdf-fab-row';
+      pdfRow.appendChild(pdfBtn); el.appendChild(pdfRow);
     }
     var note = document.createElement('p');
     note.style.cssText = 'font-size:13px;color:#555;margin-top:10px;';
@@ -8172,10 +8201,10 @@ function GC_hintPunct(t) { t = String(t == null ? '' : t).trim(); if (!t) return
     var opts = field.options || [];
     var searchHtml = opts.length > 20 ? '<div class="dd-search"><input type="search" class="dd-search-in" placeholder="🔍 ' + esc(T('Search country…')) + '" autocomplete="off"></div>' : '';
     var cur = value != null && value !== '' ? value : '';
-    var label = cur === '' ? T(field.placeholder || 'Select') : cur;
+    var label = cur === '' ? T(field.placeholder || 'Select') : T((field.optionLabels && field.optionLabels[cur]) || cur);
     var html = '<div class="dd"><button type="button" class="dd-field"><span class="dd-val' + (cur === '' ? ' ph' : '') + '">' + esc(label) + '</span><span class="dd-caret">▾</span></button>' +
       '<div class="dd-panel" hidden>' + searchHtml + opts.map(function (o) {
-        return '<button type="button" class="dd-opt' + (String(o) === String(cur) ? ' selected' : '') + '" data-val="' + esc(o) + '"><span>' + esc(o) + '</span><span class="ck">✓</span></button>';
+        return '<button type="button" class="dd-opt' + (String(o) === String(cur) ? ' selected' : '') + '" data-val="' + esc(o) + '"><span>' + esc(T((field.optionLabels && field.optionLabels[o]) || o)) + '</span><span class="ck">✓</span></button>';
       }).join('') + '</div></div>';
     return html;
   }
@@ -8238,8 +8267,6 @@ function GC_hintPunct(t) { t = String(t == null ? '' : t).trim(); if (!t) return
     'bmi-calculator:hunit': {icons: {'Feet & Inches':'📏','Centimeters':'📐'}, short: {'Feet & Inches':'Ft / In','Centimeters':'Cm'}},
     'full-house-cost:type': {icons: {'Grey Structure':'🏗️','Grey + Finishing':'🏠','Luxury Complete':'✨'}, short: {'Grey Structure':'Grey','Grey + Finishing':'Finishing','Luxury Complete':'Luxury'}},
     'income-tax-calculator:taxYear': {icons: {'Tax Year 2026-27':'📅','Tax Year 2025-26':'📅'}, short: {'Tax Year 2026-27':'2026-27','Tax Year 2025-26':'2025-26'}},
-    'plot-comparison:aMarla': {icons: {'272.25':'📐','225':'📐','250':'📐'}, short: {'272.25':'272.25 sq ft','225':'225 sq ft','250':'250 sq ft'}},
-    'plot-comparison:bMarla': {icons: {'272.25':'📐','225':'📐','250':'📐'}, short: {'272.25':'272.25 sq ft','225':'225 sq ft','250':'250 sq ft'}}
   };
   function gcChipDef(f) {
     if (!curCalc || f.type !== 'select') return null;
@@ -8388,13 +8415,12 @@ function GC_hintPunct(t) { t = String(t == null ? '' : t).trim(); if (!t) return
       var warn = out.note.indexOf('⚠') === 0 || out.note.toLowerCase().indexOf('warning') === 0;
       html += warn ? '<p class="rwarn">' + esc(T(out.note)) + '</p>' : '<p class="rnote">' + esc(T(out.note)) + '</p>';
     }
-    /* v5.21 (Boss 2026-12-16): no Save Plot button in calculators and
-       no combined Share / PDF button — one clean full-width PDF button
-       under every result. Saved Plots itself stays (Settings list +
-       Rate Book / Plot Record). With no calculated rows yet (prompt
-       only) the button is disabled so no empty PDF can be made. */
+    /* v5.21: no Save Plot, one PDF button. v5.22 (Boss): that button is
+       small and ROUND, neat in the result corner. With no calculated
+       rows yet (prompt only) it is disabled — no empty PDF. */
     var hasRows = secs.some(function (sec) { return (sec.rows || []).length > 0; });
-    box.innerHTML = html + '<div class="btnrow"><button type="button" class="btn block" id="btnPdfCalc"' + (hasRows ? '' : ' disabled') + '>' + T('📄 PDF') + '</button></div>';
+    var _pdfLab = T('📄 PDF').replace('📄 ', '');
+    box.innerHTML = html + '<div class="pdf-fab-row"><button type="button" class="pdf-fab" id="btnPdfCalc" aria-label="' + esc(T('📄 PDF')) + '" title="' + esc(T('📄 PDF')) + '"' + (hasRows ? '' : ' disabled') + '><span class="pi">📄</span><span class="pl">' + esc(_pdfLab) + '</span></button></div>';
     box.classList.add('on');
     curResult = out;
     $('btnPdfCalc').addEventListener('click', makeCurrentCalcPdf);
@@ -8572,7 +8598,8 @@ function GC_hintPunct(t) { t = String(t == null ? '' : t).trim(); if (!t) return
     var fld = form.querySelector('.fld[data-fkey="' + key + '"]');
     if (!fld) return;
     var valEl = fld.querySelector('.dd-val');
-    if (valEl) { valEl.textContent = value; valEl.classList.remove('ph'); }
+    var _selOpt = fld.querySelector('.dd-opt[data-val="' + value + '"]');
+    if (valEl) { valEl.textContent = _selOpt ? _selOpt.querySelector('span').textContent : value; valEl.classList.remove('ph'); }
     fld.querySelectorAll('.dd-opt').forEach(function (o) { o.classList.toggle('selected', o.getAttribute('data-val') === value); });
     fld.querySelectorAll('.chip-tab').forEach(function (o) { o.classList.toggle('on', o.getAttribute('data-chipval') === value); });
   }
@@ -9277,6 +9304,7 @@ function GC_hintPunct(t) { t = String(t == null ? '' : t).trim(); if (!t) return
       if (!tabOk) curTab = calc.tabs[0].id;
     }
     $('calcTitle').textContent = calc.icon + ' ' + T(calc.name);
+    $('calcHeadMarla').innerHTML = '';
     var tabHtml = '';
     if (calc.tabs) {
       tabHtml = '<div class="mini-tabs">' + calc.tabs.map(function (t) {
@@ -9337,9 +9365,15 @@ function GC_hintPunct(t) { t = String(t == null ? '' : t).trim(); if (!t) return
         saveSettings();
         runCalc();
       });
-      var _tabs = form.querySelector('.mini-tabs');
-      if (_tabs && _tabs.nextSibling) form.insertBefore(_mr, _tabs.nextSibling);
-      else form.insertBefore(_mr, form.firstChild);
+      /* v5.22: on Shape the Marla dropdown sits under the title in the
+         header left space beside the (bigger) diagram — Boss screenshot
+         blue-line spot. Unit Converter Area keeps it in its section. */
+      if (calc.id === 'shape-calculator') $('calcHeadMarla').appendChild(_mr);
+      else {
+        var _tabs = form.querySelector('.mini-tabs');
+        if (_tabs && _tabs.nextSibling) form.insertBefore(_mr, _tabs.nextSibling);
+        else form.insertBefore(_mr, form.firstChild);
+      }
     }
     /* v5.20: tabs wrap in a grid — every tab is on the page, nothing
        scrolls off-screen, so no scrollIntoView is needed. */
@@ -9431,7 +9465,7 @@ function GC_hintPunct(t) { t = String(t == null ? '' : t).trim(); if (!t) return
         opt.addEventListener('click', function () {
           var v = opt.getAttribute('data-val');
           curInputs[f.key] = v;
-          dd.querySelector('.dd-val').textContent = v;
+          dd.querySelector('.dd-val').textContent = opt.querySelector('span').textContent;
           dd.querySelector('.dd-val').classList.remove('ph');
           panel.querySelectorAll('.dd-opt').forEach(function (o) { o.classList.toggle('selected', o === opt); });
           panel.hidden = true;
