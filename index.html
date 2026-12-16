@@ -566,11 +566,22 @@ h2.sec{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing
 /* v5.39 (Boss): ek appliance = ek slot, Qty | Watt | Hours ek saath */
 .slotbox{border:1px solid var(--line);border-radius:10px;padding:6px 7px 0;margin-bottom:6px;background:var(--card);}
 .slot-head{font-size:12px;font-weight:700;color:var(--text);margin-bottom:4px;}
-/* v5.40 (Boss screenshot): teeno cell EK hi row mein, har phone width par —
+/* v5.41 (Boss screenshot): teeno cell EK hi row mein, har phone width par —
    Qty | Watt | Hours filter waly, barabar width, neechy khali jagah nahi. */
 .frow3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-items:start;}
 .slotbox .frow2{gap:6px;}
 .slotbox .fld{margin-bottom:5px;}
+/* v5.41 (Boss): aisi hi slot setting jahan zarorat ho — related 3 cell EK row, short label, compact */
+.row3box{gap:6px;align-items:start;}
+.row3box:empty,.frow2:empty{display:none}
+.row3box .fld{margin-bottom:3px;}
+.row3box .fld .outhint{font-size:10px;line-height:1.15;}
+.row3box .fld label{font-size:10.5px;margin:0 1px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.row3box .fld .cellbox input[type="number"],.row3box .fld .cellbox input[type="text"],.row3box .fld .cellbox input[type="date"]{height:32px;padding:0 7px;font-size:14px;}
+.row3box .fld .cellbox .dd-field{height:32px;padding:0 19px 0 7px;font-size:14px;}
+.row3box .dd-field .dd-caret{right:6px;font-size:10px;}
+html[dir="rtl"] .row3box .fld .cellbox .dd-field{padding:0 7px 0 19px;}
+html[dir="rtl"] .row3box .dd-field .dd-caret{right:auto;left:6px;}
 .slotbox .fld label{font-size:10.5px;margin:0 1px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .slotbox .fld .cellbox input[type="number"],.slotbox .fld .cellbox input[type="text"]{height:32px;padding:0 7px;font-size:14px;}
 .slotbox .fld .cellbox .dd-field{height:32px;padding:0 19px 0 7px;font-size:14px;}
@@ -891,7 +902,7 @@ html[dir="rtl"] .pdfprev-table td:last-child{direction:ltr; unicode-bidi:embed;}
 
 <header class="app-head">
   <img class="logo" src="data:image/webp;base64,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" alt="GrandCalc logo">
-  <div class="ttl"><b>Grand<span>Calc</span></b><small><span data-i18n="Land • Construction • Daily">Land • Construction • Daily</span> • v5.40</small></div>
+  <div class="ttl"><b>Grand<span>Calc</span></b><small><span data-i18n="Land • Construction • Daily">Land • Construction • Daily</span> • v5.41</small></div>
   <button class="icon-btn" type="button" id="btnSearchToggle" aria-label="Search">🔍</button>
   <button class="icon-btn" type="button" data-goto="#/settings" aria-label="Settings">⚙️</button>
 </header>
@@ -940,7 +951,7 @@ html[dir="rtl"] .pdfprev-table td:last-child{direction:ltr; unicode-bidi:embed;}
     <div class="setrow"><div class="sl"><b data-i18n="🔐 Backup &amp; Lock">🔐 Backup &amp; Lock</b><span data-i18n="Backup your data, set a PIN or fingerprint lock.">Backup your data, set a PIN or fingerprint lock.</span><span id="lockStatusLine" style="font-size:11px;color:var(--muted);margin-left:6px;"></span></div><button class="btn" id="btnOpenBackup" type="button" data-i18n="Open">Open</button></div>
     <div class="setrow"><div class="sl"><b data-i18n="🗑️ Reset All Data">🗑️ Reset All Data</b><span data-i18n="Delete all plots, rates, saved PDFs and lock settings.">Delete all plots, rates, saved PDFs and lock settings.</span></div><button class="btn danger" id="btnResetAll" type="button" data-i18n="Reset">Reset</button></div>
     <div class="setrow"><div class="sl"><b data-i18n="ℹ️ About GrandCalc">ℹ️ About GrandCalc</b><span>Version 5.40 • <span data-i18n="43 calculators • Data stays on your device.">43 calculators • Data stays on your device.</span></span></div><button class="btn" id="btnAbout" type="button" data-i18n="About">About</button></div>
-    <p class="small" style="text-align:center;margin-top:16px;">GrandCalc v5.40 • <span data-i18n="Land, Construction &amp; Daily Calculators">Land, Construction &amp; Daily Calculators</span></p>
+    <p class="small" style="text-align:center;margin-top:16px;">GrandCalc v5.41 • <span data-i18n="Land, Construction &amp; Daily Calculators">Land, Construction &amp; Daily Calculators</span></p>
   </section>
 
   <!-- ABOUT -->
@@ -2081,19 +2092,19 @@ const CALCS_A = [
     fields: [
       {key: 'shape', label: 'Shape', type: 'select', options: ['Rectangle', 'Square', 'Triangle', 'Circle', 'Irregular (Trapezoid)', 'Pentagon', 'Hexagon', 'Octagon', 'Parallelogram', 'Rhombus', 'Ellipse', 'Free Shape']},
       {key: 'triType', label: 'Triangle Type', type: 'select', options: ['Base x Height', 'Right Triangle', 'Equilateral', 'Isosceles', 'Scalene (3 Sides)'], default: 'Base x Height', hint: 'Pick the triangle kind — only its sides will show'},
-      {key: 'length', label: 'Length (ft) / Side A', type: 'number', placeholder: 'e.g. 40', step: 'any'},
-      {key: 'width', label: 'Width (ft) / Side B', type: 'number', placeholder: 'e.g. 30', step: 'any'},
+      {key: 'length', row3: 'dim', shortLabel: 'Length (ft)', label: 'Length (ft) / Side A', type: 'number', placeholder: 'e.g. 40', step: 'any'},
+      {key: 'width', row3: 'dim', shortLabel: 'Width (ft)', label: 'Width (ft) / Side B', type: 'number', placeholder: 'e.g. 30', step: 'any'},
       {key: 'base', label: 'Base (ft)', type: 'number', placeholder: 'e.g. 30', step: 'any'},
-      {key: 'height', label: 'Height (ft)', type: 'number', placeholder: 'e.g. 20', step: 'any'},
+      {key: 'height', row3: 'dim', shortLabel: 'Height (ft)', label: 'Height (ft)', type: 'number', placeholder: 'e.g. 20', step: 'any'},
       {key: 'radius', label: 'Radius (ft)', type: 'number', placeholder: 'e.g. 10', step: 'any', hint: 'Centre to edge distance — half of the full width'},
       {key: 'side', label: 'Side A (ft)', type: 'number', placeholder: 'e.g. 25', step: 'any'},
       {key: 'diag1', label: 'Diagonal 1 (ft)', type: 'number', placeholder: 'e.g. 12', step: 'any', hint: 'Corner to opposite corner, first line'},
       {key: 'diag2', label: 'Diagonal 2 (ft)', type: 'number', placeholder: 'e.g. 8', step: 'any', hint: 'Corner to opposite corner, second line'},
       {key: 'semiMajor', label: 'Semi-major Axis (ft)', type: 'number', placeholder: 'e.g. 10', step: 'any', hint: 'Half of the longest width of the oval'},
       {key: 'semiMinor', label: 'Semi-minor Axis (ft)', type: 'number', placeholder: 'e.g. 6', step: 'any', hint: 'Half of the shortest width of the oval'},
-      {key: 'sideA', label: 'Side A (ft)', type: 'number', placeholder: 'e.g. 10', step: 'any'},
-      {key: 'sideB', label: 'Side B (ft)', type: 'number', placeholder: 'e.g. 12', step: 'any'},
-      {key: 'sideC', label: 'Side C (ft)', type: 'number', placeholder: 'e.g. 14', step: 'any'},
+      {key: 'sideA', row3: 'scalene', shortLabel: 'Side A (ft)', label: 'Side A (ft)', type: 'number', placeholder: 'e.g. 10', step: 'any'},
+      {key: 'sideB', row3: 'scalene', shortLabel: 'Side B (ft)', label: 'Side B (ft)', type: 'number', placeholder: 'e.g. 12', step: 'any'},
+      {key: 'sideC', row3: 'scalene', shortLabel: 'Side C (ft)', label: 'Side C (ft)', type: 'number', placeholder: 'e.g. 14', step: 'any'},
     ],
     compute: _shapeCompute
   },
@@ -2107,54 +2118,54 @@ const CALCS_A = [
     fields: [
       {key: 'category', label: 'Category', type: 'select', options: ['Length', 'Weight', 'Volume', 'Temperature', 'Area', 'Time', 'Fuel', 'Gold']},
       {key: 'value', label: 'Value / Weight (Tola)', type: 'number', placeholder: 'e.g. 10', step: 'any'},
-      {key: 'from', label: 'From Unit', type: 'select', options: ['Millimeter', 'Centimeter', 'Meter', 'Kilometer', 'Inch', 'Foot', 'Yard', 'Mile', 'Gram', 'Kilogram', 'Pound', 'Ounce', 'Ton', 'Milliliter', 'Liter', 'US Gallon', 'UK Gallon', 'Cubic Meter', 'Cubic Foot', 'Drum / Barrel', 'Celsius', 'Fahrenheit', 'Kelvin', 'Sq Ft', 'Sq Yard', 'Sq Meter', 'Marla', 'Kanal', 'Acre', 'Hectare', 'Second', 'Minute', 'Hour', 'Day', 'Week', 'Tola', 'Masha', 'Ratti', 'Maund', 'Seer']},
-      {key: 'to', label: 'To Unit', type: 'select', options: ['Millimeter', 'Centimeter', 'Meter', 'Kilometer', 'Inch', 'Foot', 'Yard', 'Mile', 'Gram', 'Kilogram', 'Pound', 'Ounce', 'Ton', 'Milliliter', 'Liter', 'US Gallon', 'UK Gallon', 'Cubic Meter', 'Cubic Foot', 'Drum / Barrel', 'Celsius', 'Fahrenheit', 'Kelvin', 'Sq Ft', 'Sq Yard', 'Sq Meter', 'Marla', 'Kanal', 'Acre', 'Hectare', 'Second', 'Minute', 'Hour', 'Day', 'Week', 'Tola', 'Masha', 'Ratti', 'Maund', 'Seer']},
+      {key: 'from', row3: 'conv', shortLabel: 'From', label: 'From Unit', type: 'select', options: ['Millimeter', 'Centimeter', 'Meter', 'Kilometer', 'Inch', 'Foot', 'Yard', 'Mile', 'Gram', 'Kilogram', 'Pound', 'Ounce', 'Ton', 'Milliliter', 'Liter', 'US Gallon', 'UK Gallon', 'Cubic Meter', 'Cubic Foot', 'Drum / Barrel', 'Celsius', 'Fahrenheit', 'Kelvin', 'Sq Ft', 'Sq Yard', 'Sq Meter', 'Marla', 'Kanal', 'Acre', 'Hectare', 'Second', 'Minute', 'Hour', 'Day', 'Week', 'Tola', 'Masha', 'Ratti', 'Maund', 'Seer']},
+      {key: 'to', row3: 'conv', shortLabel: 'To', label: 'To Unit', type: 'select', options: ['Millimeter', 'Centimeter', 'Meter', 'Kilometer', 'Inch', 'Foot', 'Yard', 'Mile', 'Gram', 'Kilogram', 'Pound', 'Ounce', 'Ton', 'Milliliter', 'Liter', 'US Gallon', 'UK Gallon', 'Cubic Meter', 'Cubic Foot', 'Drum / Barrel', 'Celsius', 'Fahrenheit', 'Kelvin', 'Sq Ft', 'Sq Yard', 'Sq Meter', 'Marla', 'Kanal', 'Acre', 'Hectare', 'Second', 'Minute', 'Hour', 'Day', 'Week', 'Tola', 'Masha', 'Ratti', 'Maund', 'Seer']},
       {key: 'carat', label: 'Gold Carat', type: 'select', options: ['24', '22', '21', '18']},
       {key: 'ratePerTola', label: 'Rate per Tola 24K (Rs)', type: 'number', placeholder: 'e.g. 300000', step: 'any'}
     ],
     compute: function(inp, S) { return _unit10Compute(inp, S); },
     tabs: [
       {id: 'length', icon: '📏', label: 'Length', fields: [
-        {key: 'value', label: 'Value', type: 'number', placeholder: 'e.g. 10', step: 'any'},
-        {key: 'from', label: 'From', type: 'select', options: ['Millimeter', 'Centimeter', 'Meter', 'Kilometer', 'Inch', 'Foot', 'Yard', 'Mile']},
-        {key: 'to', label: 'To', type: 'select', options: ['Millimeter', 'Centimeter', 'Meter', 'Kilometer', 'Inch', 'Foot', 'Yard', 'Mile']}
+        {key: 'value', row3: 'conv', shortLabel: 'Value', label: 'Value', type: 'number', placeholder: 'e.g. 10', step: 'any'},
+        {key: 'from', row3: 'conv', shortLabel: 'From', label: 'From', type: 'select', options: ['Millimeter', 'Centimeter', 'Meter', 'Kilometer', 'Inch', 'Foot', 'Yard', 'Mile']},
+        {key: 'to', row3: 'conv', shortLabel: 'To', label: 'To', type: 'select', options: ['Millimeter', 'Centimeter', 'Meter', 'Kilometer', 'Inch', 'Foot', 'Yard', 'Mile']}
       ], compute: function(inp, S) { return _unit10Compute({category: 'Length', value: inp.value, from: inp.from, to: inp.to}, S); }},
       {id: 'weight', icon: '⚖️', label: 'Weight', fields: [
-        {key: 'value', label: 'Value', type: 'number', placeholder: 'e.g. 10', step: 'any'},
-        {key: 'from', label: 'From', type: 'select', options: ['Gram', 'Kilogram', 'Maund', 'Seer', 'Tola', 'Pound', 'Ounce', 'Ton'], hint: '1 Maund = 40 Kg, 1 Seer = 1 Kg, 1 Tola = 11.6638 g'},
-        {key: 'to', label: 'To', type: 'select', options: ['Gram', 'Kilogram', 'Maund', 'Seer', 'Tola', 'Pound', 'Ounce', 'Ton']}
+        {key: 'value', row3: 'conv', shortLabel: 'Value', label: 'Value', type: 'number', placeholder: 'e.g. 10', step: 'any'},
+        {key: 'from', row3: 'conv', shortLabel: 'From', label: 'From', type: 'select', options: ['Gram', 'Kilogram', 'Maund', 'Seer', 'Tola', 'Pound', 'Ounce', 'Ton'], hint: '1 Maund = 40 Kg, 1 Seer = 1 Kg, 1 Tola = 11.6638 g'},
+        {key: 'to', row3: 'conv', shortLabel: 'To', label: 'To', type: 'select', options: ['Gram', 'Kilogram', 'Maund', 'Seer', 'Tola', 'Pound', 'Ounce', 'Ton']}
       ], compute: function(inp, S) { return _unit10Compute({category: 'Weight', value: inp.value, from: inp.from, to: inp.to}, S); }},
       {id: 'volume', icon: '🛢️', label: 'Volume', fields: [
-        {key: 'value', label: 'Value', type: 'number', placeholder: 'e.g. 10', step: 'any'},
-        {key: 'from', label: 'From', type: 'select', options: ['Milliliter', 'Liter', 'US Gallon', 'UK Gallon', 'Cubic Meter', 'Cubic Foot', 'Drum / Barrel']},
-        {key: 'to', label: 'To', type: 'select', options: ['Milliliter', 'Liter', 'US Gallon', 'UK Gallon', 'Cubic Meter', 'Cubic Foot', 'Drum / Barrel']}
+        {key: 'value', row3: 'conv', shortLabel: 'Value', label: 'Value', type: 'number', placeholder: 'e.g. 10', step: 'any'},
+        {key: 'from', row3: 'conv', shortLabel: 'From', label: 'From', type: 'select', options: ['Milliliter', 'Liter', 'US Gallon', 'UK Gallon', 'Cubic Meter', 'Cubic Foot', 'Drum / Barrel']},
+        {key: 'to', row3: 'conv', shortLabel: 'To', label: 'To', type: 'select', options: ['Milliliter', 'Liter', 'US Gallon', 'UK Gallon', 'Cubic Meter', 'Cubic Foot', 'Drum / Barrel']}
       ], compute: function(inp, S) { return _unit10Compute({category: 'Volume', value: inp.value, from: inp.from, to: inp.to}, S); }},
       {id: 'temperature', icon: '🌡️', label: 'Temperature', fields: [
-        {key: 'value', label: 'Value', type: 'number', placeholder: 'e.g. 100', step: 'any'},
-        {key: 'from', label: 'From', type: 'select', options: ['Celsius', 'Fahrenheit', 'Kelvin']},
-        {key: 'to', label: 'To', type: 'select', options: ['Celsius', 'Fahrenheit', 'Kelvin']}
+        {key: 'value', row3: 'conv', shortLabel: 'Value', label: 'Value', type: 'number', placeholder: 'e.g. 100', step: 'any'},
+        {key: 'from', row3: 'conv', shortLabel: 'From', label: 'From', type: 'select', options: ['Celsius', 'Fahrenheit', 'Kelvin']},
+        {key: 'to', row3: 'conv', shortLabel: 'To', label: 'To', type: 'select', options: ['Celsius', 'Fahrenheit', 'Kelvin']}
       ], compute: function(inp, S) { return _unit10Compute({category: 'Temperature', value: inp.value, from: inp.from, to: inp.to}, S); }},
       {id: 'area', icon: '📐', label: 'Area', fields: [
-        {key: 'value', label: 'Value', type: 'text', placeholder: 'e.g. 10 or 30x60', areaInput: 'unit', hint: 'Type area, or Length x Width e.g. 30x60'},
-        {key: 'from', label: 'From', type: 'select', options: ['Sq Ft', 'Sq Yard', 'Sq Meter', 'Marla', 'Kanal', 'Bigha', 'Acre', 'Murabba', 'Hectare']},
-        {key: 'to', label: 'To', type: 'select', options: ['Sq Ft', 'Sq Yard', 'Sq Meter', 'Marla', 'Kanal', 'Bigha', 'Acre', 'Murabba', 'Hectare']},
+        {key: 'value', row3: 'conv', shortLabel: 'Value', label: 'Value', type: 'text', placeholder: 'e.g. 10 or 30x60', areaInput: 'unit', hint: 'Type area, or Length x Width e.g. 30x60'},
+        {key: 'from', row3: 'conv', shortLabel: 'From', label: 'From', type: 'select', options: ['Sq Ft', 'Sq Yard', 'Sq Meter', 'Marla', 'Kanal', 'Bigha', 'Acre', 'Murabba', 'Hectare']},
+        {key: 'to', row3: 'conv', shortLabel: 'To', label: 'To', type: 'select', options: ['Sq Ft', 'Sq Yard', 'Sq Meter', 'Marla', 'Kanal', 'Bigha', 'Acre', 'Murabba', 'Hectare']},
         {key: 'priceRate', label: 'Rate (Rs) — for Price', type: 'number', placeholder: 'e.g. 500000', step: 'any', hint: 'Optional: type the rate to also see the total price (old Price Calculator)'},
         {key: 'priceUnit', label: 'Rate Unit', type: 'select', options: ['per Marla', 'per Kanal', 'per Sq Ft'], default: 'per Marla', hint: 'Rate is quoted per Marla, per Kanal or per Sq Ft'}
       ], compute: function(inp, S) { return _unit10Compute({category: 'Area', value: inp.value, from: inp.from, to: inp.to, priceRate: inp.priceRate, priceUnit: inp.priceUnit}, S); }},
       {id: 'time', icon: '⏰', label: 'Time', fields: [
-        {key: 'value', label: 'Value', type: 'number', placeholder: 'e.g. 2', step: 'any'},
-        {key: 'from', label: 'From', type: 'select', options: ['Second', 'Minute', 'Hour', 'Day', 'Week']},
-        {key: 'to', label: 'To', type: 'select', options: ['Second', 'Minute', 'Hour', 'Day', 'Week']}
+        {key: 'value', row3: 'conv', shortLabel: 'Value', label: 'Value', type: 'number', placeholder: 'e.g. 2', step: 'any'},
+        {key: 'from', row3: 'conv', shortLabel: 'From', label: 'From', type: 'select', options: ['Second', 'Minute', 'Hour', 'Day', 'Week']},
+        {key: 'to', row3: 'conv', shortLabel: 'To', label: 'To', type: 'select', options: ['Second', 'Minute', 'Hour', 'Day', 'Week']}
       ], compute: function(inp, S) { return _unit10Compute({category: 'Time', value: inp.value, from: inp.from, to: inp.to}, S); }},
       {id: 'fuel', icon: '⛽', label: 'Fuel', fields: [
-        {key: 'value', label: 'Value', type: 'number', placeholder: 'e.g. 10', step: 'any'},
-        {key: 'from', label: 'From', type: 'select', options: ['Liter', 'UK Gallon', 'US Gallon', 'Drum / Barrel'], hint: '1 Drum / Barrel = 200 litres'},
-        {key: 'to', label: 'To', type: 'select', options: ['Liter', 'UK Gallon', 'US Gallon', 'Drum / Barrel']}
+        {key: 'value', row3: 'conv', shortLabel: 'Value', label: 'Value', type: 'number', placeholder: 'e.g. 10', step: 'any'},
+        {key: 'from', row3: 'conv', shortLabel: 'From', label: 'From', type: 'select', options: ['Liter', 'UK Gallon', 'US Gallon', 'Drum / Barrel'], hint: '1 Drum / Barrel = 200 litres'},
+        {key: 'to', row3: 'conv', shortLabel: 'To', label: 'To', type: 'select', options: ['Liter', 'UK Gallon', 'US Gallon', 'Drum / Barrel']}
       ], compute: function(inp, S) { return _unit10Compute({category: 'Fuel', value: inp.value, from: inp.from, to: inp.to}, S); }},
       {id: 'gold', icon: '🥇', label: 'Gold', fields: [
-        {key: 'value', label: 'Value', type: 'number', placeholder: 'e.g. 1', step: 'any'},
-        {key: 'from', label: 'From', type: 'select', options: ['Gram', 'Tola', 'Masha', 'Ratti', 'Kilogram'], default: 'Gram'},
-        {key: 'to', label: 'To', type: 'select', options: ['Gram', 'Tola', 'Masha', 'Ratti', 'Kilogram'], default: 'Tola'},
+        {key: 'value', row3: 'conv', shortLabel: 'Value', label: 'Value', type: 'number', placeholder: 'e.g. 1', step: 'any'},
+        {key: 'from', row3: 'conv', shortLabel: 'From', label: 'From', type: 'select', options: ['Gram', 'Tola', 'Masha', 'Ratti', 'Kilogram'], default: 'Gram'},
+        {key: 'to', row3: 'conv', shortLabel: 'To', label: 'To', type: 'select', options: ['Gram', 'Tola', 'Masha', 'Ratti', 'Kilogram'], default: 'Tola'},
         {key: 'carat', label: 'Carat', type: 'select', options: ['24', '22', '21', '18'], default: '24', hint: '24K = pure gold, 22K = 91.67% pure, rest is alloy'},
         {key: 'ratePerTola', label: 'Rate per Tola 24K (Rs)', type: 'number', placeholder: 'e.g. 300000', step: 'any'}
       ], compute: function(inp, S) { return _unit10Compute({category: 'Gold', value: inp.value, from: inp.from, to: inp.to, carat: inp.carat, ratePerTola: inp.ratePerTola}, S); }}
@@ -2182,9 +2193,9 @@ const CALCS_A = [
     blurb: 'Seed and fertilizer per acre, plus crop yield and income.',
     fields: [
       {key: 'crop', label: 'Crop', type: 'select', options: ['Wheat', 'Rice', 'Cotton', 'Maize', 'Sugarcane', 'Barley', 'Sorghum', 'Pearl Millet', 'Chickpea', 'Lentil', 'Mung Bean', 'Black Gram', 'Mustard', 'Sesame', 'Sunflower', 'Soybean', 'Peanut', 'Linseed', 'Castor', 'Potato', 'Onion', 'Tomato', 'Garlic', 'Chili', 'Ginger', 'Mango', 'Banana', 'Citrus', 'Apple', 'Guava', 'Dates', 'Tobacco', 'Tea', 'Fodder', 'Cumin', 'Coriander', 'Turmeric', 'Other']},
-      {key: 'area', label: 'Area (Acre)', type: 'number', placeholder: 'e.g. 2', step: 'any'},
-      {key: 'seedRate', label: 'Seed Rate (Kg per Acre)', type: 'number', placeholder: 'e.g. 50', step: 'any', hint: 'Kg of seed per acre — wheat commonly 50'},
-      {key: 'fertBags', label: 'Fertilizer Bags (per Acre)', type: 'select', options: ['0','1','2','3','4','5','6','7','8','9','10'], default: '2', hint: 'Bags per acre — commonly 2'},
+      {key: 'area', row3: 'crop', shortLabel: 'Area (Acre)', label: 'Area (Acre)', type: 'number', placeholder: 'e.g. 2', step: 'any'},
+      {key: 'seedRate', row3: 'crop', shortLabel: 'Seed Rate', label: 'Seed Rate (Kg per Acre)', type: 'number', placeholder: 'e.g. 50', step: 'any', hint: 'Kg of seed per acre — wheat commonly 50'},
+      {key: 'fertBags', row3: 'crop', shortLabel: 'Bags / Acre', label: 'Fertilizer Bags (per Acre)', type: 'select', options: ['0','1','2','3','4','5','6','7','8','9','10'], default: '2', hint: 'Bags per acre — commonly 2'},
       {key: 'yieldPerAcre', label: 'Yield per Acre (Maund)', type: 'number', placeholder: 'e.g. 40', step: 'any', hint: 'Expected crop per acre in Maund — 1 Maund = 40 Kg'},
       {key: 'ratePerMaund', label: 'Rate per Maund (Rs)', type: 'number', placeholder: 'e.g. 4000', step: 'any', hint: 'Selling price per Maund'}
     ],
@@ -3037,9 +3048,9 @@ const CALCS_B = [
     fields: [
       {key: 'value', label: 'Property Value (Rs)', type: 'number', placeholder: 'e.g. 10000000', step: 'any'},
       {key: 'province', label: 'Province', type: 'select', options: ['Punjab', 'Sindh', 'Islamabad', 'Other']},
-      {key: 'stampRate', label: 'Stamp Duty %', type: 'number', placeholder: 'Punjab 1, Sindh 2', step: 'any', hint: 'Tax on property transfer — charged on the property value'},
-      {key: 'regRate', label: 'Registration Fee %', type: 'number', placeholder: '1', step: 'any', hint: 'Fee for registering the transfer in your name'},
-      {key: 'otherRate', label: 'Other Charges % (TMA / Transfer)', type: 'number', placeholder: 'Punjab 1', step: 'any', hint: 'TMA and transfer charges by the local authority'}
+      {key: 'stampRate', row3: 'stamp', shortLabel: 'Stamp %', label: 'Stamp Duty %', type: 'number', placeholder: 'Punjab 1, Sindh 2', step: 'any', hint: 'Tax on property transfer — charged on the property value'},
+      {key: 'regRate', row3: 'stamp', shortLabel: 'Reg. %', label: 'Registration Fee %', type: 'number', placeholder: '1', step: 'any', hint: 'Fee for registering the transfer in your name'},
+      {key: 'otherRate', row3: 'stamp', shortLabel: 'Other %', label: 'Other Charges % (TMA / Transfer)', type: 'number', placeholder: 'Punjab 1', step: 'any', hint: 'TMA and transfer charges by the local authority'}
     ],
     compute: function(inp, S) {
       var prov = inp.province || 'Punjab';
@@ -3204,9 +3215,9 @@ const CALCS_B = [
       {key: 'goldRate', section: '🥇 Gold', label: 'Rate per Tola 24K (Rs)', type: 'number', placeholder: 'e.g. 400000', step: 'any', hint: '24K gold rate — 1 Tola = 11.6638 g'},
       {key: 'silverGrams', section: '🥈 Silver', label: 'Weight (grams)', type: 'number', placeholder: 'e.g. 100', step: 'any', hint: 'Silver weight in grams'},
       {key: 'silverRate', section: '🥈 Silver', label: 'Rate per Tola (Rs)', type: 'number', placeholder: 'e.g. 5000', step: 'any', hint: '1 Tola = 11.6638 g'},
-      {key: 'cash', section: '💵 Amounts', label: 'Cash in Hand / Bank (Rs)', type: 'number', placeholder: 'e.g. 500000', step: 'any', hint: 'Cash at home + bank money'},
-      {key: 'other', section: '💵 Amounts', label: 'Other Wealth (Rs)', type: 'number', placeholder: 'e.g. 50000', step: 'any', hint: 'Money lent out — count it only if you expect it back.'},
-      {key: 'liabilities', section: '💵 Amounts', label: 'Liabilities / Debts (Rs)', type: 'number', placeholder: 'e.g. 20000', step: 'any', hint: 'Debts you owe — subtracted'}
+      {key: 'cash', row3: 'zamt', shortLabel: 'Cash (Rs)', section: '💵 Amounts', label: 'Cash in Hand / Bank (Rs)', type: 'number', placeholder: 'e.g. 500000', step: 'any', hint: 'Cash at home + bank money'},
+      {key: 'other', row3: 'zamt', shortLabel: 'Other Wealth', section: '💵 Amounts', label: 'Other Wealth (Rs)', type: 'number', placeholder: 'e.g. 50000', step: 'any', hint: 'Money lent out — count it only if you expect it back.'},
+      {key: 'liabilities', row3: 'zamt', shortLabel: 'Liabilities', section: '💵 Amounts', label: 'Liabilities / Debts (Rs)', type: 'number', placeholder: 'e.g. 20000', step: 'any', hint: 'Debts you owe — subtracted'}
     ],
     compute: function(inp, S) {
       var TOLA_G = 11.6638; /* v4.9: same constant as everywhere else */
@@ -3240,9 +3251,9 @@ const CALCS_B = [
     fields: [
       {key: 'taxYear', label: 'Tax Year', type: 'select', options: ['Tax Year 2026-27', 'Tax Year 2025-26'], default: 'Tax Year 2026-27', hint: 'Pakistan only — pick the tax year, slabs change every budget'},
       {key: 'bdType', label: 'Taxpayer Type', type: 'select', options: ['General', 'Woman / Age 65+', 'Disability / Third Gender', 'Freedom Fighter'], default: 'General', hint: 'Bangladesh only — tax-free limit depends on taxpayer type'},
-      {key: 'customRate', label: 'Your Tax Rate (%)', type: 'number', placeholder: 'e.g. 20', step: 'any', hint: 'Enter your country tax rate % — this country slabs are not built in'},
-      {key: 'customFree', label: 'Tax-Free Limit / Year (Rs)', type: 'number', placeholder: 'e.g. 12000', step: 'any', hint: 'Optional: yearly income with no tax. Leave empty if none'},
-      {key: 'monthlySalary', label: 'Monthly Salary (Rs)', type: 'number', placeholder: 'e.g. 200000', step: 'any', hint: 'Salary before tax, per month'}
+      {key: 'customRate', row3: 'tax3', shortLabel: 'Tax Rate %', label: 'Your Tax Rate (%)', type: 'number', placeholder: 'e.g. 20', step: 'any', hint: 'Enter your country tax rate % — this country slabs are not built in'},
+      {key: 'customFree', row3: 'tax3', shortLabel: 'Free Limit', label: 'Tax-Free Limit / Year (Rs)', type: 'number', placeholder: 'e.g. 12000', step: 'any', hint: 'Optional: yearly income with no tax. Leave empty if none'},
+      {key: 'monthlySalary', row3: 'tax3', shortLabel: 'Salary /month', label: 'Monthly Salary (Rs)', type: 'number', placeholder: 'e.g. 200000', step: 'any', hint: 'Salary before tax, per month'}
     ],
     compute: function(inp, S) {
       /* v5.35 (Boss 2026-12-16): Country in Income Tax — per-category
@@ -4891,9 +4902,9 @@ var CALCS_C = [
     group: 'C',
     blurb: 'Boundary wall or wire fence — posts and total cost.',
     fields: [
-      {key: 'wallLength', section: '🧱 Wall', label: 'Wall Length (ft)', type: 'number', placeholder: 'e.g. 100', step: 'any', hint: 'Boundary wall length in feet, e.g. 100'},
-      {key: 'wallHeight', section: '🧱 Wall', label: 'Wall Height (ft)', type: 'number', placeholder: 'e.g. 8', step: 'any', hint: 'Wall height in feet — 8 ft is common'},
-      {key: 'wallRate', section: '🧱 Wall', label: 'Wall Rate (Rs / sq ft)', type: 'number', placeholder: 'e.g. 400', step: 'any', hint: 'Price to build 1 sq ft of wall, e.g. Rs 400'},
+      {key: 'wallLength', row3: 'fwall', shortLabel: 'Length (ft)', section: '🧱 Wall', label: 'Wall Length (ft)', type: 'number', placeholder: 'e.g. 100', step: 'any', hint: 'Boundary wall length in feet, e.g. 100'},
+      {key: 'wallHeight', row3: 'fwall', shortLabel: 'Height (ft)', section: '🧱 Wall', label: 'Wall Height (ft)', type: 'number', placeholder: 'e.g. 8', step: 'any', hint: 'Wall height in feet — 8 ft is common'},
+      {key: 'wallRate', row3: 'fwall', shortLabel: 'Rate /sq ft', section: '🧱 Wall', label: 'Wall Rate (Rs / sq ft)', type: 'number', placeholder: 'e.g. 400', step: 'any', hint: 'Price to build 1 sq ft of wall, e.g. Rs 400'},
       {key: 'fenceLength', section: '🔗 Wire Fence', label: 'Fence Length (ft)', type: 'number', placeholder: 'e.g. 100', step: 'any', hint: 'Wire fence length in feet, e.g. 100'},
       {key: 'fenceRate', section: '🔗 Wire Fence', label: 'Wire Fence Rate (Rs / ft)', type: 'number', placeholder: 'e.g. 150', step: 'any', hint: 'Wire price for 1 ft, e.g. Rs 150'},
       {key: 'postSpacing', section: '🔗 Wire Fence', label: 'Post Spacing (ft)', type: 'number', placeholder: 'e.g. 10', step: 'any', hint: 'Gap between two posts — 8–10 ft is common'},
@@ -4937,20 +4948,20 @@ var CALCS_C = [
     fields: [
       {key: 'element', section: '📐 Size', label: 'What Are You Making?', type: 'select', options: ['Footing', 'Slab', 'Beam', 'Column', 'Lintel', 'Stairs'], hint: 'Pick the part: footing, slab, beam, column, lintel or stairs'},
       {key: 'stairType', section: '📐 Size', label: 'Stair Type', type: 'select', options: ['Straight', 'Spiral', 'Dog-legged'], default: 'Straight', hint: 'Straight is direct, Spiral turns round, Dog-legged has a landing'},
-      {key: 'totalRise', section: '📐 Size', label: 'Total Height to Climb (ft)', type: 'number', placeholder: 'e.g. 10.5', step: 'any', hint: 'Floor to next floor height, e.g. 10.5 ft'},
-      {key: 'riser', section: '📐 Size', label: 'Step Height (Riser, in)', type: 'number', placeholder: 'e.g. 7', step: 'any', hint: 'Height of one step — 6–7 in is easy to climb'},
-      {key: 'tread', section: '📐 Size', label: 'Step Width (Tread, in)', type: 'number', placeholder: 'e.g. 11', step: 'any', hint: 'Width where foot rests — 10–12 in is comfortable'},
-      {key: 'length', section: '📐 Size', label: 'Length (ft)', type: 'number', placeholder: 'e.g. 10', step: 'any', hint: 'Length in feet, e.g. 10'},
-      {key: 'width', section: '📐 Size', label: 'Width (ft)', type: 'number', placeholder: 'e.g. 1', step: 'any', hint: 'Width in feet, e.g. 3.5'},
-      {key: 'thickness', section: '📐 Size', label: 'Thickness / Depth (in)', type: 'number', placeholder: 'e.g. 6', step: 'any', hint: 'Thickness in inches — lintel 6 in, slab 5 in'},
-      {key: 'spiralDiameter', section: '📐 Size', label: 'Diameter (ft)', type: 'number', placeholder: 'e.g. 6', step: 'any', hint: 'Outer diameter of the circular stairs'},
-      {key: 'spiralHeight', section: '📐 Size', label: 'Total Height (ft)', type: 'number', placeholder: 'e.g. 10', step: 'any', hint: 'Floor to floor height in feet, e.g. 10'},
-      {key: 'spiralSteps', section: '📐 Size', label: 'Number of Steps', type: 'number', placeholder: 'e.g. 16', step: 'any', hint: 'Total steps from bottom to top, e.g. 16'},
-      {key: 'flightLength', section: '📐 Size', label: 'Flight Length (ft)', type: 'number', placeholder: 'e.g. 8', step: 'any', hint: 'One flight length — both flights are counted'},
-      {key: 'landingLength', section: '📐 Size', label: 'Landing Length (ft)', type: 'number', placeholder: 'e.g. 4', step: 'any', hint: 'Landing depth — slab spans both flights'},
-      {key: 'mix', section: '🧪 Mix & Steel', label: 'Concrete Mix', type: 'select', options: ['M10 (1:3:6)', 'M15 (1:2:4)', 'M20 (1:1.5:3)', 'M25 (1:1:2)'], default: 'M15 (1:2:4)', hint: '1:2:4 means 1 cement, 2 sand, 4 aggregate. M20 is stronger.'},
-      {key: 'barDia', section: '🧪 Mix & Steel', label: 'Steel Bar Thickness (mm)', type: 'select', options: ['4', '6', '8', '10', '12', '16'], default: '12', hint: 'Steel bar thickness — 4 mm mesh/jali, 10 mm slab, 12–16 mm beam/column'},
-      {key: 'meshSpacing', section: '🧪 Mix & Steel', label: 'Steel Mesh Spacing (in)', type: 'select', options: ['4', '5', '6', '7', '8', '9', '10', '12'], default: '6', hint: 'Centre-to-centre gap between bars in the mesh (jaal) — 6 in is common for a slab'},
+      {key: 'totalRise', row3: 'crise', shortLabel: 'Climb (ft)', section: '📐 Size', label: 'Total Height to Climb (ft)', type: 'number', placeholder: 'e.g. 10.5', step: 'any', hint: 'Floor to next floor height, e.g. 10.5 ft'},
+      {key: 'riser', row3: 'crise', shortLabel: 'Riser (in)', section: '📐 Size', label: 'Step Height (Riser, in)', type: 'number', placeholder: 'e.g. 7', step: 'any', hint: 'Height of one step — 6–7 in is easy to climb'},
+      {key: 'tread', row3: 'crise', shortLabel: 'Tread (in)', section: '📐 Size', label: 'Step Width (Tread, in)', type: 'number', placeholder: 'e.g. 11', step: 'any', hint: 'Width where foot rests — 10–12 in is comfortable'},
+      {key: 'length', row3: 'dim', shortLabel: 'Length (ft)', section: '📐 Size', label: 'Length (ft)', type: 'number', placeholder: 'e.g. 10', step: 'any', hint: 'Length in feet, e.g. 10'},
+      {key: 'width', row3: 'dim', shortLabel: 'Width (ft)', section: '📐 Size', label: 'Width (ft)', type: 'number', placeholder: 'e.g. 1', step: 'any', hint: 'Width in feet, e.g. 3.5'},
+      {key: 'thickness', row3: 'dim', shortLabel: 'Thick. (in)', section: '📐 Size', label: 'Thickness / Depth (in)', type: 'number', placeholder: 'e.g. 6', step: 'any', hint: 'Thickness in inches — lintel 6 in, slab 5 in'},
+      {key: 'spiralDiameter', row3: 'cspiral', shortLabel: 'Diameter (ft)', section: '📐 Size', label: 'Diameter (ft)', type: 'number', placeholder: 'e.g. 6', step: 'any', hint: 'Outer diameter of the circular stairs'},
+      {key: 'spiralHeight', row3: 'cspiral', shortLabel: 'Height (ft)', section: '📐 Size', label: 'Total Height (ft)', type: 'number', placeholder: 'e.g. 10', step: 'any', hint: 'Floor to floor height in feet, e.g. 10'},
+      {key: 'spiralSteps', row3: 'cspiral', shortLabel: 'Steps', section: '📐 Size', label: 'Number of Steps', type: 'number', placeholder: 'e.g. 16', step: 'any', hint: 'Total steps from bottom to top, e.g. 16'},
+      {key: 'flightLength', shortLabel: 'Flight (ft)', section: '📐 Size', label: 'Flight Length (ft)', type: 'number', placeholder: 'e.g. 8', step: 'any', hint: 'One flight length — both flights are counted'},
+      {key: 'landingLength', shortLabel: 'Landing (ft)', section: '📐 Size', label: 'Landing Length (ft)', type: 'number', placeholder: 'e.g. 4', step: 'any', hint: 'Landing depth — slab spans both flights'},
+      {key: 'mix', row3: 'cmix', shortLabel: 'Mix', section: '🧪 Mix & Steel', label: 'Concrete Mix', type: 'select', options: ['M10 (1:3:6)', 'M15 (1:2:4)', 'M20 (1:1.5:3)', 'M25 (1:1:2)'], default: 'M15 (1:2:4)', hint: '1:2:4 means 1 cement, 2 sand, 4 aggregate. M20 is stronger.'},
+      {key: 'barDia', row3: 'cmix', shortLabel: 'Bar (mm)', section: '🧪 Mix & Steel', label: 'Steel Bar Thickness (mm)', type: 'select', options: ['4', '6', '8', '10', '12', '16'], default: '12', hint: 'Steel bar thickness — 4 mm mesh/jali, 10 mm slab, 12–16 mm beam/column'},
+      {key: 'meshSpacing', row3: 'cmix', shortLabel: 'Mesh (in)', section: '🧪 Mix & Steel', label: 'Steel Mesh Spacing (in)', type: 'select', options: ['4', '5', '6', '7', '8', '9', '10', '12'], default: '6', hint: 'Centre-to-centre gap between bars in the mesh (jaal) — 6 in is common for a slab'},
       {key: 'cementRate', section: '💵 Rates', matRate: 'cement', label: 'Cement Rate (Rs / bag)', type: 'number', placeholder: 'e.g. 1200', step: 'any', hint: 'Price of one 50 kg cement bag, e.g. Rs 1,200'},
       {key: 'sandRate', section: '💵 Rates', matRate: 'sand', label: 'Sand Rate (Rs / cft)', type: 'number', placeholder: 'e.g. 80', step: 'any', hint: 'Sand price per cft (cubic foot), e.g. Rs 80'},
       {key: 'bajriRate', section: '💵 Rates', matRate: 'bajri', label: 'Aggregate Rate (Rs / cft)', type: 'number', placeholder: 'e.g. 120', step: 'any', hint: 'Aggregate is crushed stone for concrete, e.g. Rs 120'},
@@ -5171,12 +5182,12 @@ var CALCS_C = [
           {key: 'em_doorArea', label: 'One Door Area (sq ft)', type: 'text', placeholder: 'e.g. 3x7 or 21', areaInput: 'sqft', hint: 'Type door size as Length x Width, e.g. 3x7 — or area 21 sq ft'},
           {key: 'em_windows', label: 'Windows in Wall (count)', type: 'select', options: ['0','1','2','3','4','5','6','7','8','9','10'], default: '1', hint: 'Doors/windows in this wall — their area is removed'},
           {key: 'em_winArea', label: 'One Window Area (sq ft)', type: 'text', placeholder: 'e.g. 3x4 or 12', areaInput: 'sqft', hint: 'Type window size as Length x Width, e.g. 3x4 — or area 12 sq ft'},
-          {key: 'em_coats', label: 'Coats of Paint', type: 'select', options: ['1','2','3','4','5'], default: '2', hint: 'Paint layers — 2 coats is normal'},
-          {key: 'em_wallType', label: 'Wall Type', type: 'select', options: ['Smooth', 'Rough', 'Previously Painted'], default: 'Smooth', hint: 'Rough wall uses more paint; previously painted uses less'},
-          {key: 'em_wastage', label: 'Wastage / Extra (%)', type: 'select', options: ['0','5','10','15','20'], default: '10', hint: 'Extra paint for spills and touch-ups, e.g. 10%'},
-          {key: 'em_coverage', label: 'Paint Coverage (sq ft / litre)', type: 'number', placeholder: 'e.g. 120', step: 'any', hint: 'Area 1 litre covers in 1 coat — commonly 120 sq ft'},
-          {key: 'em_primerCoverage', label: 'Primer Coverage (sq ft / litre)', type: 'number', placeholder: 'e.g. 110', step: 'any', hint: 'Primer goes first on new wall; 1 litre ≈ 110 sq ft'},
-          {key: 'em_thinner', label: 'Mix Paint With', type: 'select', options: ['Water', 'Petrol / Thinner'], hint: 'Emulsion paint mixes with water only'},
+          {key: 'em_coats', row3: 'pcoat', shortLabel: 'Coats', label: 'Coats of Paint', type: 'select', options: ['1','2','3','4','5'], default: '2', hint: 'Paint layers — 2 coats is normal'},
+          {key: 'em_wallType', row3: 'pcoat', shortLabel: 'Wall Type', label: 'Wall Type', type: 'select', options: ['Smooth', 'Rough', 'Previously Painted'], default: 'Smooth', hint: 'Rough wall uses more paint; previously painted uses less'},
+          {key: 'em_wastage', row3: 'pcoat', shortLabel: 'Wastage %', label: 'Wastage / Extra (%)', type: 'select', options: ['0','5','10','15','20'], default: '10', hint: 'Extra paint for spills and touch-ups, e.g. 10%'},
+          {key: 'em_coverage', row3: 'pcov', shortLabel: 'Coverage', label: 'Paint Coverage (sq ft / litre)', type: 'number', placeholder: 'e.g. 120', step: 'any', hint: 'Area 1 litre covers in 1 coat — commonly 120 sq ft'},
+          {key: 'em_primerCoverage', row3: 'pcov', shortLabel: 'Primer Cov.', label: 'Primer Coverage (sq ft / litre)', type: 'number', placeholder: 'e.g. 110', step: 'any', hint: 'Primer goes first on new wall; 1 litre ≈ 110 sq ft'},
+          {key: 'em_thinner', row3: 'pcov', shortLabel: 'Mix With', label: 'Mix Paint With', type: 'select', options: ['Water', 'Petrol / Thinner'], hint: 'Emulsion paint mixes with water only'},
           {key: 'em_paintRate', matRate: 'paint', label: 'Paint Rate (Rs / litre)', type: 'number', placeholder: 'e.g. 800', step: 'any', hint: 'Paint price per litre, e.g. Rs 800'},
           {key: 'em_primerRate', matRate: 'primer', label: 'Primer Rate (Rs / litre)', type: 'number', placeholder: 'e.g. 600', step: 'any', hint: 'Primer price per litre, e.g. Rs 600'}
         ],
@@ -5239,9 +5250,9 @@ var CALCS_C = [
           {key: 'en_doorArea', label: 'One Door Area (sq ft)', type: 'text', placeholder: 'e.g. 3x7 or 21', areaInput: 'sqft', hint: 'Type door size as Length x Width, e.g. 3x7 — or area 21 sq ft'},
           {key: 'en_windows', label: 'Windows in Wall (count)', type: 'select', options: ['0','1','2','3','4','5','6','7','8','9','10'], default: '1', hint: 'Doors/windows in this wall — their area is removed'},
           {key: 'en_winArea', label: 'One Window Area (sq ft)', type: 'text', placeholder: 'e.g. 3x4 or 12', areaInput: 'sqft', hint: 'Type window size as Length x Width, e.g. 3x4 — or area 12 sq ft'},
-          {key: 'en_coats', label: 'Coats of Paint', type: 'select', options: ['1','2','3','4','5'], default: '2', hint: 'Paint layers — 2 coats is normal'},
-          {key: 'en_surfaceType', label: 'Surface Type', type: 'select', options: ['Smooth', 'Rough', 'Previously Painted'], default: 'Smooth', hint: 'Rough wall uses more paint; previously painted uses less'},
-          {key: 'en_wastage', label: 'Wastage / Extra (%)', type: 'select', options: ['0','5','10','15','20'], default: '10', hint: 'Extra paint for spills and touch-ups, e.g. 10%'},
+          {key: 'en_coats', row3: 'pcoat', shortLabel: 'Coats', label: 'Coats of Paint', type: 'select', options: ['1','2','3','4','5'], default: '2', hint: 'Paint layers — 2 coats is normal'},
+          {key: 'en_surfaceType', row3: 'pcoat', shortLabel: 'Surface', label: 'Surface Type', type: 'select', options: ['Smooth', 'Rough', 'Previously Painted'], default: 'Smooth', hint: 'Rough wall uses more paint; previously painted uses less'},
+          {key: 'en_wastage', row3: 'pcoat', shortLabel: 'Wastage %', label: 'Wastage / Extra (%)', type: 'select', options: ['0','5','10','15','20'], default: '10', hint: 'Extra paint for spills and touch-ups, e.g. 10%'},
           {key: 'en_coverage', label: 'Paint Coverage (sq ft / litre)', type: 'number', placeholder: 'e.g. 140', step: 'any', hint: 'Area 1 litre covers in 1 coat — commonly 140 sq ft'},
           {key: 'en_ratio', label: 'Paint : Thinner Ratio', type: 'select', options: ['3:1', '4:1'], hint: '3:1 = 3 parts paint + 1 part thinner'},
           {key: 'en_paintRate', matRate: 'paint', label: 'Paint Rate (Rs / litre)', type: 'number', placeholder: 'e.g. 900', step: 'any', hint: 'Paint price per litre, e.g. Rs 900'},
@@ -5395,9 +5406,9 @@ var CALCS_C = [
           {key: 'pl_doorArea', label: 'One Door Area (sq ft)', type: 'text', placeholder: 'e.g. 3x7 or 21', areaInput: 'sqft', hint: 'Type door size as Length x Width, e.g. 3x7 — or area 21 sq ft'},
           {key: 'pl_windows', label: 'Windows in Wall (count)', type: 'select', options: ['0','1','2','3','4','5','6','7','8','9','10'], default: '0', hint: 'Doors/windows in this wall — their area is removed'},
           {key: 'pl_winArea', label: 'One Window Area (sq ft)', type: 'text', placeholder: 'e.g. 3x4 or 12', areaInput: 'sqft', hint: 'Type window size as Length x Width, e.g. 3x4 — or area 12 sq ft'},
-          {key: 'pl_type', label: 'Plaster Type', type: 'select', options: ['Internal (12 mm, 1:6)', 'External (18 mm, 1:4)', 'External (15 mm, 1:5)', 'Ceiling (8 mm, 1:4)'], hint: 'Inside wall, outside wall or ceiling? Ratio = cement : sand'},
-          {key: 'pl_cementRate', matRate: 'cement', label: 'Cement Rate (Rs / bag)', type: 'number', placeholder: 'e.g. 1200', step: 'any', hint: 'Price of one 50 kg cement bag, e.g. Rs 1,200'},
-          {key: 'pl_sandRate', matRate: 'sand', label: 'Sand Rate (Rs / cft)', type: 'number', placeholder: 'e.g. 80', step: 'any', hint: 'Sand price per cft (cubic foot), e.g. Rs 80'}
+          {key: 'pl_type', row3: 'plaster3', shortLabel: 'Type', label: 'Plaster Type', type: 'select', options: ['Internal (12 mm, 1:6)', 'External (18 mm, 1:4)', 'External (15 mm, 1:5)', 'Ceiling (8 mm, 1:4)'], hint: 'Inside wall, outside wall or ceiling? Ratio = cement : sand'},
+          {key: 'pl_cementRate', row3: 'plaster3', shortLabel: 'Cement Rate', matRate: 'cement', label: 'Cement Rate (Rs / bag)', type: 'number', placeholder: 'e.g. 1200', step: 'any', hint: 'Price of one 50 kg cement bag, e.g. Rs 1,200'},
+          {key: 'pl_sandRate', row3: 'plaster3', shortLabel: 'Sand Rate', matRate: 'sand', label: 'Sand Rate (Rs / cft)', type: 'number', placeholder: 'e.g. 80', step: 'any', hint: 'Sand price per cft (cubic foot), e.g. Rs 80'}
         ],
         compute: function(inp, S) {
           var gross = GCn(inp.pl_wallLength) * GCn(inp.pl_wallHeight);
@@ -5485,9 +5496,9 @@ var CALCS_C = [
         id: 'bricks', icon: '🧱',
         label: 'Bricks',
         fields: [
-          {key: 'br_wallLength', label: 'Wall Length (ft)', type: 'number', placeholder: 'e.g. 10', step: 'any', hint: 'Wall length in feet, e.g. 10'},
-          {key: 'br_wallHeight', label: 'Wall Height (ft)', type: 'number', placeholder: 'e.g. 10', step: 'any', hint: 'Wall height in feet, e.g. 10'},
-          {key: 'br_thickness', label: 'Wall Thickness', type: 'select', options: ['4.5 in', '9 in'], hint: '4.5 in = single (half) wall, 9 in = double (full) wall'},
+          {key: 'br_wallLength', row3: 'bwall', shortLabel: 'Length (ft)', label: 'Wall Length (ft)', type: 'number', placeholder: 'e.g. 10', step: 'any', hint: 'Wall length in feet, e.g. 10'},
+          {key: 'br_wallHeight', row3: 'bwall', shortLabel: 'Height (ft)', label: 'Wall Height (ft)', type: 'number', placeholder: 'e.g. 10', step: 'any', hint: 'Wall height in feet, e.g. 10'},
+          {key: 'br_thickness', row3: 'bwall', shortLabel: 'Thickness', label: 'Wall Thickness', type: 'select', options: ['4.5 in', '9 in'], hint: '4.5 in = single (half) wall, 9 in = double (full) wall'},
           {key: 'br_doors', label: 'Doors in Wall (count)', type: 'select', options: ['0','1','2','3','4','5','6','7','8','9','10'], default: '0', hint: 'Doors/windows in this wall — their area is removed'},
           {key: 'br_doorArea', label: 'One Door Area (sq ft)', type: 'text', placeholder: 'e.g. 3x7 or 21', areaInput: 'sqft', hint: 'Type door size as Length x Width, e.g. 3x7 — or area 21 sq ft'},
           {key: 'br_windows', label: 'Windows in Wall (count)', type: 'select', options: ['0','1','2','3','4','5','6','7','8','9','10'], default: '0', hint: 'Doors/windows in this wall — their area is removed'},
@@ -5519,9 +5530,9 @@ var CALCS_C = [
         id: 'blocks', icon: '⬜',
         label: 'Blocks',
         fields: [
-          {key: 'bl_wallLength', label: 'Wall Length (ft)', type: 'number', placeholder: 'e.g. 10', step: 'any', hint: 'Wall length in feet, e.g. 10'},
-          {key: 'bl_wallHeight', label: 'Wall Height (ft)', type: 'number', placeholder: 'e.g. 10', step: 'any', hint: 'Wall height in feet, e.g. 10'},
-          {key: 'bl_size', label: 'Block Size', type: 'select', options: ['16×8×8 in', '16×8×6 in', '16×8×4 in'], hint: 'Block length × height × thickness, in inches'},
+          {key: 'bl_wallLength', row3: 'bwall', shortLabel: 'Length (ft)', label: 'Wall Length (ft)', type: 'number', placeholder: 'e.g. 10', step: 'any', hint: 'Wall length in feet, e.g. 10'},
+          {key: 'bl_wallHeight', row3: 'bwall', shortLabel: 'Height (ft)', label: 'Wall Height (ft)', type: 'number', placeholder: 'e.g. 10', step: 'any', hint: 'Wall height in feet, e.g. 10'},
+          {key: 'bl_size', row3: 'bwall', shortLabel: 'Block Size', label: 'Block Size', type: 'select', options: ['16×8×8 in', '16×8×6 in', '16×8×4 in'], hint: 'Block length × height × thickness, in inches'},
           {key: 'bl_doors', label: 'Doors in Wall (count)', type: 'select', options: ['0','1','2','3','4','5','6','7','8','9','10'], default: '0', hint: 'Doors/windows in this wall — their area is removed'},
           {key: 'bl_doorArea', label: 'One Door Area (sq ft)', type: 'text', placeholder: 'e.g. 3x7 or 21', areaInput: 'sqft', hint: 'Type door size as Length x Width, e.g. 3x7 — or area 21 sq ft'},
           {key: 'bl_windows', label: 'Windows in Wall (count)', type: 'select', options: ['0','1','2','3','4','5','6','7','8','9','10'], default: '0', hint: 'Doors/windows in this wall — their area is removed'},
@@ -5563,9 +5574,9 @@ var CALCS_C = [
     group: 'C',
     blurb: 'Floor chips / marble — quantity to buy and cost.',
     fields: [
-      {key: 'area', label: 'Floor Area (sq ft)', type: 'text', placeholder: 'e.g. 10x10 or 100', areaInput: 'sqft', hint: 'Type floor Length x Width, e.g. 10x10 — or area 100 sq ft'},
-      {key: 'wastage', label: 'Extra for Cutting (%)', type: 'select', options: ['0','5','10','15','20'], default: '5', hint: 'Extra chips for cutting and breakage — 5–10% is normal'},
-      {key: 'rate', label: 'Chips Rate (Rs / sq ft)', type: 'number', placeholder: 'e.g. 250', step: 'any', hint: 'Chips price per sq ft, e.g. Rs 250'}
+      {key: 'area', row3: 'chips', shortLabel: 'Area (sq ft)', label: 'Floor Area (sq ft)', type: 'text', placeholder: 'e.g. 10x10 or 100', areaInput: 'sqft', hint: 'Type floor Length x Width, e.g. 10x10 — or area 100 sq ft'},
+      {key: 'wastage', row3: 'chips', shortLabel: 'Extra %', label: 'Extra for Cutting (%)', type: 'select', options: ['0','5','10','15','20'], default: '5', hint: 'Extra chips for cutting and breakage — 5–10% is normal'},
+      {key: 'rate', row3: 'chips', shortLabel: 'Rate /sq ft', label: 'Chips Rate (Rs / sq ft)', type: 'number', placeholder: 'e.g. 250', step: 'any', hint: 'Chips price per sq ft, e.g. Rs 250'}
     ],
     compute: function(inp, S) {
       var area = GCn(inp.area);
@@ -5591,11 +5602,11 @@ var CALCS_C = [
     group: 'C',
     blurb: 'Digging soil — soil quantity, truck loads and cost.',
     fields: [
-      {key: 'length', label: 'Length (ft)', type: 'number', placeholder: 'e.g. 10', step: 'any', hint: 'Digging length in feet, e.g. 10'},
-      {key: 'width', label: 'Width (ft)', type: 'number', placeholder: 'e.g. 10', step: 'any', hint: 'Digging width in feet, e.g. 10'},
-      {key: 'depth', label: 'Digging Depth (ft)', type: 'number', placeholder: 'e.g. 5', step: 'any', hint: 'How deep to dig, in feet, e.g. 5'},
-      {key: 'truckCap', label: 'Truck Capacity (cft)', type: 'number', placeholder: 'e.g. 500', step: 'any', hint: 'Soil one truck carries — usually 500–1,000 cft'},
-      {key: 'truckRate', label: 'Truck Rate (Rs / load)', type: 'number', placeholder: 'e.g. 3000', step: 'any', hint: 'Price for one truck load, e.g. Rs 3,000'}
+      {key: 'length', row3: 'dim', shortLabel: 'Length (ft)', label: 'Length (ft)', type: 'number', placeholder: 'e.g. 10', step: 'any', hint: 'Digging length in feet, e.g. 10'},
+      {key: 'width', row3: 'dim', shortLabel: 'Width (ft)', label: 'Width (ft)', type: 'number', placeholder: 'e.g. 10', step: 'any', hint: 'Digging width in feet, e.g. 10'},
+      {key: 'depth', row3: 'dim', shortLabel: 'Depth (ft)', label: 'Digging Depth (ft)', type: 'number', placeholder: 'e.g. 5', step: 'any', hint: 'How deep to dig, in feet, e.g. 5'},
+      {key: 'truckCap', shortLabel: 'Truck (cft)', label: 'Truck Capacity (cft)', type: 'number', placeholder: 'e.g. 500', step: 'any', hint: 'Soil one truck carries — usually 500–1,000 cft'},
+      {key: 'truckRate', shortLabel: 'Rate /load', label: 'Truck Rate (Rs / load)', type: 'number', placeholder: 'e.g. 3000', step: 'any', hint: 'Price for one truck load, e.g. Rs 3,000'}
     ],
     compute: function(inp, S) {
       var volCft = GCn(inp.length) * GCn(inp.width) * GCn(inp.depth);
@@ -5629,12 +5640,12 @@ var CALCS_C = [
     group: 'C',
     blurb: 'Whole-house water, gas and drainage/sewer pipes and fittings — with expense.',
     fields: [
-      {key: 'houseLength', section: '🏠 House & Rooms', label: 'House Length (ft)', type: 'number', placeholder: 'e.g. 30', step: 'any', hint: 'House length in feet — main pipe runs grow with house size'},
-      {key: 'houseWidth', section: '🏠 House & Rooms', label: 'House Width (ft)', type: 'number', placeholder: 'e.g. 60', step: 'any', hint: 'House width in feet'},
-      {key: 'floors', section: '🏠 House & Rooms', label: 'Floors', type: 'select', options: ['1','2','3','4','5'], default: '1', hint: 'Number of floors — pipes repeat on every floor'},
-      {key: 'bedrooms', section: '🏠 House & Rooms', label: 'Bedrooms', type: 'select', options: ['1','2','3','4','5','6','7','8','9','10'], default: '3', hint: 'How many bedrooms in the house?'},
-      {key: 'bathrooms', section: '🏠 House & Rooms', label: 'Bathrooms', type: 'select', options: ['1','2','3','4','5','6','7','8','9','10'], default: '2', hint: 'How many bathrooms in the house?'},
-      {key: 'kitchen', section: '🏠 House & Rooms', label: 'Kitchens', type: 'select', options: ['1','2','3','4','5'], default: '1', hint: 'How many kitchens in the house?'},
+      {key: 'houseLength', row3: 'phouse', shortLabel: 'Length (ft)', section: '🏠 House & Rooms', label: 'House Length (ft)', type: 'number', placeholder: 'e.g. 30', step: 'any', hint: 'House length in feet — main pipe runs grow with house size'},
+      {key: 'houseWidth', row3: 'phouse', shortLabel: 'Width (ft)', section: '🏠 House & Rooms', label: 'House Width (ft)', type: 'number', placeholder: 'e.g. 60', step: 'any', hint: 'House width in feet'},
+      {key: 'floors', row3: 'phouse', shortLabel: 'Floors', section: '🏠 House & Rooms', label: 'Floors', type: 'select', options: ['1','2','3','4','5'], default: '1', hint: 'Number of floors — pipes repeat on every floor'},
+      {key: 'bedrooms', row3: 'rooms', shortLabel: 'Bedrooms', section: '🏠 House & Rooms', label: 'Bedrooms', type: 'select', options: ['1','2','3','4','5','6','7','8','9','10'], default: '3', hint: 'How many?'},
+      {key: 'bathrooms', row3: 'rooms', shortLabel: 'Bathrooms', section: '🏠 House & Rooms', label: 'Bathrooms', type: 'select', options: ['1','2','3','4','5','6','7','8','9','10'], default: '2', hint: 'How many?'},
+      {key: 'kitchen', row3: 'rooms', shortLabel: 'Kitchens', section: '🏠 House & Rooms', label: 'Kitchens', type: 'select', options: ['1','2','3','4','5'], default: '1', hint: 'How many?'},
       {key: 'waterPipeRate', section: '💵 Rates', label: 'Water Pipe Rate (Rs / ft)', type: 'number', placeholder: 'e.g. 120', step: 'any', hint: 'Water pipe price per ft, e.g. Rs 120'},
       {key: 'sewerPipeRate', section: '💵 Rates', label: 'Sewer Pipe Rate (Rs / ft)', type: 'number', placeholder: 'e.g. 150', step: 'any', hint: 'Sewer pipe price per ft, e.g. Rs 150'},
       {key: 'gasPipeRate', section: '💵 Rates', label: 'Gas Pipe Rate (Rs / ft)', type: 'number', placeholder: 'e.g. 180', step: 'any', hint: 'Gas pipe price per ft, e.g. Rs 180'},
@@ -5721,9 +5732,9 @@ var CALCS_C = [
       {key: 'microwave', section: '🔌 Appliances', slot: '🍲 Microwave / Oven', label: 'Qty', type: 'select', options: ['0','1','2','3'], default: '0'},
       {key: 'microwaveWatt', section: '🔌 Appliances', slot: '🍲 Microwave / Oven', label: 'Watt', type: 'number', placeholder: 'e.g. 1200', step: 'any', autoVal: '1200'},
       {key: 'microwaveHours', section: '🔌 Appliances', slot: '🍲 Microwave / Oven', label: 'Hours/Day', type: 'select', options: ['0','0.5','1','2','3','4','5','6','7','8','9','10','11','12','14','16','18','20','22','24'], default: '1'},
-      {key: 'wireRate', section: '💵 Rates', label: 'Wire Rate (Rs / ft)', type: 'number', placeholder: 'e.g. 60', step: 'any', hint: 'Wire price per ft, e.g. Rs 60'},
-      {key: 'pipeRate', section: '💵 Rates', label: 'Pipe Rate (Rs / ft)', type: 'number', placeholder: 'e.g. 25', step: 'any', hint: 'Pipe (conduit) price per ft, e.g. Rs 25'},
-      {key: 'unitRate', section: '💵 Rates', label: 'Unit Rate (Rs / unit)', type: 'number', placeholder: 'e.g. 50', step: 'any', hint: 'Electricity price per unit, e.g. Rs 50'}
+      {key: 'wireRate', row3: 'erates', shortLabel: 'Wire Rate', section: '💵 Rates', label: 'Wire Rate (Rs / ft)', type: 'number', placeholder: 'e.g. 60', step: 'any', hint: 'Wire price per ft, e.g. Rs 60'},
+      {key: 'pipeRate', row3: 'erates', shortLabel: 'Pipe Rate', section: '💵 Rates', label: 'Pipe Rate (Rs / ft)', type: 'number', placeholder: 'e.g. 25', step: 'any', hint: 'Pipe (conduit) price per ft, e.g. Rs 25'},
+      {key: 'unitRate', row3: 'erates', shortLabel: 'Unit Rate', section: '💵 Rates', label: 'Unit Rate (Rs / unit)', type: 'number', placeholder: 'e.g. 50', step: 'any', hint: 'Electricity price per unit, e.g. Rs 50'}
     ],
     compute: function(inp, S) {
       var rooms = GCn(inp.rooms), lights = GCn(inp.lights), fans = GCn(inp.fans);
@@ -5843,25 +5854,25 @@ var CALCS_C = [
     group: 'C',
     blurb: 'Bore, pipe, motor and wire — separate cost of each, with total.',
     fields: [
-      {key: 'boreDia', section: '🕳️ Boring', label: 'Machine Bore Diameter (in)', type: 'number', placeholder: 'e.g. 6', step: 'any', hint: 'Machine bore size in inches, e.g. 6'},
-      {key: 'boreDepth', section: '🕳️ Boring', label: 'Bore Depth (ft)', type: 'number', placeholder: 'e.g. 200', step: 'any', hint: 'Total bore depth in feet, e.g. 200'},
-      {key: 'boringRate', section: '🕳️ Boring', label: 'Boring Rate (Rs / ft)', type: 'number', placeholder: 'e.g. 500', step: 'any', hint: 'Boring price per ft, e.g. Rs 500'},
-      {key: 'casingLength', section: '🕳️ Boring', label: 'Casing Pipe Length (ft)', type: 'number', placeholder: 'e.g. 200', step: 'any', hint: 'Outer casing pipe in the bore. Leave empty = bore depth'},
-      {key: 'casingRate', section: '🕳️ Boring', label: 'Casing Pipe Rate (Rs / ft)', type: 'number', placeholder: 'e.g. 300', step: 'any', hint: 'Casing pipe price per ft, e.g. Rs 300'},
-      {key: 'pipeSize', section: '🚰 Pipe', label: 'Delivery Pipe Size (in)', type: 'select', options: ['1', '1.25', '1.5', '2', '2.5', '3', '4'], default: '1.5', hint: 'Pipe that brings water up — bigger pipe gives more water'},
-      {key: 'pipeLength', section: '🚰 Pipe', label: 'Pipe Length (ft)', type: 'number', placeholder: 'e.g. 230', step: 'any', hint: 'Leave empty = bore depth + tank height'},
-      {key: 'pipeRate', section: '🚰 Pipe', label: 'Pipe Rate (Rs / ft)', type: 'number', placeholder: 'e.g. 120', step: 'any', hint: 'Pipe price per ft, e.g. Rs 120'},
-      {key: 'waterLevel', section: '⚙️ Motor', label: 'Water Depth in Bore (ft)', type: 'number', placeholder: 'e.g. 100', step: 'any', hint: 'How deep the water is — see your bore report'},
-      {key: 'tankHeight', section: '⚙️ Motor', label: 'Tank Height from Ground (ft)', type: 'number', placeholder: 'e.g. 30', step: 'any', hint: 'Ground to tank top height in feet, e.g. 30'},
-      {key: 'flow', section: '⚙️ Motor', label: 'Water Needed (litres / min)', type: 'number', placeholder: 'e.g. 40', step: 'any', hint: 'Water needed every minute — 40 litres is common'},
-      {key: 'motorHp', section: '⚙️ Motor', label: 'Motor HP', type: 'select', options: ['Auto (Suggested)', '0.5', '1', '1.5', '2', '3', '5', '7.5', '10'], default: 'Auto (Suggested)', hint: 'Auto HP from pipe size + depth. Bigger pipe/deeper bore = more HP'},
-      {key: 'motorPrice', section: '⚙️ Motor', label: 'Motor Price (Rs)', type: 'number', placeholder: 'e.g. 85000', step: 'any', hint: 'Full motor price, e.g. Rs 85,000'},
-      {key: 'motorRate', section: '⚙️ Motor', label: 'Motor Rate (Rs / HP)', type: 'number', placeholder: 'e.g. 15000', step: 'any', hint: 'Or motor price per HP, e.g. Rs 15,000'},
-      {key: 'motorType', section: '⚙️ Motor', label: 'Motor Type', type: 'select', options: ['Electric Motor', 'Solar Motor'], default: 'Electric Motor', hint: 'Electric motor runs on electricity; solar motor runs on solar panels'},
-      {key: 'solarPanelWatts', section: '⚙️ Motor', label: 'Solar Panel Watts (W)', type: 'number', placeholder: 'e.g. 1500', step: 'any', hint: 'Solar panel total watts, e.g. 1500 W — blank estimates from motor HP'},
-      {key: 'solarPanelCost', section: '⚙️ Motor', label: 'Solar Panel Cost (Rs)', type: 'number', placeholder: 'e.g. 180000', step: 'any', hint: 'Full solar panel price, e.g. Rs 180,000'},
-      {key: 'wireLength', section: '🔌 Wire / Cable', label: 'Wire Length (ft)', type: 'number', placeholder: 'e.g. 230', step: 'any', hint: 'Leave empty = same as pipe length'},
-      {key: 'wireRate', section: '🔌 Wire / Cable', label: 'Wire Rate (Rs / ft)', type: 'number', placeholder: 'e.g. 80', step: 'any', hint: 'Wire price per ft, e.g. Rs 80'},
+      {key: 'boreDia', row3: 'bore', shortLabel: 'Diameter (in)', section: '🕳️ Boring', label: 'Machine Bore Diameter (in)', type: 'number', placeholder: 'e.g. 6', step: 'any', hint: 'Machine bore size in inches, e.g. 6'},
+      {key: 'boreDepth', row3: 'bore', shortLabel: 'Depth (ft)', section: '🕳️ Boring', label: 'Bore Depth (ft)', type: 'number', placeholder: 'e.g. 200', step: 'any', hint: 'Total bore depth in feet, e.g. 200'},
+      {key: 'boringRate', row3: 'bore', shortLabel: 'Rate (Rs/ft)', section: '🕳️ Boring', label: 'Boring Rate (Rs / ft)', type: 'number', placeholder: 'e.g. 500', step: 'any', hint: 'Boring price per ft, e.g. Rs 500'},
+      {key: 'casingLength', shortLabel: 'Casing (ft)', section: '🕳️ Boring', label: 'Casing Pipe Length (ft)', type: 'number', placeholder: 'e.g. 200', step: 'any', hint: 'Outer casing pipe in the bore. Leave empty = bore depth'},
+      {key: 'casingRate', shortLabel: 'Rate (Rs/ft)', section: '🕳️ Boring', label: 'Casing Pipe Rate (Rs / ft)', type: 'number', placeholder: 'e.g. 300', step: 'any', hint: 'Casing pipe price per ft, e.g. Rs 300'},
+      {key: 'pipeSize', row3: 'bpipe', shortLabel: 'Pipe Size (in)', section: '🚰 Pipe', label: 'Delivery Pipe Size (in)', type: 'select', options: ['1', '1.25', '1.5', '2', '2.5', '3', '4'], default: '1.5', hint: 'Pipe that brings water up — bigger pipe gives more water'},
+      {key: 'pipeLength', row3: 'bpipe', shortLabel: 'Length (ft)', section: '🚰 Pipe', label: 'Pipe Length (ft)', type: 'number', placeholder: 'e.g. 230', step: 'any', hint: 'Leave empty = bore depth + tank height'},
+      {key: 'pipeRate', row3: 'bpipe', shortLabel: 'Rate (Rs/ft)', section: '🚰 Pipe', label: 'Pipe Rate (Rs / ft)', type: 'number', placeholder: 'e.g. 120', step: 'any', hint: 'Pipe price per ft, e.g. Rs 120'},
+      {key: 'waterLevel', row3: 'bmotor', shortLabel: 'Water Depth', section: '⚙️ Motor', label: 'Water Depth in Bore (ft)', type: 'number', placeholder: 'e.g. 100', step: 'any', hint: 'How deep the water is — see your bore report'},
+      {key: 'tankHeight', row3: 'bmotor', shortLabel: 'Tank Height', section: '⚙️ Motor', label: 'Tank Height from Ground (ft)', type: 'number', placeholder: 'e.g. 30', step: 'any', hint: 'Ground to tank top height in feet, e.g. 30'},
+      {key: 'flow', row3: 'bmotor', shortLabel: 'Water L/min', section: '⚙️ Motor', label: 'Water Needed (litres / min)', type: 'number', placeholder: 'e.g. 40', step: 'any', hint: 'Water needed every minute — 40 litres is common'},
+      {key: 'motorHp', row3: 'bmotor2', shortLabel: 'Motor HP', section: '⚙️ Motor', label: 'Motor HP', type: 'select', options: ['Auto (Suggested)', '0.5', '1', '1.5', '2', '3', '5', '7.5', '10'], default: 'Auto (Suggested)', hint: 'Auto HP from pipe size + depth. Bigger pipe/deeper bore = more HP'},
+      {key: 'motorPrice', row3: 'bmotor2', shortLabel: 'Price (Rs)', section: '⚙️ Motor', label: 'Motor Price (Rs)', type: 'number', placeholder: 'e.g. 85000', step: 'any', hint: 'Full motor price, e.g. Rs 85,000'},
+      {key: 'motorRate', row3: 'bmotor2', shortLabel: 'Rate (Rs/HP)', section: '⚙️ Motor', label: 'Motor Rate (Rs / HP)', type: 'number', placeholder: 'e.g. 15000', step: 'any', hint: 'Or motor price per HP, e.g. Rs 15,000'},
+      {key: 'motorType', row3: 'bsolar', shortLabel: 'Type', section: '⚙️ Motor', label: 'Motor Type', type: 'select', options: ['Electric Motor', 'Solar Motor'], default: 'Electric Motor', hint: 'Electric motor runs on electricity; solar motor runs on solar panels'},
+      {key: 'solarPanelWatts', row3: 'bsolar', shortLabel: 'Panel Watts', section: '⚙️ Motor', label: 'Solar Panel Watts (W)', type: 'number', placeholder: 'e.g. 1500', step: 'any', hint: 'Solar panel total watts, e.g. 1500 W — blank estimates from motor HP'},
+      {key: 'solarPanelCost', row3: 'bsolar', shortLabel: 'Panel Cost', section: '⚙️ Motor', label: 'Solar Panel Cost (Rs)', type: 'number', placeholder: 'e.g. 180000', step: 'any', hint: 'Full solar panel price, e.g. Rs 180,000'},
+      {key: 'wireLength', shortLabel: 'Length (ft)', section: '🔌 Wire / Cable', label: 'Wire Length (ft)', type: 'number', placeholder: 'e.g. 230', step: 'any', hint: 'Leave empty = same as pipe length'},
+      {key: 'wireRate', shortLabel: 'Rate (Rs/ft)', section: '🔌 Wire / Cable', label: 'Wire Rate (Rs / ft)', type: 'number', placeholder: 'e.g. 80', step: 'any', hint: 'Wire price per ft, e.g. Rs 80'},
       {key: 'starterCost', section: '🧰 Extra Costs', label: 'Starter Cost (Rs)', type: 'number', placeholder: 'e.g. 8000', step: 'any', hint: 'Motor starter / switch price, e.g. Rs 8,000'},
       {key: 'gravelQty', section: '🧰 Extra Costs', label: 'Gravel / Filter Quantity (cft)', type: 'number', placeholder: 'e.g. 50', step: 'any', hint: 'Gravel (bajri) around casing, e.g. 50 cft'},
       {key: 'gravelRate', section: '🧰 Extra Costs', label: 'Gravel / Filter Rate (Rs / cft)', type: 'number', placeholder: 'e.g. 200', step: 'any', hint: 'Gravel price per cft, e.g. Rs 200'},
@@ -5965,7 +5976,7 @@ var CALCS_C = [
     blurb: 'False ceiling panels and metal channels — quantity and cost.',
     fields: [
       {key: 'area', label: 'Ceiling Area (sq ft)', type: 'text', placeholder: 'e.g. 10x10 or 100', areaInput: 'sqft', hint: 'Type ceiling Length x Width, e.g. 10x10 — or area 100 sq ft'},
-      {key: 'panelSize', label: 'Panel Size', type: 'select', options: ['2×2 ft', '2×4 ft', '4×8 ft sheet'], hint: 'Size of one ceiling panel'},
+      {key: 'panelSize', row3: 'spanel', shortLabel: 'Panel Size', label: 'Panel Size', type: 'select', options: ['2×2 ft', '2×4 ft', '4×8 ft sheet'], hint: 'Size of one ceiling panel'},
       {key: 'panelRate', label: 'Panel Rate (Rs / panel)', type: 'number', placeholder: 'e.g. 300', step: 'any', hint: 'Price of one panel, e.g. Rs 300'},
       {key: 'channelRate', label: 'Channel Rate (Rs / ft)', type: 'number', placeholder: 'e.g. 80', step: 'any', hint: 'Metal channel (frame strip) price per ft, e.g. Rs 80'}
     ],
@@ -6001,8 +6012,8 @@ var CALCS_C = [
     fields: [
       {key: 'people', label: 'People in the House', type: 'select', options: ['1','2','3','4','5','6','7','8','9','10','11','12','13','14','15','16','17','18','19','20'], default: '8', hint: 'Total people living in the house'},
       {key: 'emptyYears', label: 'Empty Sludge After (years)', type: 'select', options: ['2','3','4','5'], default: '3', hint: 'Sludge is emptied every few years — 3 years is normal'},
-      {key: 'depth', label: 'Tank Depth (ft)', type: 'number', placeholder: 'e.g. 5', step: 'any', hint: 'Tank depth in feet — 5 ft is common'},
-      {key: 'width', label: 'Tank Width (ft)', type: 'number', placeholder: 'e.g. 4', step: 'any', hint: 'Tank width in feet — 4 ft is common'}
+      {key: 'depth', row3: 'dim', shortLabel: 'Depth (ft)', label: 'Tank Depth (ft)', type: 'number', placeholder: 'e.g. 5', step: 'any', hint: 'Tank depth in feet — 5 ft is common'},
+      {key: 'width', row3: 'dim', shortLabel: 'Width (ft)', label: 'Tank Width (ft)', type: 'number', placeholder: 'e.g. 4', step: 'any', hint: 'Tank width in feet — 4 ft is common'}
     ],
     compute: function(inp, S) {
       var people = GCn(inp.people);
@@ -6077,9 +6088,9 @@ var CALCS_C = [
     group: 'C',
     blurb: 'Full house cost — grey structure, finishing or luxury.',
     fields: [
-      {key: 'coveredArea', label: 'Covered Area (sq ft)', type: 'text', placeholder: 'e.g. 30x40 or 1000', areaInput: 'sqft', hint: 'All floors area — Length x Width e.g. 30x40, or 1,000 sq ft'},
-      {key: 'type', label: 'Construction Type', type: 'select', options: ['Grey Structure', 'Grey + Finishing', 'Luxury Complete'], hint: 'Grey = only structure, Finishing = ready to live, Luxury = best finish'},
-      {key: 'ratePerSqFt', label: 'Rate (Rs per sq ft)', type: 'number', placeholder: 'e.g. 5000', step: 'any', hint: 'Leave empty to use the normal rate for this type'}
+      {key: 'coveredArea', row3: 'fh', shortLabel: 'Area (sq ft)', label: 'Covered Area (sq ft)', type: 'text', placeholder: 'e.g. 30x40 or 1000', areaInput: 'sqft', hint: 'All floors area — Length x Width e.g. 30x40, or 1,000 sq ft'},
+      {key: 'type', row3: 'fh', shortLabel: 'Type', label: 'Construction Type', type: 'select', options: ['Grey Structure', 'Grey + Finishing', 'Luxury Complete'], hint: 'Grey = only structure, Finishing = ready to live, Luxury = best finish'},
+      {key: 'ratePerSqFt', row3: 'fh', shortLabel: 'Rate /sq ft', label: 'Rate (Rs per sq ft)', type: 'number', placeholder: 'e.g. 5000', step: 'any', hint: 'Leave empty to use the normal rate for this type'}
     ],
     compute: function(inp, S) {
       var type = inp.type || 'Grey Structure';
@@ -6114,28 +6125,28 @@ var CALCS_C = [
     group: 'C',
     blurb: 'Whole house material quantity and amount on one page.',
     fields: [
-      {key: 'buildingLength', label: 'Building Length (ft)', type: 'number', placeholder: 'e.g. 30', step: 'any', hint: 'Front side length of the building, e.g. 30 ft'},
-      {key: 'buildingWidth', label: 'Building Width (ft)', type: 'number', placeholder: 'e.g. 40', step: 'any', hint: 'Side length of the building, e.g. 40 ft'},
-      {key: 'floorHeight', label: 'Floor Height (ft)', type: 'number', placeholder: 'e.g. 10', step: 'any', hint: 'Height of one floor, e.g. 10 ft'},
+      {key: 'buildingLength', row3: 'whbuild', shortLabel: 'Length (ft)', label: 'Building Length (ft)', type: 'number', placeholder: 'e.g. 30', step: 'any', hint: 'Front side length of the building, e.g. 30 ft'},
+      {key: 'buildingWidth', row3: 'whbuild', shortLabel: 'Width (ft)', label: 'Building Width (ft)', type: 'number', placeholder: 'e.g. 40', step: 'any', hint: 'Side length of the building, e.g. 40 ft'},
+      {key: 'floorHeight', row3: 'whbuild', shortLabel: 'Height (ft)', label: 'Floor Height (ft)', type: 'number', placeholder: 'e.g. 10', step: 'any', hint: 'Height of one floor, e.g. 10 ft'},
       {key: 'floors', label: 'Number of Floors', type: 'select', options: ['1', '2', '3', '4', '5'], default: '1', hint: 'Ground floor only = 1'},
-      {key: 'door1Count', label: 'Door Size 1 — Count', type: 'select', options: ['0','1','2','3','4','5','6','7','8','9','10','11','12','13','14','15','16','17','18','19','20'], default: '0', hint: 'Big doors in the whole house'},
-      {key: 'door1Size', label: 'Door Size 1 (ft)', type: 'text', placeholder: 'e.g. 3x7', areaInput: 'sqft', hint: 'Width x height, e.g. 3x7'},
-      {key: 'door2Count', label: 'Door Size 2 — Count', type: 'select', options: ['0','1','2','3','4','5','6','7','8','9','10','11','12','13','14','15','16','17','18','19','20'], default: '0', hint: 'Small doors, e.g. bath doors'},
-      {key: 'door2Size', label: 'Door Size 2 (ft)', type: 'text', placeholder: 'e.g. 2.5x7', areaInput: 'sqft', hint: 'Width x height, e.g. 2.5x7'},
-      {key: 'window1Count', label: 'Window Size 1 — Count', type: 'select', options: ['0','1','2','3','4','5','6','7','8','9','10','11','12','13','14','15','16','17','18','19','20'], default: '0', hint: 'Big windows in the whole house'},
-      {key: 'window1Size', label: 'Window Size 1 (ft)', type: 'text', placeholder: 'e.g. 4x4', areaInput: 'sqft', hint: 'Width x height, e.g. 4x4'},
-      {key: 'window2Count', label: 'Window Size 2 — Count', type: 'select', options: ['0','1','2','3','4','5','6','7','8','9','10','11','12','13','14','15','16','17','18','19','20'], default: '0', hint: 'Small windows, e.g. bath windows'},
-      {key: 'window2Size', label: 'Window Size 2 (ft)', type: 'text', placeholder: 'e.g. 3x3', areaInput: 'sqft', hint: 'Width x height, e.g. 3x3'},
-      {key: 'gateCount', label: 'Main Gate — Count', type: 'select', options: ['0','1','2','3','4','5'], default: '0', hint: 'Main gate in the outer / boundary wall'},
-      {key: 'gateSize', label: 'Main Gate Size (ft)', type: 'text', placeholder: 'e.g. 10x7', areaInput: 'sqft', hint: 'Width x height, e.g. 10x7'},
-      {key: 'wallMaterial', label: 'Wall Material', type: 'select', options: ['Bricks', 'Blocks'], default: 'Bricks', hint: 'Choose Bricks or Blocks for the walls'},
-      {key: 'outerThickness', label: 'Outer Wall Thickness', type: 'select', options: ['9 in', '4.5 in'], default: '9 in', hint: 'Outside walls — 9 in is normal'},
-      {key: 'innerThickness', label: 'Inner Wall Thickness', type: 'select', options: ['4.5 in', '9 in'], default: '4.5 in', hint: 'Room walls — 4.5 in is normal'},
+      {key: 'door1Count', shortLabel: 'Door 1 Count', label: 'Door Size 1 — Count', type: 'select', options: ['0','1','2','3','4','5','6','7','8','9','10','11','12','13','14','15','16','17','18','19','20'], default: '0', hint: 'Big doors in the whole house'},
+      {key: 'door1Size', shortLabel: 'Door 1 Size', label: 'Door Size 1 (ft)', type: 'text', placeholder: 'e.g. 3x7', areaInput: 'sqft', hint: 'Width x height, e.g. 3x7'},
+      {key: 'door2Count', shortLabel: 'Door 2 Count', label: 'Door Size 2 — Count', type: 'select', options: ['0','1','2','3','4','5','6','7','8','9','10','11','12','13','14','15','16','17','18','19','20'], default: '0', hint: 'Small doors, e.g. bath doors'},
+      {key: 'door2Size', shortLabel: 'Door 2 Size', label: 'Door Size 2 (ft)', type: 'text', placeholder: 'e.g. 2.5x7', areaInput: 'sqft', hint: 'Width x height, e.g. 2.5x7'},
+      {key: 'window1Count', shortLabel: 'Window 1 Count', label: 'Window Size 1 — Count', type: 'select', options: ['0','1','2','3','4','5','6','7','8','9','10','11','12','13','14','15','16','17','18','19','20'], default: '0', hint: 'Big windows in the whole house'},
+      {key: 'window1Size', shortLabel: 'Window 1 Size', label: 'Window Size 1 (ft)', type: 'text', placeholder: 'e.g. 4x4', areaInput: 'sqft', hint: 'Width x height, e.g. 4x4'},
+      {key: 'window2Count', shortLabel: 'Window 2 Count', label: 'Window Size 2 — Count', type: 'select', options: ['0','1','2','3','4','5','6','7','8','9','10','11','12','13','14','15','16','17','18','19','20'], default: '0', hint: 'Small windows, e.g. bath windows'},
+      {key: 'window2Size', shortLabel: 'Window 2 Size', label: 'Window Size 2 (ft)', type: 'text', placeholder: 'e.g. 3x3', areaInput: 'sqft', hint: 'Width x height, e.g. 3x3'},
+      {key: 'gateCount', shortLabel: 'Gate Count', label: 'Main Gate — Count', type: 'select', options: ['0','1','2','3','4','5'], default: '0', hint: 'Main gate in the outer / boundary wall'},
+      {key: 'gateSize', shortLabel: 'Gate Size', label: 'Main Gate Size (ft)', type: 'text', placeholder: 'e.g. 10x7', areaInput: 'sqft', hint: 'Width x height, e.g. 10x7'},
+      {key: 'wallMaterial', row3: 'whwall', shortLabel: 'Material', label: 'Wall Material', type: 'select', options: ['Bricks', 'Blocks'], default: 'Bricks', hint: 'Choose Bricks or Blocks for the walls'},
+      {key: 'outerThickness', row3: 'whwall', shortLabel: 'Outer', label: 'Outer Wall Thickness', type: 'select', options: ['9 in', '4.5 in'], default: '9 in', hint: 'Outside walls — 9 in is normal'},
+      {key: 'innerThickness', row3: 'whwall', shortLabel: 'Inner', label: 'Inner Wall Thickness', type: 'select', options: ['4.5 in', '9 in'], default: '4.5 in', hint: 'Room walls — 4.5 in is normal'},
       {key: 'brickSize', label: 'Brick Size', type: 'select', options: ['9×4.5×3 in', '9×4.5×2.75 in'], default: '9×4.5×3 in', hint: 'Length × width × height of one brick'},
       {key: 'blockSize', label: 'Block Size', type: 'select', options: ['16×8×8 in', '16×8×6 in', '16×8×4 in'], default: '16×8×8 in', hint: 'Length × Height × Thickness'},
-      {key: 'lintelThickness', label: 'Lintel Thickness (in)', type: 'number', placeholder: 'e.g. 6', step: 'any', hint: 'Concrete beam over doors/windows — 6 in normal'},
-      {key: 'concreteMix', label: 'Concrete Ratio', type: 'select', options: ['M10 (1:3:6)', 'M15 (1:2:4)', 'M20 (1:1.5:3)', 'M25 (1:1:2)'], default: 'M15 (1:2:4)', hint: '1:2:4 = 1 cement, 2 sand, 4 aggregate'},
-      {key: 'mortarRatio', label: 'Mortar Ratio (walls)', type: 'select', options: ['1:4', '1:5', '1:6'], default: '1:6', hint: 'Cement : sand for joining bricks — 1:6 normal'},
+      {key: 'lintelThickness', row3: 'whlintel', shortLabel: 'Lintel (in)', label: 'Lintel Thickness (in)', type: 'number', placeholder: 'e.g. 6', step: 'any', hint: 'Concrete beam over doors/windows — 6 in normal'},
+      {key: 'concreteMix', row3: 'whlintel', shortLabel: 'Concrete', label: 'Concrete Ratio', type: 'select', options: ['M10 (1:3:6)', 'M15 (1:2:4)', 'M20 (1:1.5:3)', 'M25 (1:1:2)'], default: 'M15 (1:2:4)', hint: '1:2:4 = 1 cement, 2 sand, 4 aggregate'},
+      {key: 'mortarRatio', row3: 'whlintel', shortLabel: 'Mortar', label: 'Mortar Ratio (walls)', type: 'select', options: ['1:4', '1:5', '1:6'], default: '1:6', hint: 'Cement : sand for joining bricks — 1:6 normal'},
       {key: 'steelBar', label: 'Steel Bar Thickness (mm)', type: 'select', options: ['4', '6', '8', '10', '12', '16'], default: '12', hint: 'Steel bar thickness — 4 mm mesh/jali, 12 mm normal'},
       {key: 'meshSpacing', label: 'Steel Mesh Spacing (in)', type: 'select', options: ['4', '5', '6', '7', '8', '9', '10', '12'], default: '6', hint: 'Centre-to-centre gap between bars in the mesh (jaal) — 6 in is common for a slab'},
       {key: 'includeRoof', label: 'Roof Slab', type: 'toggle', hint: 'Include roof / floor slab material'},
@@ -6143,39 +6154,39 @@ var CALCS_C = [
       {key: 'includeFoundation', label: 'Foundation', type: 'toggle', hint: 'Include rough foundation material'},
       {key: 'includeStairs', label: 'Stairs', type: 'toggle', hint: 'Include stairs concrete and steel'},
       {key: 'stairType', label: 'Stair Type', type: 'select', options: ['Straight', 'Spiral', 'Dog-legged'], default: 'Dog-legged', hint: 'Straight is direct, Spiral turns round, Dog-legged has a landing'},
-      {key: 'stairWidth', label: 'Stair Width (ft)', type: 'number', placeholder: 'e.g. 3.5', step: 'any', hint: 'One flight width, e.g. 3.5 ft'},
-      {key: 'stairRiser', label: 'Step Height (Riser, in)', type: 'number', placeholder: 'e.g. 7', step: 'any', hint: 'Height of one step — 6–7 in is easy'},
-      {key: 'stairTread', label: 'Step Width (Tread, in)', type: 'number', placeholder: 'e.g. 11', step: 'any', hint: 'Width where foot rests — 10–12 in'},
-      {key: 'stairThickness', label: 'Stair Slab Thickness (in)', type: 'number', placeholder: 'e.g. 6', step: 'any', hint: 'Stairs concrete thickness — 6 in normal'},
-      {key: 'flightLength', label: 'Flight Length (ft)', type: 'number', placeholder: 'Blank = auto', step: 'any', hint: 'One flight length — blank counts it from steps'},
-      {key: 'landingLength', label: 'Landing Length (ft)', type: 'number', placeholder: 'Blank = stair width', step: 'any', hint: 'Landing depth — blank uses stair width'},
-      {key: 'spiralDiameter', label: 'Spiral Diameter (ft)', type: 'number', placeholder: 'e.g. 6', step: 'any', hint: 'Outer diameter of the circular stairs'},
-      {key: 'spiralSteps', label: 'Number of Steps', type: 'number', placeholder: 'Blank = auto', step: 'any', hint: 'Total steps — blank counts from floor height'},
+      {key: 'stairWidth', row3: 'whstair', shortLabel: 'Width (ft)', label: 'Stair Width (ft)', type: 'number', placeholder: 'e.g. 3.5', step: 'any', hint: 'One flight width, e.g. 3.5 ft'},
+      {key: 'stairRiser', row3: 'whstair', shortLabel: 'Riser (in)', label: 'Step Height (Riser, in)', type: 'number', placeholder: 'e.g. 7', step: 'any', hint: 'Height of one step — 6–7 in is easy'},
+      {key: 'stairTread', row3: 'whstair', shortLabel: 'Tread (in)', label: 'Step Width (Tread, in)', type: 'number', placeholder: 'e.g. 11', step: 'any', hint: 'Width where foot rests — 10–12 in'},
+      {key: 'stairThickness', row3: 'whflight', shortLabel: 'Thick. (in)', label: 'Stair Slab Thickness (in)', type: 'number', placeholder: 'e.g. 6', step: 'any', hint: 'Stairs concrete thickness — 6 in normal'},
+      {key: 'flightLength', row3: 'whflight', shortLabel: 'Flight (ft)', label: 'Flight Length (ft)', type: 'number', placeholder: 'Blank = auto', step: 'any', hint: 'One flight length — blank counts it from steps'},
+      {key: 'landingLength', row3: 'whflight', shortLabel: 'Landing (ft)', label: 'Landing Length (ft)', type: 'number', placeholder: 'Blank = stair width', step: 'any', hint: 'Landing depth — blank uses stair width'},
+      {key: 'spiralDiameter', row3: 'whspiral', shortLabel: 'Diameter (ft)', label: 'Spiral Diameter (ft)', type: 'number', placeholder: 'e.g. 6', step: 'any', hint: 'Outer diameter of the circular stairs'},
+      {key: 'spiralSteps', row3: 'whspiral', shortLabel: 'Steps', label: 'Number of Steps', type: 'number', placeholder: 'Blank = auto', step: 'any', hint: 'Total steps — blank counts from floor height'},
       {key: 'includeColumnBeam', label: 'Column / Beam', type: 'toggle', hint: 'Include columns and beams concrete + steel'},
-      {key: 'columnCount', label: 'Number of Columns', type: 'number', placeholder: 'e.g. 12', step: 'any', hint: 'Total columns on one floor'},
-      {key: 'columnSize', label: 'Column Size (in)', type: 'text', placeholder: 'e.g. 9x12', hint: 'Width x depth in inches, e.g. 9x12'},
-      {key: 'beamLength', label: 'Beam Total Length (ft)', type: 'number', placeholder: 'Blank = perimeter', step: 'any', hint: 'All beams together — blank uses building perimeter x floors'},
-      {key: 'beamSize', label: 'Beam Size (in)', type: 'text', placeholder: 'e.g. 9x12', hint: 'Width x depth in inches, e.g. 9x12'},
+      {key: 'columnCount', shortLabel: 'Columns', label: 'Number of Columns', type: 'number', placeholder: 'e.g. 12', step: 'any', hint: 'Total columns on one floor'},
+      {key: 'columnSize', shortLabel: 'Column Size', label: 'Column Size (in)', type: 'text', placeholder: 'e.g. 9x12', hint: 'Width x depth in inches, e.g. 9x12'},
+      {key: 'beamLength', shortLabel: 'Beam Length', label: 'Beam Total Length (ft)', type: 'number', placeholder: 'Blank = perimeter', step: 'any', hint: 'All beams together — blank uses building perimeter x floors'},
+      {key: 'beamSize', shortLabel: 'Beam Size', label: 'Beam Size (in)', type: 'text', placeholder: 'e.g. 9x12', hint: 'Width x depth in inches, e.g. 9x12'},
       {key: 'includeBoundary', label: 'Boundary Wall', type: 'toggle', hint: 'Include plot boundary wall material'},
-      {key: 'boundaryLength', label: 'Boundary Length (ft)', type: 'number', placeholder: 'Blank = perimeter', step: 'any', hint: 'Total boundary length — blank uses building perimeter'},
-      {key: 'boundaryHeight', label: 'Boundary Height (ft)', type: 'number', placeholder: 'e.g. 7', step: 'any', hint: 'Boundary wall height, e.g. 7 ft'},
-      {key: 'boundaryThickness', label: 'Boundary Thickness', type: 'select', options: ['9 in', '4.5 in'], default: '9 in', hint: '9 in strong, 4.5 in light wall'},
+      {key: 'boundaryLength', row3: 'whbound', shortLabel: 'Length (ft)', label: 'Boundary Length (ft)', type: 'number', placeholder: 'Blank = perimeter', step: 'any', hint: 'Total boundary length — blank uses building perimeter'},
+      {key: 'boundaryHeight', row3: 'whbound', shortLabel: 'Height (ft)', label: 'Boundary Height (ft)', type: 'number', placeholder: 'e.g. 7', step: 'any', hint: 'Boundary wall height, e.g. 7 ft'},
+      {key: 'boundaryThickness', row3: 'whbound', shortLabel: 'Thickness', label: 'Boundary Thickness', type: 'select', options: ['9 in', '4.5 in'], default: '9 in', hint: '9 in strong, 4.5 in light wall'},
       {key: 'boundaryPlaster', label: 'Boundary Plaster', type: 'toggle', hint: 'Plaster both sides of boundary wall'},
       {key: 'includeTank', label: 'Water / Septic Tank', type: 'toggle', hint: 'Underground tank material'},
-      {key: 'tankType', label: 'Tank Type', type: 'select', options: ['Water Tank', 'Septic Tank'], default: 'Water Tank', hint: 'Clean water tank or toilet waste tank'},
-      {key: 'tankLength', label: 'Tank Length (ft)', type: 'number', placeholder: 'e.g. 8', step: 'any', hint: 'Inside length of the tank'},
-      {key: 'tankWidth', label: 'Tank Width (ft)', type: 'number', placeholder: 'e.g. 5', step: 'any', hint: 'Inside width of the tank'},
-      {key: 'tankDepth', label: 'Tank Depth (ft)', type: 'number', placeholder: 'e.g. 6', step: 'any', hint: 'Inside depth of the tank'},
-      {key: 'tankPersons', label: 'Persons in House', type: 'number', placeholder: 'e.g. 6', step: 'any', hint: 'People living in the house, e.g. 6'},
-      {key: 'tankLitresPerPerson', label: 'Water Use (litres / person / day)', type: 'number', placeholder: 'e.g. 100', step: 'any', hint: 'Daily water per person — 100 litres is common'},
-      {key: 'tankStorageDays', label: 'Storage Days', type: 'select', options: ['1','2','3','4','5','7'], default: '2', hint: 'Days of water to store, e.g. 2'},
+      {key: 'tankType', shortLabel: 'Tank Type', label: 'Tank Type', type: 'select', options: ['Water Tank', 'Septic Tank'], default: 'Water Tank', hint: 'Clean water tank or toilet waste tank'},
+      {key: 'tankLength', row3: 'whtank', shortLabel: 'Length (ft)', label: 'Tank Length (ft)', type: 'number', placeholder: 'e.g. 8', step: 'any', hint: 'Inside length of the tank'},
+      {key: 'tankWidth', row3: 'whtank', shortLabel: 'Width (ft)', label: 'Tank Width (ft)', type: 'number', placeholder: 'e.g. 5', step: 'any', hint: 'Inside width of the tank'},
+      {key: 'tankDepth', row3: 'whtank', shortLabel: 'Depth (ft)', label: 'Tank Depth (ft)', type: 'number', placeholder: 'e.g. 6', step: 'any', hint: 'Inside depth of the tank'},
+      {key: 'tankPersons', row3: 'whtank2', shortLabel: 'Persons', label: 'Persons in House', type: 'number', placeholder: 'e.g. 6', step: 'any', hint: 'People living in the house, e.g. 6'},
+      {key: 'tankLitresPerPerson', row3: 'whtank2', shortLabel: 'Water L/day', label: 'Water Use (litres / person / day)', type: 'number', placeholder: 'e.g. 100', step: 'any', hint: 'Daily water per person — 100 litres is common'},
+      {key: 'tankStorageDays', row3: 'whtank2', shortLabel: 'Days', label: 'Storage Days', type: 'select', options: ['1','2','3','4','5','7'], default: '2', hint: 'Days of water to store, e.g. 2'},
       {key: 'includePlaster', label: 'Plaster', type: 'toggle', hint: 'Include wall plaster material'},
-      {key: 'plasterInRatio', label: 'Plaster Ratio (inside)', type: 'select', options: ['1:4', '1:5', '1:6'], default: '1:6', hint: 'Cement : sand inside — 1:6 normal'},
-      {key: 'plasterOutRatio', label: 'Plaster Ratio (outside)', type: 'select', options: ['1:4', '1:5', '1:6'], default: '1:4', hint: 'Cement : sand outside — 1:4 normal'},
+      {key: 'plasterInRatio', shortLabel: 'Inside', label: 'Plaster Ratio (inside)', type: 'select', options: ['1:4', '1:5', '1:6'], default: '1:6', hint: 'Cement : sand inside — 1:6 normal'},
+      {key: 'plasterOutRatio', shortLabel: 'Outside', label: 'Plaster Ratio (outside)', type: 'select', options: ['1:4', '1:5', '1:6'], default: '1:4', hint: 'Cement : sand outside — 1:4 normal'},
       {key: 'includeTiles', label: 'Tiles', type: 'toggle', hint: 'Floor tiles + bath/kitchen wall tiles'},
-      {key: 'floorTileSize', label: 'Floor Tile Size', type: 'select', options: ['12×12 in', '16×16 in', '24×24 in', '32×32 in', '24×48 in'], default: '24×24 in', hint: 'Size of one floor tile in inches'},
-      {key: 'wallTileSize', label: 'Wall Tile Size', type: 'select', options: ['8×12 in', '10×15 in', '12×18 in', '12×24 in'], default: '12×24 in', hint: 'Size of one wall tile in inches'},
-      {key: 'wallTileHeight', label: 'Wall Tile Height (ft)', type: 'number', placeholder: 'e.g. 7', step: 'any', hint: 'Bath/kitchen tiles up to this height'},
+      {key: 'floorTileSize', row3: 'whtiles', shortLabel: 'Floor Tile', label: 'Floor Tile Size', type: 'select', options: ['12×12 in', '16×16 in', '24×24 in', '32×32 in', '24×48 in'], default: '24×24 in', hint: 'Size of one floor tile in inches'},
+      {key: 'wallTileSize', row3: 'whtiles', shortLabel: 'Wall Tile', label: 'Wall Tile Size', type: 'select', options: ['8×12 in', '10×15 in', '12×18 in', '12×24 in'], default: '12×24 in', hint: 'Size of one wall tile in inches'},
+      {key: 'wallTileHeight', row3: 'whtiles', shortLabel: 'Tile Height', label: 'Wall Tile Height (ft)', type: 'number', placeholder: 'e.g. 7', step: 'any', hint: 'Bath/kitchen tiles up to this height'},
       {key: 'includePaint', label: 'Paint', type: 'toggle', hint: 'Emulsion, enamel and primer'},
       {key: 'cementRate', matRate: 'cement', label: 'Cement Rate (Rs / bag)', type: 'number', placeholder: 'e.g. 1200', step: 'any', hint: 'Price of one 50 kg cement bag, e.g. Rs 1,200'},
       {key: 'sandRate', matRate: 'sand', label: 'Sand Rate (Rs / cft)', type: 'number', placeholder: 'e.g. 80', step: 'any', hint: 'Sand price per cft (cubic foot), e.g. Rs 80'},
@@ -6397,10 +6408,19 @@ var CUSTOM_C = {
       var qMR = gcInput('number', 'Mason wage/day, e.g. 2500'); qMR.id = 'qMasonRate';
       var qLD = gcInput('number', 'Labor days, e.g. 20'); qLD.id = 'qLaborDays';
       var qLR = gcInput('number', 'Labor wage/day, e.g. 1500'); qLR.id = 'qLaborRate';
-      quick.appendChild(gcFieldRow('Mason Days', qMD));
-      quick.appendChild(gcFieldRow('Mason Rate (' + GCcurLabel() + ' / day)', qMR));
-      quick.appendChild(gcFieldRow('Labor Days', qLD));
-      quick.appendChild(gcFieldRow('Labor Rate (' + GCcurLabel() + ' / day)', qLR));
+      /* v5.41: Days | Rate EK row slot style */
+      function qPair(l1, i1, l2, i2) {
+        var r = gcEl('div'); r.className = 'frow2';
+        [ [l1, i1], [l2, i2] ].forEach(function (p) {
+          var c = gcEl('div'); c.className = 'fld';
+          var lab = gcEl('label', p[0]); c.appendChild(lab);
+          var box = gcEl('div'); box.className = 'cellbox'; box.appendChild(p[1]); c.appendChild(box);
+          r.appendChild(c);
+        });
+        return r;
+      }
+      quick.appendChild(qPair('Mason Days', qMD, 'Mason Rate (' + GCcurLabel() + ' / day)', qMR));
+      quick.appendChild(qPair('Labor Days', qLD, 'Labor Rate (' + GCcurLabel() + ' / day)', qLR));
       var qOut = gcEl('div', '');
       qOut.id = 'qLaborOut';
       qOut.style.cssText = 'font-weight:700;margin-top:6px;';
@@ -6423,8 +6443,15 @@ var CUSTOM_C = {
       typeSel.style.flex = '1'; typeSel.style.minWidth = '0';
       var wageI = gcInput('number', 'Daily wage, e.g. 2500');
       form.appendChild(gcFieldRow('Worker Name', nameI));
-      form.appendChild(gcFieldRow('Worker Type', typeSel));
-      form.appendChild(gcFieldRow('Daily Wage (' + GCcurLabel() + ')', wageI));
+      /* v5.41: Worker Type | Daily Wage EK row */
+      var twRow = gcEl('div'); twRow.className = 'frow2';
+      [ ['Worker Type', typeSel], ['Daily Wage (' + GCcurLabel() + ')', wageI] ].forEach(function (p) {
+        var c = gcEl('div'); c.className = 'fld';
+        c.appendChild(gcEl('label', p[0]));
+        var box = gcEl('div'); box.className = 'cellbox'; box.appendChild(p[1]); c.appendChild(box);
+        twRow.appendChild(c);
+      });
+      form.appendChild(twRow);
       var addBtn = gcBtn('Add Worker', true);
       addBtn.style.marginTop = '4px';
       addBtn.onclick = function() {
@@ -7253,13 +7280,13 @@ const CALCS_D = [
       {key: 'shape', label: 'Container Shape', type: 'select', options: ['Rectangular Tank', 'Cylindrical Tank (Vertical)', 'Cylindrical Tank (Horizontal)', 'Conical Tank', 'Drum / Barrel', 'Spherical Tank']},
       {key: 'liquid', label: 'Liquid', type: 'select', options: ['Water', 'Petrol', 'Diesel', 'Kerosene', 'Milk', 'Cooking Oil', 'Ghee', 'Honey', 'Hydrochloric Acid', 'Sulphuric Acid', 'Glycerin', 'Alcohol / Ethanol', 'Custom'], hint: 'Density changes with the liquid — pick yours for the correct weight'},
       {key: 'customDensity', label: 'Custom Density (g/cm³)', type: 'number', placeholder: 'e.g. 1.84 for sulphuric acid (water = 1)', hint: 'Enter as g/cm³ — water = 1, sulphuric acid = 1.84'},
-      {key: 'length', label: 'Length (in)', type: 'number', placeholder: 'e.g. 79'},
-      {key: 'width', label: 'Width (in)', type: 'number', placeholder: 'e.g. 39'},
-      {key: 'height', label: 'Height / Depth (in)', type: 'number', placeholder: 'e.g. 59'},
-      {key: 'diameter', label: 'Diameter (in)', type: 'number', placeholder: 'e.g. 39', hint: 'Full round width of the tank, edge to edge'},
-      {key: 'levelFt', label: 'Liquid Level Height (ft)', type: 'number', placeholder: 'e.g. 4', step: 'any', hint: 'Measure liquid height in feet — % works out itself'},
-      {key: 'levelIn', label: 'Level Extra Inches (in)', type: 'number', placeholder: 'e.g. 6', step: 'any', hint: 'Extra inches with the feet above, e.g. 4 ft 6 in'},
-      {key: 'fill', label: 'Fill Level (%)', type: 'number', placeholder: 'e.g. 100', hint: '100% = full, 50% = half. Level height above wins if typed'}
+      {key: 'length', row3: 'dim', shortLabel: 'Length (in)', label: 'Length (in)', type: 'number', placeholder: 'e.g. 79'},
+      {key: 'width', row3: 'dim', shortLabel: 'Width (in)', label: 'Width (in)', type: 'number', placeholder: 'e.g. 39'},
+      {key: 'height', row3: 'dim', shortLabel: 'Height (in)', label: 'Height / Depth (in)', type: 'number', placeholder: 'e.g. 59'},
+      {key: 'diameter', row3: 'dim', shortLabel: 'Diameter (in)', label: 'Diameter (in)', type: 'number', placeholder: 'e.g. 39', hint: 'Full round width of the tank, edge to edge'},
+      {key: 'levelFt', row3: 'llevel', shortLabel: 'Level (ft)', label: 'Liquid Level Height (ft)', type: 'number', placeholder: 'e.g. 4', step: 'any', hint: 'Measure liquid height in feet — % works out itself'},
+      {key: 'levelIn', row3: 'llevel', shortLabel: 'Extra (in)', label: 'Level Extra Inches (in)', type: 'number', placeholder: 'e.g. 6', step: 'any', hint: 'Extra inches with the feet above, e.g. 4 ft 6 in'},
+      {key: 'fill', row3: 'llevel', shortLabel: 'Fill %', label: 'Fill Level (%)', type: 'number', placeholder: 'e.g. 100', hint: '100% = full, 50% = half. Level height above wins if typed'}
     ],
     compute: function(inp, S) { return gcLiquidCompute(inp); }
   },
@@ -7275,17 +7302,17 @@ const CALCS_D = [
       {key: 'monthlyUnits', label: 'Monthly Units (kWh)', type: 'number', placeholder: 'e.g. 300', hint: 'Units on your electricity bill (kWh)'},
       {key: 'dailyWatts', label: 'Daily Load (Watts)', type: 'number', placeholder: 'e.g. 5000', hint: 'Total watts of all appliances running — a full house is usually 2000–5000 W.'},
       {key: 'loadHours', label: 'Load Hours / Day', type: 'select', options: ['1','2','3','4','5','6','7','8','9','10','11','12','14','16','18','20','22','24'], default: '8', hint: 'Hours this load runs daily, e.g. 8'},
-      {key: 'roofArea', label: 'Roof Area (sq ft)', type: 'text', placeholder: 'e.g. 20x25 or 500', areaInput: 'sqft', hint: 'Free roof space — type Length x Width e.g. 20x25, or area 500 sq ft'},
-      {key: 'panelWatts', label: 'Panel Wattage (W)', type: 'select', options: ['250','300','350','400','450','500','550','600'], default: '550', hint: 'Watts of one panel — commonly 550 W'},
-      {key: 'sunshine', label: 'Sunshine Hours / Day', type: 'select', options: ['1','2','3','4','5','6','7','8','9','10','11','12'], default: '5', hint: 'Average sunny hours — 5–6 in sunny countries'},
-      {key: 'panelSize', label: 'Panel Size (inches)', type: 'text', placeholder: 'e.g. 45x90', hint: 'Type as Length x Width in inches, e.g. 45x90'},
+      {key: 'roofArea', row3: 'rain', shortLabel: 'Roof Area', label: 'Roof Area (sq ft)', type: 'text', placeholder: 'e.g. 20x25 or 500', areaInput: 'sqft', hint: 'Free roof space — type Length x Width e.g. 20x25, or area 500 sq ft'},
+      {key: 'panelWatts', row3: 'spanel', shortLabel: 'Panel (W)', label: 'Panel Wattage (W)', type: 'select', options: ['250','300','350','400','450','500','550','600'], default: '550', hint: 'Watts of one panel — commonly 550 W'},
+      {key: 'sunshine', row3: 'spanel', shortLabel: 'Sunshine', label: 'Sunshine Hours / Day', type: 'select', options: ['1','2','3','4','5','6','7','8','9','10','11','12'], default: '5', hint: 'Average sunny hours — 5–6 in sunny countries'},
+      {key: 'panelSize', row3: 'spanel', shortLabel: 'Panel Size', label: 'Panel Size (inches)', type: 'text', placeholder: 'e.g. 45x90', hint: 'Type as Length x Width in inches, e.g. 45x90'},
       {key: 'efficiency', label: 'System Efficiency (%)', type: 'select', options: ['60','65','70','75','80','85','90'], default: '80', hint: "Usable power after losses. 75% is typical"},
       {key: 'backupHours', slot: '🔋 Battery Backup', label: 'Backup Hours', shortLabel: 'Hours', type: 'select', options: ['0','1','2','3','4','5','6','7','8','9','10','11','12'], default: '0'},
       {key: 'backupLoadWatts', slot: '🔋 Battery Backup', label: 'Backup Load (Watts)', shortLabel: 'Load (W)', type: 'number', placeholder: 'e.g. 1000'},
       {key: 'batteryVolts', slot: '🔋 Battery Backup', label: 'Battery Voltage (V)', shortLabel: 'Voltage (V)', type: 'select', options: ['12','24','48'], default: '24'},
-      {key: 'unitRate', label: 'Electricity Unit Rate (Rs / unit)', type: 'number', placeholder: 'e.g. 50', step: 'any', hint: 'Price you pay per unit, e.g. Rs 50'},
-      {key: 'exportRate', label: 'Export Rate (Rs / unit)', type: 'number', placeholder: 'e.g. 25', step: 'any', hint: 'Net-metering rate for extra units sent to grid'},
-      {key: 'systemCost', label: 'Solar System Cost (Rs)', type: 'number', placeholder: 'e.g. 600000', step: 'any', hint: 'Total system price, e.g. Rs 600,000'}
+      {key: 'unitRate', row3: 'srate', shortLabel: 'Unit Rate', label: 'Electricity Unit Rate (Rs / unit)', type: 'number', placeholder: 'e.g. 50', step: 'any', hint: 'Price you pay per unit, e.g. Rs 50'},
+      {key: 'exportRate', row3: 'srate', shortLabel: 'Export Rate', label: 'Export Rate (Rs / unit)', type: 'number', placeholder: 'e.g. 25', step: 'any', hint: 'Net-metering rate for extra units sent to grid'},
+      {key: 'systemCost', row3: 'srate', shortLabel: 'System Cost', label: 'Solar System Cost (Rs)', type: 'number', placeholder: 'e.g. 600000', step: 'any', hint: 'Total system price, e.g. Rs 600,000'}
     ],
     compute: function(inp, S) { return gcSolarCompute(inp); }
   },
@@ -7298,31 +7325,31 @@ const CALCS_D = [
     blurb: 'Electricity, gas and internet bills — Pakistan residential slabs with editable fixed charges and taxes.',
     tabs: [
       {id: 'electricity', icon: '⚡', label: 'Electricity', fields: [
-        {key: 'units', label: 'Units Consumed (kWh)', type: 'number', placeholder: 'e.g. 300'},
-        {key: 'consumerType', label: 'Consumer Type', type: 'select', options: ['Non-Protected', 'Protected', 'Lifeline'], hint: 'Lifeline ≤100 units · Protected ≤200 units for 6 months · Non-Protected >200 units'},
-        {key: 'loadKw', label: 'Sanctioned Load (kW)', type: 'number', placeholder: 'e.g. 1', hint: "Your meter's approved max load (written on your bill); fixed charge is per kW."},
-        {key: 'fixedCharge', label: 'Fixed Charge (Rs)', type: 'number', placeholder: 'e.g. 0 = auto from slab', hint: 'Leave 0 to use the fixed charge from the slab'},
-        {key: 'fpa', label: 'Fuel Adjustment (Rs/unit)', type: 'number', placeholder: 'e.g. 3.23', hint: 'Fuel price adjustment per unit, shown on your bill'},
-        {key: 'gst', label: 'GST (%)', type: 'number', placeholder: 'e.g. 18'},
+        {key: 'units', row3: 'uelec', shortLabel: 'Units (kWh)', label: 'Units Consumed (kWh)', type: 'number', placeholder: 'e.g. 300'},
+        {key: 'consumerType', row3: 'uelec', shortLabel: 'Type', label: 'Consumer Type', type: 'select', options: ['Non-Protected', 'Protected', 'Lifeline'], hint: 'Lifeline ≤100 units · Protected ≤200 units for 6 months · Non-Protected >200 units'},
+        {key: 'loadKw', row3: 'uelec', shortLabel: 'Load (kW)', label: 'Sanctioned Load (kW)', type: 'number', placeholder: 'e.g. 1', hint: "Your meter's approved max load (written on your bill); fixed charge is per kW."},
+        {key: 'fixedCharge', row3: 'ucharge', shortLabel: 'Fixed (Rs)', label: 'Fixed Charge (Rs)', type: 'number', placeholder: 'e.g. 0 = auto from slab', hint: 'Leave 0 to use the fixed charge from the slab'},
+        {key: 'fpa', row3: 'ucharge', shortLabel: 'Fuel Adj.', label: 'Fuel Adjustment (Rs/unit)', type: 'number', placeholder: 'e.g. 3.23', hint: 'Fuel price adjustment per unit, shown on your bill'},
+        {key: 'gst', row3: 'ucharge', shortLabel: 'GST %', label: 'GST (%)', type: 'number', placeholder: 'e.g. 18'},
         {key: 'tvFee', label: 'TV Fee (Rs)', type: 'number', placeholder: 'e.g. 35'},
-        {key: 'summerUnits', label: 'Summer Units / Month (kWh)', type: 'number', placeholder: 'e.g. 400', hint: 'Units in a summer month, e.g. 400'},
-        {key: 'winterUnits', label: 'Winter Units / Month (kWh)', type: 'number', placeholder: 'e.g. 150', hint: 'Units in a winter month, e.g. 150'},
-        {key: 'summerMonths', label: 'Summer Months', type: 'select', options: ['1','2','3','4','5','6','7','8','9','10','11'], default: '6', hint: 'Hot months in the year, e.g. 6'}
+        {key: 'summerUnits', row3: 'useason', shortLabel: 'Summer Units', label: 'Summer Units / Month (kWh)', type: 'number', placeholder: 'e.g. 400', hint: 'Units in a summer month, e.g. 400'},
+        {key: 'winterUnits', row3: 'useason', shortLabel: 'Winter Units', label: 'Winter Units / Month (kWh)', type: 'number', placeholder: 'e.g. 150', hint: 'Units in a winter month, e.g. 150'},
+        {key: 'summerMonths', row3: 'useason', shortLabel: 'Summer Months', label: 'Summer Months', type: 'select', options: ['1','2','3','4','5','6','7','8','9','10','11'], default: '6', hint: 'Hot months in the year, e.g. 6'}
       ], compute: function(inp, S) { return gcElecCompute(inp); }},
       {id: 'gas', icon: '🔥', label: 'Gas', fields: [
-        {key: 'usage', label: 'Gas Used', type: 'number', placeholder: 'e.g. 0.8', hint: 'Gas used this month, as shown on your bill.'},
-        {key: 'unit', label: 'Unit', type: 'select', options: ['hm3', 'MMBTU', 'm3'], hint: 'Unit on your Sui gas bill (1 hm3 = 100 m3)'},
-        {key: 'company', label: 'Company', type: 'select', options: ['SNGPL (GCV 942)', 'SSGC (GCV 990)']},
-        {key: 'consumerType', label: 'Consumer Type', type: 'select', options: ['Non-Protected', 'Protected'], hint: 'Protected = low usage, lower rates; Non-Protected = higher usage, higher rates.'},
-        {key: 'gcv', label: 'Custom GCV (optional)', type: 'number', placeholder: 'e.g. 942 — leave empty for company value', hint: "Gas heat value — SNGPL 942, SSGC 990. Leave empty to use the company's value."},
-        {key: 'fixedCharge', label: 'Fixed Charge (Rs)', type: 'number', placeholder: 'e.g. 0 = auto from slab', hint: 'Leave 0 = auto (Protected Rs 600; Non-Protected Rs 1500/3000)'},
-        {key: 'meterRent', label: 'Meter Rent (Rs)', type: 'number', placeholder: 'e.g. 40', hint: 'Monthly meter rent from your bill'},
-        {key: 'gst', label: 'GST (%)', type: 'number', placeholder: 'e.g. 18'}
+        {key: 'usage', row3: 'ugas', shortLabel: 'Gas Used', label: 'Gas Used', type: 'number', placeholder: 'e.g. 0.8', hint: 'Gas used this month, as shown on your bill.'},
+        {key: 'unit', row3: 'ugas', shortLabel: 'Unit', label: 'Unit', type: 'select', options: ['hm3', 'MMBTU', 'm3'], hint: 'Unit on your Sui gas bill (1 hm3 = 100 m3)'},
+        {key: 'company', row3: 'ugas', shortLabel: 'Company', label: 'Company', type: 'select', options: ['SNGPL (GCV 942)', 'SSGC (GCV 990)']},
+        {key: 'consumerType', row3: 'ugas2', shortLabel: 'Type', label: 'Consumer Type', type: 'select', options: ['Non-Protected', 'Protected'], hint: 'Protected = low usage, lower rates; Non-Protected = higher usage, higher rates.'},
+        {key: 'gcv', row3: 'ugas2', shortLabel: 'GCV', label: 'Custom GCV (optional)', type: 'number', placeholder: 'e.g. 942 — leave empty for company value', hint: "Gas heat value — SNGPL 942, SSGC 990. Leave empty to use the company's value."},
+        {key: 'fixedCharge', row3: 'ugas2', shortLabel: 'Fixed (Rs)', label: 'Fixed Charge (Rs)', type: 'number', placeholder: 'e.g. 0 = auto from slab', hint: 'Leave 0 = auto (Protected Rs 600; Non-Protected Rs 1500/3000)'},
+        {key: 'meterRent', shortLabel: 'Meter Rent', label: 'Meter Rent (Rs)', type: 'number', placeholder: 'e.g. 40', hint: 'Monthly meter rent from your bill'},
+        {key: 'gst', shortLabel: 'GST %', label: 'GST (%)', type: 'number', placeholder: 'e.g. 18'}
       ], compute: function(inp, S) { return gcGasCompute(inp); }},
       {id: 'internet', icon: '🌐', label: 'Internet / WiFi', fields: [
-        {key: 'packageCost', label: 'Monthly Package Cost (Rs)', type: 'number', placeholder: 'e.g. 3000'},
-        {key: 'dataGB', label: 'Data Used (GB/month)', type: 'number', placeholder: 'e.g. 150', hint: 'Total data used in the month'},
-        {key: 'days', label: 'Days in Month', type: 'select', options: ['28','29','30','31'], default: '30'}
+        {key: 'packageCost', row3: 'inet', shortLabel: 'Package (Rs)', label: 'Monthly Package Cost (Rs)', type: 'number', placeholder: 'e.g. 3000'},
+        {key: 'dataGB', row3: 'inet', shortLabel: 'Data (GB)', label: 'Data Used (GB/month)', type: 'number', placeholder: 'e.g. 150', hint: 'Total data used in the month'},
+        {key: 'days', row3: 'inet', shortLabel: 'Days', label: 'Days in Month', type: 'select', options: ['28','29','30','31'], default: '30'}
       ], compute: function(inp, S) { return gcInternetCompute(inp); }}
     ],
     compute: function(inp, S) {
@@ -7341,10 +7368,10 @@ const CALCS_D = [
     tabs: [
       {id: 'travel', icon: '🚗', label: 'Travel', fields: [
         {key: 'mode', label: 'Mode', type: 'select', options: ['Fuel Cost', 'Find Mileage'], default: 'Fuel Cost'},
-        {key: 'distance', label: 'Distance (km)', type: 'number', placeholder: 'e.g. 200'},
-        {key: 'mileage', label: 'Mileage (km/L)', type: 'number', placeholder: 'e.g. 12', hint: 'Your vehicle average — bike 40–50, car 12–18 km/L'},
-        {key: 'price', label: 'Fuel Price (Rs/L)', type: 'number', placeholder: 'e.g. 260'},
-        {key: 'totalCost', label: 'Total Cost (Rs)', type: 'number', placeholder: 'e.g. 1896', hint: 'Total amount paid for fuel — mileage is worked out from it'},
+        {key: 'distance', row3: 'fuel3', shortLabel: 'Distance (km)', label: 'Distance (km)', type: 'number', placeholder: 'e.g. 200'},
+        {key: 'mileage', row3: 'fuel3', shortLabel: 'Mileage', label: 'Mileage (km/L)', type: 'number', placeholder: 'e.g. 12', hint: 'Your vehicle average — bike 40–50, car 12–18 km/L'},
+        {key: 'price', row3: 'fuel3', shortLabel: 'Price (Rs/L)', label: 'Fuel Price (Rs/L)', type: 'number', placeholder: 'e.g. 260'},
+        {key: 'totalCost', row3: 'fuel3', shortLabel: 'Total (Rs)', label: 'Total Cost (Rs)', type: 'number', placeholder: 'e.g. 1896', hint: 'Total amount paid for fuel — mileage is worked out from it'},
         {key: 'cityDistance', label: 'City Distance (km)', type: 'number', placeholder: 'e.g. 100', step: 'any', hint: 'Distance driven in city, e.g. 100'},
         {key: 'cityMileage', label: 'City Mileage (km/L)', type: 'number', placeholder: 'e.g. 10', step: 'any', hint: 'Mileage in city traffic, e.g. 10'},
         {key: 'highwayDistance', label: 'Highway Distance (km)', type: 'number', placeholder: 'e.g. 100', step: 'any', hint: 'Distance driven on highway, e.g. 100'},
@@ -7353,17 +7380,63 @@ const CALCS_D = [
         {key: 'acDrop', label: 'AC Mileage Drop (%)', type: 'select', options: ['0','5','10','15','20'], default: '10', hint: 'AC on uses more fuel — mileage drops about 10%'}
       ], compute: function(inp, S) { return gcFuelTravelCompute(inp); }},
       {id: 'generator', icon: '🔌', label: 'Generator', fields: [
-        {key: 'loadKw', label: 'Generator Load (kW)', type: 'number', placeholder: 'e.g. 5', hint: 'Total watts of appliances divided by 1000'},
-        {key: 'generatorSizeKw', label: 'Generator Size (kW)', type: 'number', placeholder: 'e.g. 10', step: 'any', hint: 'Full generator size, e.g. 10 kW'},
-        {key: 'loadPercent', label: 'Load Running (%)', type: 'select', options: ['25','50','75','100'], default: '75', hint: 'How much generator load is running, e.g. 50%'},
-        {key: 'hours', label: 'Running Hours / Day', type: 'number', placeholder: 'e.g. 5', hint: 'Generator hours every day, e.g. 5'},
-        {key: 'consumption', label: 'Fuel Use at Full Load (L/hour)', type: 'number', placeholder: 'e.g. 3 — blank estimates it', step: 'any', hint: 'Litres per hour at full load — blank estimates it'},
-        {key: 'price', label: 'Fuel Price (Rs/L)', type: 'number', placeholder: 'e.g. 260'}
+        {key: 'loadKw', row3: 'gen3', shortLabel: 'Load (kW)', label: 'Generator Load (kW)', type: 'number', placeholder: 'e.g. 5', hint: 'Total watts of appliances divided by 1000'},
+        {key: 'generatorSizeKw', row3: 'gen3', shortLabel: 'Size (kW)', label: 'Generator Size (kW)', type: 'number', placeholder: 'e.g. 10', step: 'any', hint: 'Full generator size, e.g. 10 kW'},
+        {key: 'loadPercent', row3: 'gen3', shortLabel: 'Load %', label: 'Load Running (%)', type: 'select', options: ['25','50','75','100'], default: '75', hint: 'How much generator load is running, e.g. 50%'},
+        {key: 'hours', row3: 'genfuel', shortLabel: 'Hours/Day', label: 'Running Hours / Day', type: 'number', placeholder: 'e.g. 5', hint: 'Generator hours every day, e.g. 5'},
+        {key: 'consumption', row3: 'genfuel', shortLabel: 'Fuel L/hour', label: 'Fuel Use at Full Load (L/hour)', type: 'number', placeholder: 'e.g. 3 — blank estimates it', step: 'any', hint: 'Litres per hour at full load — blank estimates it'},
+        {key: 'price', row3: 'fuel3', shortLabel: 'Price (Rs/L)', label: 'Fuel Price (Rs/L)', type: 'number', placeholder: 'e.g. 260'}
       ], compute: function(inp, S) { return gcFuelGenCompute(inp); }}
     ],
     compute: function(inp, S) {
       if (inp.tab === 'generator') return gcFuelGenCompute(inp);
       return gcFuelTravelCompute(inp);
+    }
+  },
+  {
+    num: 68,
+    id: 'date-calculator',
+    name: 'Date Calculator',
+    icon: '📅',
+    group: 'D',
+    blurb: 'Add or subtract days from a date — calendar days or working days.',
+    fields: [
+      {key: 'mode', label: 'Mode', type: 'select', options: ['Add Days', 'Subtract Days'], default: 'Add Days'},
+      {key: 'startDate', row3: 'drow', shortLabel: 'Start Date', label: 'Start Date', type: 'date', hint: 'Pick the start date'},
+      {key: 'days', row3: 'drow', shortLabel: 'Days', label: 'Days', type: 'number', placeholder: 'e.g. 45', step: '1', hint: 'How many days, e.g. 45'},
+      {key: 'dayType', row3: 'drow', shortLabel: 'Day Type', label: 'Day Type', type: 'select', options: ['Calendar Days', 'Working Days'], default: 'Calendar Days', hint: 'Working = Mon-Fri, Sat-Sun skip'}
+    ],
+    compute: function (inp, S) {
+      var start = GC_E_parseDate(inp.startDate);
+      var days = Math.abs(Math.round(GC_E_num(inp.days)));
+      if (!start) {
+        return {sections: [{title: '', rows: [['Next Date', '—']]}], note: 'Pick a start date first.'};
+      }
+      var sign = inp.mode === 'Subtract Days' ? -1 : 1;
+      var working = inp.dayType === 'Working Days';
+      var cur = new Date(start.getTime());
+      var skipped = 0;
+      if (working) {
+        var left = days;
+        while (left > 0) {
+          cur = new Date(cur.getTime() + sign * 86400000);
+          var dow = cur.getUTCDay();
+          if (dow === 0 || dow === 6) skipped += 1;
+          else left -= 1;
+        }
+      } else {
+        cur = new Date(cur.getTime() + sign * days * 86400000);
+      }
+      var wd = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+      var rows = [
+        ['Next Date', GC_fmtDate(cur, true)],
+        ['Day', wd[cur.getUTCDay()]],
+        ['Start Date', GC_fmtDate(start, true) + ' (' + wd[start.getUTCDay()] + ')'],
+        [sign > 0 ? 'Days Added' : 'Days Subtracted', GCint(days) + (working ? ' working days' : ' calendar days')]
+      ];
+      if (working) rows.push(['Weekend Days Skipped', GCint(skipped)]);
+      return {sections: [{title: '', rows: rows}],
+        note: working ? 'Working days are Monday to Friday — Saturday and Sunday are skipped.' : ''};
     }
   },
   {
@@ -7404,15 +7477,19 @@ const CALCS_D = [
     group: 'D',
     blurb: 'Tank size for collecting rainwater from roof area and rainfall.',
     fields: [
-      {key: 'roofArea', label: 'Roof Area (sq ft)', type: 'text', placeholder: 'e.g. 12x42 or 500', hint: 'Type as Length x Width in feet, e.g. 12x42'},
-      {key: 'rainfall', label: 'Rainfall (mm)', type: 'number', placeholder: 'e.g. 50', hint: 'Rainfall in mm — check the weather report for your city'},
-      {key: 'coefficient', label: 'Runoff Coefficient', type: 'select', options: ['0.7','0.75','0.8','0.85','0.9'], default: '0.8', hint: '0.8 = 80% collected, 20% lost. Metal/concrete roof 0.8–0.9, tiles 0.7–0.8'}
+      {key: 'roofArea', row3: 'rain', shortLabel: 'Roof Area', label: 'Roof Area (sq ft)', type: 'text', placeholder: 'e.g. 12x42 or 500', hint: 'Type as Length x Width in feet, e.g. 12x42'},
+      {key: 'rainfall', row3: 'rain', shortLabel: 'Rain (mm)', label: 'Rainfall (mm)', type: 'number', placeholder: 'e.g. 50', hint: 'Rainfall in mm — check the weather report for your city'},
+      {key: 'coefficient', row3: 'rain', shortLabel: 'Runoff', label: 'Runoff Coefficient', type: 'select', options: ['0.7','0.75','0.8','0.85','0.9'], default: '0.8', hint: '0.8 = 80% collected, 20% lost. Metal/concrete roof 0.8–0.9, tiles 0.7–0.8'}
     ],
     compute: function(inp, S) { return gcRainCompute(inp); }
   }
 ];
 
 const TESTS_D = [
+  /* #68 Date Calculator (Boss 2026-12-17) */
+  {calc: 'date-calculator', name: '17/12/26 +45 calendar = 31/01/27 Sunday', input: {mode: 'Add Days', startDate: '2026-12-17', days: 45, dayType: 'Calendar Days'}, settings: {marla: 272.25}, expect: {'Next Date': '31/01/27', 'Day': 'Sunday'}},
+  {calc: 'date-calculator', name: '17/12/26 +45 working = 18/02/27 Thu, 18 skipped', input: {mode: 'Add Days', startDate: '2026-12-17', days: 45, dayType: 'Working Days'}, settings: {marla: 272.25}, expect: {'Next Date': '18/02/27', 'Day': 'Thursday', 'Weekend Days Skipped': '18'}},
+  {calc: 'date-calculator', name: '17/12/26 -45 working = 15/10/26 Thu', input: {mode: 'Subtract Days', startDate: '2026-12-17', days: 45, dayType: 'Working Days'}, settings: {marla: 272.25}, expect: {'Next Date': '15/10/26', 'Day': 'Thursday', 'Weekend Days Skipped': '18'}},
   /* #9 Liquid Volume */
   {calc: 'liquid-volume', name: 'v5.13 Level height 4ft of 60in = 80%', input: {shape: 'Rectangular Tank', liquid: 'Water', levelFt: 4, levelIn: 0, fill: 100, length: 60, width: 48, height: 60}, settings: {marla: 272.25}, expect: {'Fill Level': '80.0% (level 4.00 ft)'}},
   {calc: 'liquid-volume', name: 'v5.13 Sulphuric Acid density', input: {shape: 'Rectangular Tank', liquid: 'Sulphuric Acid', length: 60, width: 48, height: 60, fill: 80}, settings: {marla: 272.25}, expect: {'Density': '1,840 kg/m3', 'Weight': '4,168.24 kg'}},
@@ -7882,13 +7959,13 @@ const CALCS_E = [
     group: 'E',
     blurb: 'BMI from weight, height, age and male/female/child, with category.',
     fields: [
-      {key: 'personType', label: 'Person', type: 'select', options: ['Male', 'Female', 'Child'], default: 'Male', hint: 'Children are judged by age, not adult bands'},
-      {key: 'age', label: 'Age (years)', type: 'number', placeholder: 'e.g. 30', step: 'any', hint: 'Age in years — needed for a child'},
-      {key: 'weight', label: 'Weight (kg)', type: 'number', placeholder: 'e.g. 70', step: 'any', hint: 'Weight in kg — height in feet+inches or cm'},
-      {key: 'hunit', label: 'Height Unit', type: 'select', options: ['Feet & Inches', 'Centimeters']},
-      {key: 'hft', label: 'Height — Feet', type: 'select', options: ['1','2','3','4','5','6','7','8'], default: '5'},
-      {key: 'hin', label: 'Height — Inches', type: 'select', options: ['0','1','2','3','4','5','6','7','8','9','10','11'], default: '9'},
-      {key: 'hcm', label: 'Height — Centimeters', type: 'number', placeholder: 'e.g. 175', step: 'any'}
+      {key: 'personType', row3: 'bmi1', shortLabel: 'Person', label: 'Person', type: 'select', options: ['Male', 'Female', 'Child'], default: 'Male', hint: 'Children are judged by age, not adult bands'},
+      {key: 'age', row3: 'bmi1', shortLabel: 'Age', label: 'Age (years)', type: 'number', placeholder: 'e.g. 30', step: 'any', hint: 'Age in years — needed for a child'},
+      {key: 'weight', row3: 'bmi1', shortLabel: 'Weight (kg)', label: 'Weight (kg)', type: 'number', placeholder: 'e.g. 70', step: 'any', hint: 'Weight in kg — height in feet+inches or cm'},
+      {key: 'hunit', row3: 'bmi2', shortLabel: 'Height Unit', label: 'Height Unit', type: 'select', options: ['Feet & Inches', 'Centimeters']},
+      {key: 'hft', row3: 'bmi2', shortLabel: 'Feet', label: 'Height — Feet', type: 'select', options: ['1','2','3','4','5','6','7','8'], default: '5'},
+      {key: 'hin', row3: 'bmi2', shortLabel: 'Inches', label: 'Height — Inches', type: 'select', options: ['0','1','2','3','4','5','6','7','8','9','10','11'], default: '9'},
+      {key: 'hcm', row3: 'bmi2', shortLabel: 'Centimeters', label: 'Height — Centimeters', type: 'number', placeholder: 'e.g. 175', step: 'any'}
     ],
     compute: function (inp, S) {
       var kg = GC_E_num(inp.weight);
@@ -7931,9 +8008,9 @@ const CALCS_E = [
     group: 'E',
     blurb: 'Travel time from distance and speed, plus fuel needed and cost.',
     fields: [
-      {key: 'distance', label: 'Distance (km)', type: 'number', placeholder: 'e.g. 300', step: 'any'},
+      {key: 'distance', row3: 'fuel3', shortLabel: 'Distance (km)', label: 'Distance (km)', type: 'number', placeholder: 'e.g. 300', step: 'any'},
       {key: 'speed', label: 'Average Speed (km/h)', type: 'number', placeholder: 'e.g. 60', step: 'any', hint: 'Average speed including stops — highway 80, city 30–40 km/h'},
-      {key: 'mileage', label: 'Mileage (km per liter)', type: 'number', placeholder: 'e.g. 15', step: 'any', hint: 'Your vehicle average km per litre'},
+      {key: 'mileage', row3: 'fuel3', shortLabel: 'Mileage', label: 'Mileage (km per liter)', type: 'number', placeholder: 'e.g. 15', step: 'any', hint: 'Your vehicle average km per litre'},
       {key: 'fuelprice', label: 'Fuel Price (Rs per liter)', type: 'number', placeholder: 'e.g. 250', step: 'any'}
     ],
     compute: function (inp, S) {
@@ -7967,8 +8044,8 @@ const CALCS_E = [
       {key: 'date', label: 'Date', type: 'date'},
       {key: 'timeH', label: 'Time — Hours', type: 'select', options: ['00','01','02','03','04','05','06','07','08','09','10','11','12','13','14','15','16','17','18','19','20','21','22','23'], default: '15'},
       {key: 'timeM', label: 'Time — Minutes', type: 'select', options: ['00','01','02','03','04','05','06','07','08','09','10','11','12','13','14','15','16','17','18','19','20','21','22','23','24','25','26','27','28','29','30','31','32','33','34','35','36','37','38','39','40','41','42','43','44','45','46','47','48','49','50','51','52','53','54','55','56','57','58','59'], default: '00'},
-      {key: 'from', label: 'From Zone', type: 'select', options: Object.keys(GC_E_ZONES), default: 'Pakistan (Asia/Karachi)', hint: 'Pick the country you are converting from and to'},
-      {key: 'to', label: 'To Zone', type: 'select', options: Object.keys(GC_E_ZONES), default: 'Pakistan (Asia/Karachi)'}
+      {key: 'from', row3: 'conv', shortLabel: 'From', label: 'From Zone', type: 'select', options: Object.keys(GC_E_ZONES), default: 'Pakistan (Asia/Karachi)', hint: 'Pick the country you are converting from and to'},
+      {key: 'to', row3: 'conv', shortLabel: 'To', label: 'To Zone', type: 'select', options: Object.keys(GC_E_ZONES), default: 'Pakistan (Asia/Karachi)'}
     ],
     compute: function (inp, S) {
       var d = GC_E_parseDate(inp.date);
@@ -8401,7 +8478,16 @@ Object.keys(GC_V539).forEach(function(c){Object.assign(GC_DICTS[c], GC_V539[c]);
 Object.assign(UR, {"Auto watt": "خودکار واٹ", "e.g. 4 hours": "مثلاً 4 گھنٹے"});
 var GC_V539B = {"ar": {"Auto watt": "واط تلقائي", "e.g. 4 hours": "مثل 4 ساعات"}, "hi": {"Auto watt": "ऑटो वाट", "e.g. 4 hours": "जैसे 4 घंटे"}, "bn": {"Auto watt": "অটো ওয়াট", "e.g. 4 hours": "যেমন 4 ঘণ্টা"}, "es": {"Auto watt": "Vatios auto", "e.g. 4 hours": "ej. 4 horas"}, "fr": {"Auto watt": "Watts auto", "e.g. 4 hours": "ex. 4 heures"}, "tr": {"Auto watt": "Otomatik watt", "e.g. 4 hours": "örn. 4 saat"}, "id": {"Auto watt": "Watt otomatis", "e.g. 4 hours": "mis. 4 jam"}, "de": {"Auto watt": "Auto-Watt", "e.g. 4 hours": "z. B. 4 Std."}}; Object.keys(GC_V539B).forEach(function(c){Object.assign(GC_DICTS[c], GC_V539B[c]);}); /* v5.39 compact hints */
 var GC_V540 = {"ur": {"Hours": "گھنٹے", "Load (W)": "لوڈ (واٹ)", "Voltage (V)": "وولٹیج (V)"}, "ar": {"Hours": "ساعات", "Load (W)": "الحمل (واط)", "Voltage (V)": "الجهد (V)"}, "hi": {"Hours": "घंटे", "Load (W)": "लोड (W)", "Voltage (V)": "वोल्टेज (V)"}, "bn": {"Hours": "ঘণ্টা", "Load (W)": "লোড (W)", "Voltage (V)": "ভোল্টেজ (V)"}, "es": {"Hours": "Horas", "Load (W)": "Carga (W)", "Voltage (V)": "Voltaje (V)"}, "fr": {"Hours": "Heures", "Load (W)": "Charge (W)", "Voltage (V)": "Tension (V)"}, "tr": {"Hours": "Saat", "Load (W)": "Yük (W)", "Voltage (V)": "Gerilim (V)"}, "id": {"Hours": "Jam", "Load (W)": "Beban (W)", "Voltage (V)": "Tegangan (V)"}, "de": {"Hours": "Stunden", "Load (W)": "Last (W)", "Voltage (V)": "Spannung (V)"}};
-Object.keys(GC_V540).forEach(function(c){ if (GC_DICTS[c]) Object.assign(GC_DICTS[c], GC_V540[c]); }); /* v5.40 slot short labels */
+Object.keys(GC_V540).forEach(function(c){ if (GC_DICTS[c]) Object.assign(GC_DICTS[c], GC_V540[c]); }); /* v5.41 slot short labels */
+Object.assign(UR, {"Side B (ft)": "سائیڈ B (فٹ)", "Side C (ft)": "سائیڈ C (فٹ)", "Seed Rate": "بیج ریٹ", "Bags / Acre": "بوری/ایکڑ", "Stamp %": "اسٹامپ %", "Reg. %": "رجسٹری %", "Other %": "دیگر %", "Cash (Rs)": "نقد (Rs)", "Other Wealth": "دیگر دولت", "Liabilities": "قرضے", "Tax Rate %": "ٹیکس ریٹ %", "Free Limit": "مفت حد", "Salary /month": "تنخواہ/ماہ", "Rate /sq ft": "ریٹ/مربع فٹ", "Climb (ft)": "چڑھائی (فٹ)", "Riser (in)": "رائیزر (انچ)", "Tread (in)": "ٹریڈ (انچ)", "Thick. (in)": "موٹائی (انچ)", "Steps": "سیڑھیاں", "Flight (ft)": "فلائٹ (فٹ)", "Landing (ft)": "لینڈنگ (فٹ)", "Mix": "مکس", "Bar (mm)": "سریا (mm)", "Mesh (in)": "جالی (انچ)", "Coats": "کوٹ", "Wastage %": "ضیاع %", "Coverage": "کوریج", "Primer Cov.": "پرائمر کوریج", "Mix With": "کس سے ملائیں", "Surface": "سطح", "Type": "قسم", "Cement Rate": "سیمنٹ ریٹ", "Sand Rate": "ریت ریٹ", "Thickness": "موٹائی", "Block Size": "بلاک سائز", "Area (sq ft)": "رقبہ (مربع فٹ)", "Extra %": "اضافی %", "Truck (cft)": "ٹرک (cft)", "Rate /load": "ریٹ/لوڈ", "Bedrooms": "بیڈروم", "Bathrooms": "باتھ روم", "Kitchens": "کچن", "Unit Rate": "یونٹ ریٹ", "Rate (Rs/ft)": "ریٹ (Rs/فٹ)", "Casing (ft)": "کیسنگ (فٹ)", "Pipe Size (in)": "پائپ سائز (انچ)", "Water Depth": "پانی گہرائی", "Tank Height": "ٹینک اونچائی", "Water L/min": "پانی L/منٹ", "Price (Rs)": "قیمت (Rs)", "Rate (Rs/HP)": "ریٹ (Rs/HP)", "Panel Watts": "پینل واٹ", "Panel Size": "پینل سائز", "Door 1 Count": "دروازہ 1 تعداد", "Door 1 Size": "دروازہ 1 سائز", "Door 2 Count": "دروازہ 2 تعداد", "Door 2 Size": "دروازہ 2 سائز", "Window 1 Count": "کھڑکی 1 تعداد", "Window 1 Size": "کھڑکی 1 سائز", "Window 2 Count": "کھڑکی 2 تعداد", "Window 2 Size": "کھڑکی 2 سائز", "Gate Count": "گیٹ تعداد", "Gate Size": "گیٹ سائز", "Material": "مٹیریل", "Outer": "باہر", "Inner": "اندر", "Lintel (in)": "لنٹل (انچ)", "Column Size": "کالم سائز", "Beam Length": "بیم لمبائی", "Beam Size": "بیم سائز", "Persons": "افراد", "Water L/day": "پانی L/دن", "Days": "دن", "Inside": "اندر", "Outside": "باہر", "Floor Tile": "فرش ٹائل", "Wall Tile": "دیوار ٹائل", "Tile Height": "ٹائل اونچائی", "Height (in)": "اونچائی (انچ)", "Level (ft)": "لیول (فٹ)", "Extra (in)": "اضافی (انچ)", "Fill %": "بھرا %", "Roof Area": "چھت رقبہ", "Panel (W)": "پینل (W)", "Sunshine": "دھوپ", "Hours": "گھنٹے", "Load (W)": "لوڈ (W)", "Voltage (V)": "وولٹیج (V)", "Export Rate": "ایکسپورٹ ریٹ", "System Cost": "سسٹم لاگت", "Units (kWh)": "یونٹ (kWh)", "Load (kW)": "لوڈ (kW)", "Fixed (Rs)": "فکسڈ (Rs)", "Fuel Adj.": "فیول ایڈجسٹ", "GST %": "GST %", "Summer Units": "گرمی یونٹ", "Winter Units": "سردی یونٹ", "Gas Used": "گیس استعمال", "Company": "کمپنی", "GCV": "GCV", "Meter Rent": "میٹر کرایہ", "Package (Rs)": "پیکیج (Rs)", "Data (GB)": "ڈیٹا (GB)", "Distance (km)": "فاصلہ (km)", "Price (Rs/L)": "قیمت (Rs/L)", "Total (Rs)": "کل (Rs)", "Size (kW)": "سائز (kW)", "Load %": "لوڈ %", "Fuel L/hour": "فیول L/گھنٹہ", "Rain (mm)": "بارش (mm)", "Runoff": "بہاؤ", "Weight (kg)": "وزن (kg)", "Feet": "فٹ", "Inches": "انچ"}); /* v5.41 short labels */
+var GC_V541 = {"ar": {"Side B (ft)": "الضلع B (قدم)", "Side C (ft)": "الضلع C (قدم)", "Seed Rate": "سعر البذور", "Bags / Acre": "أكياس/فدان", "Stamp %": "طابع %", "Reg. %": "تسجيل %", "Other %": "أخرى %", "Cash (Rs)": "نقد (Rs)", "Other Wealth": "ثروة أخرى", "Liabilities": "ديون", "Tax Rate %": "سعر الضريبة %", "Free Limit": "حد مجاني", "Salary /month": "راتب/شهر", "Rate /sq ft": "سعر/قدم²", "Climb (ft)": "صعود (قدم)", "Riser (in)": "قائمة (بوصة)", "Tread (in)": "درجة (بوصة)", "Thick. (in)": "سمك (بوصة)", "Steps": "درجات", "Flight (ft)": "رحلة (قدم)", "Landing (ft)": "بسطة (قدم)", "Mix": "خلطة", "Bar (mm)": "قضيب (mm)", "Mesh (in)": "شبك (بوصة)", "Coats": "طبقات", "Wastage %": "هدر %", "Coverage": "تغطية", "Primer Cov.": "تغطية البرايمر", "Mix With": "اخلط مع", "Surface": "سطح", "Type": "نوع", "Cement Rate": "سعر الأسمنت", "Sand Rate": "سعر الرمل", "Thickness": "سمك", "Block Size": "حجم البلوك", "Area (sq ft)": "مساحة (قدم²)", "Extra %": "إضافي %", "Truck (cft)": "شاحنة (cft)", "Rate /load": "سعر/حمولة", "Bedrooms": "غرف نوم", "Bathrooms": "حمامات", "Kitchens": "مطابخ", "Unit Rate": "سعر الوحدة", "Rate (Rs/ft)": "سعر (Rs/قدم)", "Casing (ft)": "تغليف (قدم)", "Pipe Size (in)": "حجم الأنبوب (بوصة)", "Water Depth": "عمق الماء", "Tank Height": "ارتفاع الخزان", "Water L/min": "ماء L/دقيقة", "Price (Rs)": "سعر (Rs)", "Rate (Rs/HP)": "سعر (Rs/HP)", "Panel Watts": "واط اللوح", "Panel Size": "حجم اللوح", "Door 1 Count": "عدد باب 1", "Door 1 Size": "حجم باب 1", "Door 2 Count": "عدد باب 2", "Door 2 Size": "حجم باب 2", "Window 1 Count": "عدد نافذة 1", "Window 1 Size": "حجم نافذة 1", "Window 2 Count": "عدد نافذة 2", "Window 2 Size": "حجم نافذة 2", "Gate Count": "عدد البوابة", "Gate Size": "حجم البوابة", "Material": "مادة", "Outer": "خارجي", "Inner": "داخلي", "Lintel (in)": "عتبة (بوصة)", "Column Size": "حجم العمود", "Beam Length": "طول الجسر", "Beam Size": "حجم الجسر", "Persons": "أشخاص", "Water L/day": "ماء L/يوم", "Days": "أيام", "Inside": "داخل", "Outside": "خارج", "Floor Tile": "بلاط أرضية", "Wall Tile": "بلاط جدار", "Tile Height": "ارتفاع البلاط", "Height (in)": "ارتفاع (بوصة)", "Level (ft)": "مستوى (قدم)", "Extra (in)": "إضافي (بوصة)", "Fill %": "امتلاء %", "Roof Area": "مساحة السطح", "Panel (W)": "لوح (W)", "Sunshine": "شمس", "Hours": "ساعات", "Load (W)": "حمل (W)", "Voltage (V)": "جهد (V)", "Export Rate": "سعر التصدير", "System Cost": "تكلفة النظام", "Units (kWh)": "وحدات (kWh)", "Load (kW)": "حمل (kW)", "Fixed (Rs)": "ثابت (Rs)", "Fuel Adj.": "تعديل وقود", "GST %": "GST %", "Summer Units": "وحدات صيف", "Winter Units": "وحدات شتاء", "Gas Used": "غاز مستخدم", "Company": "شركة", "GCV": "GCV", "Meter Rent": "إيجار عداد", "Package (Rs)": "باقة (Rs)", "Data (GB)": "بيانات (GB)", "Distance (km)": "مسافة (km)", "Price (Rs/L)": "سعر (Rs/L)", "Total (Rs)": "مجموع (Rs)", "Size (kW)": "حجم (kW)", "Load %": "حمل %", "Fuel L/hour": "وقود L/ساعة", "Rain (mm)": "مطر (mm)", "Runoff": "جريان", "Weight (kg)": "وزن (kg)", "Feet": "قدم", "Inches": "بوصة"}, "hi": {"Side B (ft)": "साइड B (फुट)", "Side C (ft)": "साइड C (फुट)", "Seed Rate": "बीज दर", "Bags / Acre": "बोरी/एकड़", "Stamp %": "स्टाम्प %", "Reg. %": "रजि. %", "Other %": "अन्य %", "Cash (Rs)": "नकद (Rs)", "Other Wealth": "अन्य धन", "Liabilities": "कर्ज", "Tax Rate %": "टैक्स दर %", "Free Limit": "मुफ्त सीमा", "Salary /month": "वेतन/माह", "Rate /sq ft": "दर/वर्ग फुट", "Climb (ft)": "चढ़ाई (फुट)", "Riser (in)": "राइज़र (इंच)", "Tread (in)": "ट्रेड (इंच)", "Thick. (in)": "मोटाई (इंच)", "Steps": "सीढ़ियाँ", "Flight (ft)": "फ्लाइट (फुट)", "Landing (ft)": "लैंडिंग (फुट)", "Mix": "मिक्स", "Bar (mm)": "सरिया (mm)", "Mesh (in)": "जाली (इंच)", "Coats": "कोट", "Wastage %": "बर्बादी %", "Coverage": "कवरेज", "Primer Cov.": "प्राइमर कवरेज", "Mix With": "किससे मिलाएँ", "Surface": "सतह", "Type": "प्रकार", "Cement Rate": "सीमेंट दर", "Sand Rate": "रेत दर", "Thickness": "मोटाई", "Block Size": "ब्लॉक साइज़", "Area (sq ft)": "क्षेत्र (वर्ग फुट)", "Extra %": "अतिरिक्त %", "Truck (cft)": "ट्रक (cft)", "Rate /load": "दर/लोड", "Bedrooms": "बेडरूम", "Bathrooms": "बाथरूम", "Kitchens": "रसोई", "Unit Rate": "यूनिट दर", "Rate (Rs/ft)": "दर (Rs/फुट)", "Casing (ft)": "केसिंग (फुट)", "Pipe Size (in)": "पाइप साइज़ (इंच)", "Water Depth": "पानी गहराई", "Tank Height": "टैंक ऊँचाई", "Water L/min": "पानी L/मिनट", "Price (Rs)": "कीमत (Rs)", "Rate (Rs/HP)": "दर (Rs/HP)", "Panel Watts": "पैनल वाट", "Panel Size": "पैनल साइज़", "Door 1 Count": "दरवाज़ा 1 संख्या", "Door 1 Size": "दरवाज़ा 1 साइज़", "Door 2 Count": "दरवाज़ा 2 संख्या", "Door 2 Size": "दरवाज़ा 2 साइज़", "Window 1 Count": "खिड़की 1 संख्या", "Window 1 Size": "खिड़की 1 साइज़", "Window 2 Count": "खिड़की 2 संख्या", "Window 2 Size": "खिड़की 2 साइज़", "Gate Count": "गेट संख्या", "Gate Size": "गेट साइज़", "Material": "सामग्री", "Outer": "बाहर", "Inner": "अंदर", "Lintel (in)": "लिंटल (इंच)", "Column Size": "कॉलम साइज़", "Beam Length": "बीम लंबाई", "Beam Size": "बीम साइज़", "Persons": "लोग", "Water L/day": "पानी L/दिन", "Days": "दिन", "Inside": "अंदर", "Outside": "बाहर", "Floor Tile": "फर्श टाइल", "Wall Tile": "दीवार टाइल", "Tile Height": "टाइल ऊँचाई", "Height (in)": "ऊँचाई (इंच)", "Level (ft)": "स्तर (फुट)", "Extra (in)": "अतिरिक्त (इंच)", "Fill %": "भरा %", "Roof Area": "छत क्षेत्र", "Panel (W)": "पैनल (W)", "Sunshine": "धूप", "Hours": "घंटे", "Load (W)": "लोड (W)", "Voltage (V)": "वोल्टेज (V)", "Export Rate": "निर्यात दर", "System Cost": "सिस्टम लागत", "Units (kWh)": "यूनिट (kWh)", "Load (kW)": "लोड (kW)", "Fixed (Rs)": "फिक्स्ड (Rs)", "Fuel Adj.": "ईंधन समायोजन", "GST %": "GST %", "Summer Units": "गर्मी यूनिट", "Winter Units": "सर्दी यूनिट", "Gas Used": "गैस उपयोग", "Company": "कंपनी", "GCV": "GCV", "Meter Rent": "मीटर किराया", "Package (Rs)": "पैकेज (Rs)", "Data (GB)": "डेटा (GB)", "Distance (km)": "दूरी (km)", "Price (Rs/L)": "कीमत (Rs/L)", "Total (Rs)": "कुल (Rs)", "Size (kW)": "साइज़ (kW)", "Load %": "लोड %", "Fuel L/hour": "ईंधन L/घंटा", "Rain (mm)": "बारिश (mm)", "Runoff": "बहाव", "Weight (kg)": "वज़न (kg)", "Feet": "फुट", "Inches": "इंच"}, "bn": {"Side B (ft)": "সাইড B (ফুট)", "Side C (ft)": "সাইড C (ফুট)", "Seed Rate": "বীজের দর", "Bags / Acre": "বস্তা/একর", "Stamp %": "স্ট্যাম্প %", "Reg. %": "রেজি. %", "Other %": "অন্য %", "Cash (Rs)": "নগদ (Rs)", "Other Wealth": "অন্য সম্পদ", "Liabilities": "ঋণ", "Tax Rate %": "ট্যাক্সের হার %", "Free Limit": "মুক্ত সীমা", "Salary /month": "বেতন/মাস", "Rate /sq ft": "দর/বর্গফুট", "Climb (ft)": "ওঠা (ফুট)", "Riser (in)": "রাইজার (ইঞ্চি)", "Tread (in)": "ট্রেড (ইঞ্চি)", "Thick. (in)": "পুরুত্ব (ইঞ্চি)", "Steps": "ধাপ", "Flight (ft)": "ফ্লাইট (ফুট)", "Landing (ft)": "ল্যান্ডিং (ফুট)", "Mix": "মিক্স", "Bar (mm)": "রড (mm)", "Mesh (in)": "জালি (ইঞ্চি)", "Coats": "কোট", "Wastage %": "অপচয় %", "Coverage": "কভারেজ", "Primer Cov.": "প্রাইমার কভারেজ", "Mix With": "কিসে মেশাবেন", "Surface": "পৃষ্ঠ", "Type": "ধরন", "Cement Rate": "সিমেন্টের দর", "Sand Rate": "বালির দর", "Thickness": "পুরুত্ব", "Block Size": "ব্লকের আকার", "Area (sq ft)": "ক্ষেত্র (বর্গফুট)", "Extra %": "অতিরিক্ত %", "Truck (cft)": "ট্রাক (cft)", "Rate /load": "দর/লোড", "Bedrooms": "শোবার ঘর", "Bathrooms": "বাথরুম", "Kitchens": "রান্নাঘর", "Unit Rate": "ইউনিটের দর", "Rate (Rs/ft)": "দর (Rs/ফুট)", "Casing (ft)": "কেসিং (ফুট)", "Pipe Size (in)": "পাইপের আকার (ইঞ্চি)", "Water Depth": "পানির গভীরতা", "Tank Height": "ট্যাংকের উচ্চতা", "Water L/min": "পানি L/মিনিট", "Price (Rs)": "দাম (Rs)", "Rate (Rs/HP)": "দর (Rs/HP)", "Panel Watts": "প্যানেল ওয়াট", "Panel Size": "প্যানেলের আকার", "Door 1 Count": "দরজা 1 সংখ্যা", "Door 1 Size": "দরজা 1 আকার", "Door 2 Count": "দরজা 2 সংখ্যা", "Door 2 Size": "দরজা 2 আকার", "Window 1 Count": "জানালা 1 সংখ্যা", "Window 1 Size": "জানালা 1 আকার", "Window 2 Count": "জানালা 2 সংখ্যা", "Window 2 Size": "জানালা 2 আকার", "Gate Count": "গেট সংখ্যা", "Gate Size": "গেটের আকার", "Material": "উপকরণ", "Outer": "বাইরে", "Inner": "ভিতরে", "Lintel (in)": "লিন্টেল (ইঞ্চি)", "Column Size": "কলামের আকার", "Beam Length": "বিমের দৈর্ঘ্য", "Beam Size": "বিমের আকার", "Persons": "লোক", "Water L/day": "পানি L/দিন", "Days": "দিন", "Inside": "ভিতরে", "Outside": "বাইরে", "Floor Tile": "মেঝের টাইল", "Wall Tile": "দেয়ালের টাইল", "Tile Height": "টাইলের উচ্চতা", "Height (in)": "উচ্চতা (ইঞ্চি)", "Level (ft)": "স্তর (ফুট)", "Extra (in)": "অতিরিক্ত (ইঞ্চি)", "Fill %": "ভরা %", "Roof Area": "ছাদের ক্ষেত্র", "Panel (W)": "প্যানেল (W)", "Sunshine": "রোদ", "Hours": "ঘণ্টা", "Load (W)": "লোড (W)", "Voltage (V)": "ভোল্টেজ (V)", "Export Rate": "রপ্তানি দর", "System Cost": "সিস্টেম খরচ", "Units (kWh)": "ইউনিট (kWh)", "Load (kW)": "লোড (kW)", "Fixed (Rs)": "ফিক্সড (Rs)", "Fuel Adj.": "জ্বালানি সমন্বয়", "GST %": "GST %", "Summer Units": "গ্রীষ্ম ইউনিট", "Winter Units": "শীত ইউনিট", "Gas Used": "গ্যাস ব্যবহার", "Company": "কোম্পানি", "GCV": "GCV", "Meter Rent": "মিটার ভাড়া", "Package (Rs)": "প্যাকেজ (Rs)", "Data (GB)": "ডেটা (GB)", "Distance (km)": "দূরত্ব (km)", "Price (Rs/L)": "দাম (Rs/L)", "Total (Rs)": "মোট (Rs)", "Size (kW)": "আকার (kW)", "Load %": "লোড %", "Fuel L/hour": "জ্বালানি L/ঘণ্টা", "Rain (mm)": "বৃষ্টি (mm)", "Runoff": "প্রবাহ", "Weight (kg)": "ওজন (kg)", "Feet": "ফুট", "Inches": "ইঞ্চি"}, "es": {"Side B (ft)": "Lado B (pies)", "Side C (ft)": "Lado C (pies)", "Seed Rate": "Precio semilla", "Bags / Acre": "Sacos/acre", "Stamp %": "Sello %", "Reg. %": "Registro %", "Other %": "Otro %", "Cash (Rs)": "Efectivo (Rs)", "Other Wealth": "Otra riqueza", "Liabilities": "Deudas", "Tax Rate %": "Impuesto %", "Free Limit": "Límite libre", "Salary /month": "Salario/mes", "Rate /sq ft": "Precio/pie²", "Climb (ft)": "Subida (pies)", "Riser (in)": "Contrahuella (pulg)", "Tread (in)": "Huella (pulg)", "Thick. (in)": "Grosor (pulg)", "Steps": "Escalones", "Flight (ft)": "Tramo (pies)", "Landing (ft)": "Descanso (pies)", "Mix": "Mezcla", "Bar (mm)": "Barra (mm)", "Mesh (in)": "Malla (pulg)", "Coats": "Capas", "Wastage %": "Desperdicio %", "Coverage": "Cobertura", "Primer Cov.": "Cob. imprimación", "Mix With": "Mezclar con", "Surface": "Superficie", "Type": "Tipo", "Cement Rate": "Precio cemento", "Sand Rate": "Precio arena", "Thickness": "Grosor", "Block Size": "Tamaño bloque", "Area (sq ft)": "Área (pies²)", "Extra %": "Extra %", "Truck (cft)": "Camión (cft)", "Rate /load": "Precio/carga", "Bedrooms": "Dormitorios", "Bathrooms": "Baños", "Kitchens": "Cocinas", "Unit Rate": "Precio unidad", "Rate (Rs/ft)": "Precio (Rs/pie)", "Casing (ft)": "Revestimiento (pies)", "Pipe Size (in)": "Tubo (pulg)", "Water Depth": "Profundidad agua", "Tank Height": "Altura tanque", "Water L/min": "Agua L/min", "Price (Rs)": "Precio (Rs)", "Rate (Rs/HP)": "Precio (Rs/HP)", "Panel Watts": "Vatios panel", "Panel Size": "Tamaño panel", "Door 1 Count": "Puerta 1 cant.", "Door 1 Size": "Puerta 1 tamaño", "Door 2 Count": "Puerta 2 cant.", "Door 2 Size": "Puerta 2 tamaño", "Window 1 Count": "Ventana 1 cant.", "Window 1 Size": "Ventana 1 tamaño", "Window 2 Count": "Ventana 2 cant.", "Window 2 Size": "Ventana 2 tamaño", "Gate Count": "Puerta cant.", "Gate Size": "Tamaño puerta", "Material": "Material", "Outer": "Exterior", "Inner": "Interior", "Lintel (in)": "Dintel (pulg)", "Column Size": "Tamaño columna", "Beam Length": "Largo viga", "Beam Size": "Tamaño viga", "Persons": "Personas", "Water L/day": "Agua L/día", "Days": "Días", "Inside": "Dentro", "Outside": "Fuera", "Floor Tile": "Azulejo suelo", "Wall Tile": "Azulejo pared", "Tile Height": "Altura azulejo", "Height (in)": "Altura (pulg)", "Level (ft)": "Nivel (pies)", "Extra (in)": "Extra (pulg)", "Fill %": "Lleno %", "Roof Area": "Área techo", "Panel (W)": "Panel (W)", "Sunshine": "Sol", "Hours": "Horas", "Load (W)": "Carga (W)", "Voltage (V)": "Voltaje (V)", "Export Rate": "Precio exportación", "System Cost": "Costo sistema", "Units (kWh)": "Unidades (kWh)", "Load (kW)": "Carga (kW)", "Fixed (Rs)": "Fijo (Rs)", "Fuel Adj.": "Ajuste combustible", "GST %": "GST %", "Summer Units": "Unidades verano", "Winter Units": "Unidades invierno", "Gas Used": "Gas usado", "Company": "Compañía", "GCV": "GCV", "Meter Rent": "Alquiler medidor", "Package (Rs)": "Paquete (Rs)", "Data (GB)": "Datos (GB)", "Distance (km)": "Distancia (km)", "Price (Rs/L)": "Precio (Rs/L)", "Total (Rs)": "Total (Rs)", "Size (kW)": "Tamaño (kW)", "Load %": "Carga %", "Fuel L/hour": "Combustible L/hora", "Rain (mm)": "Lluvia (mm)", "Runoff": "Escorrentía", "Weight (kg)": "Peso (kg)", "Feet": "Pies", "Inches": "Pulgadas"}, "fr": {"Side B (ft)": "Côté B (pieds)", "Side C (ft)": "Côté C (pieds)", "Seed Rate": "Prix semence", "Bags / Acre": "Sacs/acre", "Stamp %": "Timbre %", "Reg. %": "Enreg. %", "Other %": "Autre %", "Cash (Rs)": "Espèces (Rs)", "Other Wealth": "Autre richesse", "Liabilities": "Dettes", "Tax Rate %": "Impôt %", "Free Limit": "Limite libre", "Salary /month": "Salaire/mois", "Rate /sq ft": "Prix/pied²", "Climb (ft)": "Montée (pieds)", "Riser (in)": "Contremarche (po)", "Tread (in)": "Marche (po)", "Thick. (in)": "Épaisseur (po)", "Steps": "Marches", "Flight (ft)": "Volée (pieds)", "Landing (ft)": "Palier (pieds)", "Mix": "Mélange", "Bar (mm)": "Barre (mm)", "Mesh (in)": "Treillis (po)", "Coats": "Couches", "Wastage %": "Perte %", "Coverage": "Couverture", "Primer Cov.": "Couv. primaire", "Mix With": "Mélanger avec", "Surface": "Surface", "Type": "Type", "Cement Rate": "Prix ciment", "Sand Rate": "Prix sable", "Thickness": "Épaisseur", "Block Size": "Taille bloc", "Area (sq ft)": "Surface (pieds²)", "Extra %": "Extra %", "Truck (cft)": "Camion (cft)", "Rate /load": "Prix/charge", "Bedrooms": "Chambres", "Bathrooms": "Salles de bain", "Kitchens": "Cuisines", "Unit Rate": "Prix unité", "Rate (Rs/ft)": "Prix (Rs/pied)", "Casing (ft)": "Tubage (pieds)", "Pipe Size (in)": "Tuyau (po)", "Water Depth": "Profondeur eau", "Tank Height": "Hauteur réservoir", "Water L/min": "Eau L/min", "Price (Rs)": "Prix (Rs)", "Rate (Rs/HP)": "Prix (Rs/HP)", "Panel Watts": "Watts panneau", "Panel Size": "Taille panneau", "Door 1 Count": "Porte 1 nb", "Door 1 Size": "Porte 1 taille", "Door 2 Count": "Porte 2 nb", "Door 2 Size": "Porte 2 taille", "Window 1 Count": "Fenêtre 1 nb", "Window 1 Size": "Fenêtre 1 taille", "Window 2 Count": "Fenêtre 2 nb", "Window 2 Size": "Fenêtre 2 taille", "Gate Count": "Portail nb", "Gate Size": "Taille portail", "Material": "Matériau", "Outer": "Extérieur", "Inner": "Intérieur", "Lintel (in)": "Linteau (po)", "Column Size": "Taille colonne", "Beam Length": "Longueur poutre", "Beam Size": "Taille poutre", "Persons": "Personnes", "Water L/day": "Eau L/jour", "Days": "Jours", "Inside": "Dedans", "Outside": "Dehors", "Floor Tile": "Carreau sol", "Wall Tile": "Carreau mur", "Tile Height": "Hauteur carreau", "Height (in)": "Hauteur (po)", "Level (ft)": "Niveau (pieds)", "Extra (in)": "Extra (po)", "Fill %": "Rempli %", "Roof Area": "Surface toit", "Panel (W)": "Panneau (W)", "Sunshine": "Soleil", "Hours": "Heures", "Load (W)": "Charge (W)", "Voltage (V)": "Tension (V)", "Export Rate": "Prix export", "System Cost": "Coût système", "Units (kWh)": "Unités (kWh)", "Load (kW)": "Charge (kW)", "Fixed (Rs)": "Fixe (Rs)", "Fuel Adj.": "Ajust. carburant", "GST %": "GST %", "Summer Units": "Unités été", "Winter Units": "Unités hiver", "Gas Used": "Gaz utilisé", "Company": "Compagnie", "GCV": "GCV", "Meter Rent": "Location compteur", "Package (Rs)": "Forfait (Rs)", "Data (GB)": "Données (GB)", "Distance (km)": "Distance (km)", "Price (Rs/L)": "Prix (Rs/L)", "Total (Rs)": "Total (Rs)", "Size (kW)": "Taille (kW)", "Load %": "Charge %", "Fuel L/hour": "Carburant L/heure", "Rain (mm)": "Pluie (mm)", "Runoff": "Ruissellement", "Weight (kg)": "Poids (kg)", "Feet": "Pieds", "Inches": "Pouces"}, "tr": {"Side B (ft)": "Kenar B (ft)", "Side C (ft)": "Kenar C (ft)", "Seed Rate": "Tohum Fiyatı", "Bags / Acre": "Çuval/dönüm", "Stamp %": "Damga %", "Reg. %": "Kayıt %", "Other %": "Diğer %", "Cash (Rs)": "Nakit (Rs)", "Other Wealth": "Diğer Servet", "Liabilities": "Borçlar", "Tax Rate %": "Vergi Oranı %", "Free Limit": "Serbest Limit", "Salary /month": "Maaş/ay", "Rate /sq ft": "Fiyat/ft²", "Climb (ft)": "Çıkış (ft)", "Riser (in)": "Rıht (inç)", "Tread (in)": "Basamak (inç)", "Thick. (in)": "Kalınlık (inç)", "Steps": "Basamaklar", "Flight (ft)": "Kol (ft)", "Landing (ft)": "Sahanlık (ft)", "Mix": "Karışım", "Bar (mm)": "Demir (mm)", "Mesh (in)": "Hasır (inç)", "Coats": "Katlar", "Wastage %": "Fire %", "Coverage": "Kaplama", "Primer Cov.": "Astar Kaplama", "Mix With": "Neyle Karıştır", "Surface": "Yüzey", "Type": "Tip", "Cement Rate": "Çimento Fiyatı", "Sand Rate": "Kum Fiyatı", "Thickness": "Kalınlık", "Block Size": "Blok Boyutu", "Area (sq ft)": "Alan (ft²)", "Extra %": "Ekstra %", "Truck (cft)": "Kamyon (cft)", "Rate /load": "Fiyat/yük", "Bedrooms": "Yatak Odası", "Bathrooms": "Banyo", "Kitchens": "Mutfak", "Unit Rate": "Birim Fiyatı", "Rate (Rs/ft)": "Fiyat (Rs/ft)", "Casing (ft)": "Kaplama Borusu (ft)", "Pipe Size (in)": "Boru Boyutu (inç)", "Water Depth": "Su Derinliği", "Tank Height": "Tank Yüksekliği", "Water L/min": "Su L/dk", "Price (Rs)": "Fiyat (Rs)", "Rate (Rs/HP)": "Fiyat (Rs/HP)", "Panel Watts": "Panel Watt", "Panel Size": "Panel Boyutu", "Door 1 Count": "Kapı 1 Adet", "Door 1 Size": "Kapı 1 Boyut", "Door 2 Count": "Kapı 2 Adet", "Door 2 Size": "Kapı 2 Boyut", "Window 1 Count": "Pencere 1 Adet", "Window 1 Size": "Pencere 1 Boyut", "Window 2 Count": "Pencere 2 Adet", "Window 2 Size": "Pencere 2 Boyut", "Gate Count": "Kapı Adet", "Gate Size": "Kapı Boyutu", "Material": "Malzeme", "Outer": "Dış", "Inner": "İç", "Lintel (in)": "Lento (inç)", "Column Size": "Kolon Boyutu", "Beam Length": "Kiriş Uzunluğu", "Beam Size": "Kiriş Boyutu", "Persons": "Kişiler", "Water L/day": "Su L/gün", "Days": "Günler", "Inside": "İçinde", "Outside": "Dışında", "Floor Tile": "Zemin Fayansı", "Wall Tile": "Duvar Fayansı", "Tile Height": "Fayans Yüksekliği", "Height (in)": "Yükseklik (inç)", "Level (ft)": "Seviye (ft)", "Extra (in)": "Ekstra (inç)", "Fill %": "Doluluk %", "Roof Area": "Çatı Alanı", "Panel (W)": "Panel (W)", "Sunshine": "Güneş", "Hours": "Saatler", "Load (W)": "Yük (W)", "Voltage (V)": "Voltaj (V)", "Export Rate": "İhracat Fiyatı", "System Cost": "Sistem Maliyeti", "Units (kWh)": "Birim (kWh)", "Load (kW)": "Yük (kW)", "Fixed (Rs)": "Sabit (Rs)", "Fuel Adj.": "Yakıt Ayarı", "GST %": "GST %", "Summer Units": "Yaz Birimi", "Winter Units": "Kış Birimi", "Gas Used": "Gaz Kullanımı", "Company": "Şirket", "GCV": "GCV", "Meter Rent": "Sayaç Kirası", "Package (Rs)": "Paket (Rs)", "Data (GB)": "Veri (GB)", "Distance (km)": "Mesafe (km)", "Price (Rs/L)": "Fiyat (Rs/L)", "Total (Rs)": "Toplam (Rs)", "Size (kW)": "Boyut (kW)", "Load %": "Yük %", "Fuel L/hour": "Yakıt L/saat", "Rain (mm)": "Yağmur (mm)", "Runoff": "Akış", "Weight (kg)": "Ağırlık (kg)", "Feet": "Fit", "Inches": "İnç"}, "id": {"Side B (ft)": "Sisi B (ft)", "Side C (ft)": "Sisi C (ft)", "Seed Rate": "Harga Benih", "Bags / Acre": "Karung/acre", "Stamp %": "Materai %", "Reg. %": "Reg. %", "Other %": "Lainnya %", "Cash (Rs)": "Tunai (Rs)", "Other Wealth": "Kekayaan Lain", "Liabilities": "Utang", "Tax Rate %": "Tarif Pajak %", "Free Limit": "Batas Bebas", "Salary /month": "Gaji/bulan", "Rate /sq ft": "Harga/ft²", "Climb (ft)": "Naik (ft)", "Riser (in)": "Riser (in)", "Tread (in)": "Tread (in)", "Thick. (in)": "Tebal (in)", "Steps": "Anak Tangga", "Flight (ft)": "Flight (ft)", "Landing (ft)": "Landing (ft)", "Mix": "Campuran", "Bar (mm)": "Besi (mm)", "Mesh (in)": "Jaring (in)", "Coats": "Lapisan", "Wastage %": "Sisa %", "Coverage": "Cakupan", "Primer Cov.": "Cak. Primer", "Mix With": "Campur Dengan", "Surface": "Permukaan", "Type": "Tipe", "Cement Rate": "Harga Semen", "Sand Rate": "Harga Pasir", "Thickness": "Ketebalan", "Block Size": "Ukuran Blok", "Area (sq ft)": "Luas (ft²)", "Extra %": "Ekstra %", "Truck (cft)": "Truk (cft)", "Rate /load": "Harga/muatan", "Bedrooms": "Kamar Tidur", "Bathrooms": "Kamar Mandi", "Kitchens": "Dapur", "Unit Rate": "Harga Unit", "Rate (Rs/ft)": "Harga (Rs/ft)", "Casing (ft)": "Casing (ft)", "Pipe Size (in)": "Ukuran Pipa (in)", "Water Depth": "Kedalaman Air", "Tank Height": "Tinggi Tangki", "Water L/min": "Air L/menit", "Price (Rs)": "Harga (Rs)", "Rate (Rs/HP)": "Harga (Rs/HP)", "Panel Watts": "Watt Panel", "Panel Size": "Ukuran Panel", "Door 1 Count": "Pintu 1 Jml", "Door 1 Size": "Pintu 1 Ukuran", "Door 2 Count": "Pintu 2 Jml", "Door 2 Size": "Pintu 2 Ukuran", "Window 1 Count": "Jendela 1 Jml", "Window 1 Size": "Jendela 1 Ukuran", "Window 2 Count": "Jendela 2 Jml", "Window 2 Size": "Jendela 2 Ukuran", "Gate Count": "Gerbang Jml", "Gate Size": "Ukuran Gerbang", "Material": "Bahan", "Outer": "Luar", "Inner": "Dalam", "Lintel (in)": "Lintel (in)", "Column Size": "Ukuran Kolom", "Beam Length": "Panjang Balok", "Beam Size": "Ukuran Balok", "Persons": "Orang", "Water L/day": "Air L/hari", "Days": "Hari", "Inside": "Di Dalam", "Outside": "Di Luar", "Floor Tile": "Ubin Lantai", "Wall Tile": "Ubin Dinding", "Tile Height": "Tinggi Ubin", "Height (in)": "Tinggi (in)", "Level (ft)": "Level (ft)", "Extra (in)": "Ekstra (in)", "Fill %": "Penuh %", "Roof Area": "Luas Atap", "Panel (W)": "Panel (W)", "Sunshine": "Sinar Matahari", "Hours": "Jam", "Load (W)": "Beban (W)", "Voltage (V)": "Tegangan (V)", "Export Rate": "Harga Ekspor", "System Cost": "Biaya Sistem", "Units (kWh)": "Unit (kWh)", "Load (kW)": "Beban (kW)", "Fixed (Rs)": "Tetap (Rs)", "Fuel Adj.": "Penyesuaian BBM", "GST %": "GST %", "Summer Units": "Unit Musim Panas", "Winter Units": "Unit Musim Dingin", "Gas Used": "Gas Dipakai", "Company": "Perusahaan", "GCV": "GCV", "Meter Rent": "Sewa Meter", "Package (Rs)": "Paket (Rs)", "Data (GB)": "Data (GB)", "Distance (km)": "Jarak (km)", "Price (Rs/L)": "Harga (Rs/L)", "Total (Rs)": "Total (Rs)", "Size (kW)": "Ukuran (kW)", "Load %": "Beban %", "Fuel L/hour": "BBM L/jam", "Rain (mm)": "Hujan (mm)", "Runoff": "Aliran", "Weight (kg)": "Berat (kg)", "Feet": "Kaki", "Inches": "Inci"}, "de": {"Side B (ft)": "Seite B (ft)", "Side C (ft)": "Seite C (ft)", "Seed Rate": "Saatpreis", "Bags / Acre": "Säcke/Acre", "Stamp %": "Stempel %", "Reg. %": "Reg. %", "Other %": "Sonstige %", "Cash (Rs)": "Bargeld (Rs)", "Other Wealth": "Sonstiges Vermögen", "Liabilities": "Schulden", "Tax Rate %": "Steuersatz %", "Free Limit": "Freigrenze", "Salary /month": "Gehalt/Monat", "Rate /sq ft": "Preis/ft²", "Climb (ft)": "Aufstieg (ft)", "Riser (in)": "Setzstufe (in)", "Tread (in)": "Trittstufe (in)", "Thick. (in)": "Dicke (in)", "Steps": "Stufen", "Flight (ft)": "Lauf (ft)", "Landing (ft)": "Podest (ft)", "Mix": "Mischung", "Bar (mm)": "Stab (mm)", "Mesh (in)": "Matte (in)", "Coats": "Schichten", "Wastage %": "Verschnitt %", "Coverage": "Deckung", "Primer Cov.": "Grundierung Deck.", "Mix With": "Mischen mit", "Surface": "Oberfläche", "Type": "Typ", "Cement Rate": "Zementpreis", "Sand Rate": "Sandpreis", "Thickness": "Dicke", "Block Size": "Blockgröße", "Area (sq ft)": "Fläche (ft²)", "Extra %": "Extra %", "Truck (cft)": "Lkw (cft)", "Rate /load": "Preis/Ladung", "Bedrooms": "Schlafzimmer", "Bathrooms": "Bäder", "Kitchens": "Küchen", "Unit Rate": "Einheitspreis", "Rate (Rs/ft)": "Preis (Rs/ft)", "Casing (ft)": "Verrohrung (ft)", "Pipe Size (in)": "Rohrgröße (in)", "Water Depth": "Wassertiefe", "Tank Height": "Tankhöhe", "Water L/min": "Wasser L/min", "Price (Rs)": "Preis (Rs)", "Rate (Rs/HP)": "Preis (Rs/HP)", "Panel Watts": "Panel-Watt", "Panel Size": "Panelgröße", "Door 1 Count": "Tür 1 Anz.", "Door 1 Size": "Tür 1 Größe", "Door 2 Count": "Tür 2 Anz.", "Door 2 Size": "Tür 2 Größe", "Window 1 Count": "Fenster 1 Anz.", "Window 1 Size": "Fenster 1 Größe", "Window 2 Count": "Fenster 2 Anz.", "Window 2 Size": "Fenster 2 Größe", "Gate Count": "Tor Anz.", "Gate Size": "Torgröße", "Material": "Material", "Outer": "Außen", "Inner": "Innen", "Lintel (in)": "Sturz (in)", "Column Size": "Säulengröße", "Beam Length": "Balkenlänge", "Beam Size": "Balkengröße", "Persons": "Personen", "Water L/day": "Wasser L/Tag", "Days": "Tage", "Inside": "Innen", "Outside": "Außen", "Floor Tile": "Bodenfliese", "Wall Tile": "Wandfliese", "Tile Height": "Fliesenhöhe", "Height (in)": "Höhe (in)", "Level (ft)": "Pegel (ft)", "Extra (in)": "Extra (in)", "Fill %": "Füllung %", "Roof Area": "Dachfläche", "Panel (W)": "Panel (W)", "Sunshine": "Sonne", "Hours": "Stunden", "Load (W)": "Last (W)", "Voltage (V)": "Spannung (V)", "Export Rate": "Exportpreis", "System Cost": "Systemkosten", "Units (kWh)": "Einheiten (kWh)", "Load (kW)": "Last (kW)", "Fixed (Rs)": "Fest (Rs)", "Fuel Adj.": "Kraftstoff-Anpassung", "GST %": "GST %", "Summer Units": "Sommer-Einheiten", "Winter Units": "Winter-Einheiten", "Gas Used": "Gasverbrauch", "Company": "Firma", "GCV": "GCV", "Meter Rent": "Zählermiete", "Package (Rs)": "Paket (Rs)", "Data (GB)": "Daten (GB)", "Distance (km)": "Entfernung (km)", "Price (Rs/L)": "Preis (Rs/L)", "Total (Rs)": "Gesamt (Rs)", "Size (kW)": "Größe (kW)", "Load %": "Last %", "Fuel L/hour": "Kraftstoff L/Std.", "Rain (mm)": "Regen (mm)", "Runoff": "Abfluss", "Weight (kg)": "Gewicht (kg)", "Feet": "Fuß", "Inches": "Zoll"}};
+Object.keys(GC_V541).forEach(function(c){Object.assign(GC_DICTS[c], GC_V541[c]);}); /* v5.41 short labels */
+Object.assign(UR, {"How many?": "کتنے؟"});
+var GC_V541B = {"ar": {"How many?": "كم؟"}, "hi": {"How many?": "कितने?"}, "bn": {"How many?": "কত?"}, "es": {"How many?": "¿Cuántos?"}, "fr": {"How many?": "Combien ?"}, "tr": {"How many?": "Kaç?"}, "id": {"How many?": "Berapa?"}, "de": {"How many?": "Wie viele?"}};
+Object.keys(GC_V541B).forEach(function(c){Object.assign(GC_DICTS[c], GC_V541B[c]);});
+Object.assign(UR, {"Date Calculator": "تاریخ کیلکولیٹر", "Add or subtract days from a date — calendar days or working days.": "کسی تاریخ میں دن جوڑیں یا گھٹائیں — کیلنڈر دن یا ورکنگ دن۔", "Add Days": "دن جوڑیں", "Subtract Days": "دن گھٹائیں", "Start Date": "شروع تاریخ", "Days": "دن", "Day Type": "دن قسم", "Calendar Days": "کیلنڈر دن", "Working Days": "ورکنگ دن", "Pick the start date": "شروع تاریخ منتخب کریں", "How many days, e.g. 45": "کتنے دن، مثلاً 45", "Working = Mon-Fri, Sat-Sun skip": "ورکنگ = پیر-جمعہ، ہفتہ-اتوار چھوڑیں", "Next Date": "اگلی تاریخ", "Day": "دن", "Days Added": "جوڑے دن", "Days Subtracted": "گھٹائے دن", "Weekend Days Skipped": "چھوڑے ویک اینڈ دن", "Pick a start date first.": "پہلے شروع تاریخ منتخب کریں۔", "Working days are Monday to Friday — Saturday and Sunday are skipped.": "ورکنگ دن پیر سے جمعہ ہیں — ہفتہ اور اتوار چھوڑ دیے جاتے ہیں۔", "Sunday": "اتوار", "Monday": "پیر", "Tuesday": "منگل", "Wednesday": "بدھ", "Thursday": "جمعرات", "Friday": "جمعہ", "Saturday": "ہفتہ", "Add": "جوڑیں", "Subtract": "گھٹائیں"}); /* v5.41 date calc */
+var GC_V541D = {"ar": {"Date Calculator": "حاسبة التاريخ", "Add or subtract days from a date — calendar days or working days.": "أضف أو اطرح أيامًا من تاريخ — أيام تقويمية أو أيام عمل.", "Add Days": "إضافة أيام", "Subtract Days": "طرح أيام", "Start Date": "تاريخ البدء", "Days": "أيام", "Day Type": "نوع اليوم", "Calendar Days": "أيام تقويمية", "Working Days": "أيام عمل", "Pick the start date": "اختر تاريخ البدء", "How many days, e.g. 45": "كم يومًا، مثل 45", "Working = Mon-Fri, Sat-Sun skip": "العمل = الاثنين-الجمعة، تخطي السبت-الأحد", "Next Date": "التاريخ التالي", "Day": "يوم", "Days Added": "أيام مضافة", "Days Subtracted": "أيام مطروحة", "Weekend Days Skipped": "أيام عطلة متخطاة", "Pick a start date first.": "اختر تاريخ البدء أولًا.", "Working days are Monday to Friday — Saturday and Sunday are skipped.": "أيام العمل من الاثنين إلى الجمعة — يتم تخطي السبت والأحد.", "Sunday": "الأحد", "Monday": "الاثنين", "Tuesday": "الثلاثاء", "Wednesday": "الأربعاء", "Thursday": "الخميس", "Friday": "الجمعة", "Saturday": "السبت", "Add": "إضافة", "Subtract": "طرح"}, "hi": {"Date Calculator": "तिथि कैलकुलेटर", "Add or subtract days from a date — calendar days or working days.": "किसी तिथि में दिन जोड़ें या घटाएँ — कैलेंडर दिन या कार्य दिवस।", "Add Days": "दिन जोड़ें", "Subtract Days": "दिन घटाएँ", "Start Date": "शुरू तिथि", "Days": "दिन", "Day Type": "दिन प्रकार", "Calendar Days": "कैलेंडर दिन", "Working Days": "कार्य दिवस", "Pick the start date": "शुरू तिथि चुनें", "How many days, e.g. 45": "कितने दिन, जैसे 45", "Working = Mon-Fri, Sat-Sun skip": "कार्य = सोम-शुक्र, शनि-रवि छोड़ें", "Next Date": "अगली तिथि", "Day": "दिन", "Days Added": "जोड़े दिन", "Days Subtracted": "घटाए दिन", "Weekend Days Skipped": "छोड़े सप्ताहांत दिन", "Pick a start date first.": "पहले शुरू तिथि चुनें।", "Working days are Monday to Friday — Saturday and Sunday are skipped.": "कार्य दिवस सोमवार से शुक्रवार हैं — शनिवार और रविवार छोड़े जाते हैं।", "Sunday": "रविवार", "Monday": "सोमवार", "Tuesday": "मंगलवार", "Wednesday": "बुधवार", "Thursday": "गुरुवार", "Friday": "शुक्रवार", "Saturday": "शनिवार", "Add": "जोड़ें", "Subtract": "घटाएँ"}, "bn": {"Date Calculator": "তারিখ ক্যালকুলেটর", "Add or subtract days from a date — calendar days or working days.": "কোনো তারিখে দিন যোগ বা বিয়োগ করুন — ক্যালেন্ডার দিন বা কর্মদিবস।", "Add Days": "দিন যোগ", "Subtract Days": "দিন বিয়োগ", "Start Date": "শুরুর তারিখ", "Days": "দিন", "Day Type": "দিনের ধরন", "Calendar Days": "ক্যালেন্ডার দিন", "Working Days": "কর্মদিবস", "Pick the start date": "শুরুর তারিখ বেছে নিন", "How many days, e.g. 45": "কত দিন, যেমন 45", "Working = Mon-Fri, Sat-Sun skip": "কর্ম = সোম-শুক্র, শনি-রবি বাদ", "Next Date": "পরের তারিখ", "Day": "দিন", "Days Added": "যোগ করা দিন", "Days Subtracted": "বিয়োগ করা দিন", "Weekend Days Skipped": "বাদ দেওয়া সাপ্তাহিক ছুটি", "Pick a start date first.": "প্রথমে শুরুর তারিখ বেছে নিন।", "Working days are Monday to Friday — Saturday and Sunday are skipped.": "কর্মদিবস সোমবার থেকে শুক্রবার — শনিবার ও রবিবার বাদ দেওয়া হয়।", "Sunday": "রবিবার", "Monday": "সোমবার", "Tuesday": "মঙ্গলবার", "Wednesday": "বুধবার", "Thursday": "বৃহস্পতিবার", "Friday": "শুক্রবার", "Saturday": "শনিবার", "Add": "যোগ", "Subtract": "বিয়োগ"}, "es": {"Date Calculator": "Calculadora de fechas", "Add or subtract days from a date — calendar days or working days.": "Sume o reste días a una fecha — días naturales o laborables.", "Add Days": "Sumar días", "Subtract Days": "Restar días", "Start Date": "Fecha inicial", "Days": "Días", "Day Type": "Tipo de día", "Calendar Days": "Días naturales", "Working Days": "Días laborables", "Pick the start date": "Elija la fecha inicial", "How many days, e.g. 45": "Cuántos días, ej. 45", "Working = Mon-Fri, Sat-Sun skip": "Laborable = lun-vie, salta sáb-dom", "Next Date": "Fecha siguiente", "Day": "Día", "Days Added": "Días sumados", "Days Subtracted": "Días restados", "Weekend Days Skipped": "Fines de semana saltados", "Pick a start date first.": "Elija primero una fecha inicial.", "Working days are Monday to Friday — Saturday and Sunday are skipped.": "Los días laborables son de lunes a viernes — sábado y domingo se saltan.", "Sunday": "domingo", "Monday": "lunes", "Tuesday": "martes", "Wednesday": "miércoles", "Thursday": "jueves", "Friday": "viernes", "Saturday": "sábado", "Add": "Sumar", "Subtract": "Restar"}, "fr": {"Date Calculator": "Calculateur de dates", "Add or subtract days from a date — calendar days or working days.": "Ajoutez ou retirez des jours à une date — jours calendaires ou ouvrés.", "Add Days": "Ajouter des jours", "Subtract Days": "Retirer des jours", "Start Date": "Date de début", "Days": "Jours", "Day Type": "Type de jour", "Calendar Days": "Jours calendaires", "Working Days": "Jours ouvrés", "Pick the start date": "Choisissez la date de début", "How many days, e.g. 45": "Combien de jours, ex. 45", "Working = Mon-Fri, Sat-Sun skip": "Ouvré = lun-ven, sam-dim ignorés", "Next Date": "Date suivante", "Day": "Jour", "Days Added": "Jours ajoutés", "Days Subtracted": "Jours retirés", "Weekend Days Skipped": "Week-ends ignorés", "Pick a start date first.": "Choisissez d'abord une date de début.", "Working days are Monday to Friday — Saturday and Sunday are skipped.": "Les jours ouvrés vont du lundi au vendredi — samedi et dimanche sont ignorés.", "Sunday": "dimanche", "Monday": "lundi", "Tuesday": "mardi", "Wednesday": "mercredi", "Thursday": "jeudi", "Friday": "vendredi", "Saturday": "samedi", "Add": "Ajouter", "Subtract": "Retirer"}, "tr": {"Date Calculator": "Tarih Hesaplayıcı", "Add or subtract days from a date — calendar days or working days.": "Bir tarihe gün ekleyin veya çıkarın — takvim günü veya iş günü.", "Add Days": "Gün Ekle", "Subtract Days": "Gün Çıkar", "Start Date": "Başlangıç Tarihi", "Days": "Günler", "Day Type": "Gün Türü", "Calendar Days": "Takvim Günleri", "Working Days": "İş Günleri", "Pick the start date": "Başlangıç tarihini seçin", "How many days, e.g. 45": "Kaç gün, örn. 45", "Working = Mon-Fri, Sat-Sun skip": "İş = Pzt-Cum, Cmt-Paz atlanır", "Next Date": "Sonraki Tarih", "Day": "Gün", "Days Added": "Eklenen Günler", "Days Subtracted": "Çıkarılan Günler", "Weekend Days Skipped": "Atlanan Hafta Sonu", "Pick a start date first.": "Önce başlangıç tarihi seçin.", "Working days are Monday to Friday — Saturday and Sunday are skipped.": "İş günleri Pazartesi'den Cuma'ya kadardır — Cumartesi ve Pazar atlanır.", "Sunday": "Pazar", "Monday": "Pazartesi", "Tuesday": "Salı", "Wednesday": "Çarşamba", "Thursday": "Perşembe", "Friday": "Cuma", "Saturday": "Cumartesi", "Add": "Ekle", "Subtract": "Çıkar"}, "id": {"Date Calculator": "Kalkulator Tanggal", "Add or subtract days from a date — calendar days or working days.": "Tambah atau kurangi hari dari tanggal — hari kalender atau hari kerja.", "Add Days": "Tambah Hari", "Subtract Days": "Kurangi Hari", "Start Date": "Tanggal Mulai", "Days": "Hari", "Day Type": "Tipe Hari", "Calendar Days": "Hari Kalender", "Working Days": "Hari Kerja", "Pick the start date": "Pilih tanggal mulai", "How many days, e.g. 45": "Berapa hari, mis. 45", "Working = Mon-Fri, Sat-Sun skip": "Kerja = Sen-Jum, Sab-Min dilewati", "Next Date": "Tanggal Berikutnya", "Day": "Hari", "Days Added": "Hari Ditambah", "Days Subtracted": "Hari Dikurang", "Weekend Days Skipped": "Akhir Pekan Dilewati", "Pick a start date first.": "Pilih tanggal mulai dulu.", "Working days are Monday to Friday — Saturday and Sunday are skipped.": "Hari kerja Senin sampai Jumat — Sabtu dan Minggu dilewati.", "Sunday": "Minggu", "Monday": "Senin", "Tuesday": "Selasa", "Wednesday": "Rabu", "Thursday": "Kamis", "Friday": "Jumat", "Saturday": "Sabtu", "Add": "Tambah", "Subtract": "Kurangi"}, "de": {"Date Calculator": "Datumsrechner", "Add or subtract days from a date — calendar days or working days.": "Tage zu einem Datum addieren oder abziehen — Kalendertage oder Werktage.", "Add Days": "Tage addieren", "Subtract Days": "Tage abziehen", "Start Date": "Startdatum", "Days": "Tage", "Day Type": "Tagestyp", "Calendar Days": "Kalendertage", "Working Days": "Werktage", "Pick the start date": "Startdatum wählen", "How many days, e.g. 45": "Wie viele Tage, z. B. 45", "Working = Mon-Fri, Sat-Sun skip": "Werktag = Mo-Fr, Sa-So übersprungen", "Next Date": "Nächstes Datum", "Day": "Tag", "Days Added": "Addierte Tage", "Days Subtracted": "Abgezogene Tage", "Weekend Days Skipped": "Übersprungene Wochenenden", "Pick a start date first.": "Zuerst ein Startdatum wählen.", "Working days are Monday to Friday — Saturday and Sunday are skipped.": "Werktage sind Montag bis Freitag — Samstag und Sonntag werden übersprungen.", "Sunday": "Sonntag", "Monday": "Montag", "Tuesday": "Dienstag", "Wednesday": "Mittwoch", "Thursday": "Donnerstag", "Friday": "Freitag", "Saturday": "Samstag", "Add": "Addieren", "Subtract": "Abziehen"}};
+Object.keys(GC_V541D).forEach(function(c){Object.assign(GC_DICTS[c], GC_V541D[c]);});
 var GC_LANG = 'en';
 var GC_LANGS = ['en','ur','ar','hi','bn','es','fr','tr','id','de'];
 function T(s) {
@@ -9031,6 +9117,7 @@ if (!settings.themeDefaultLight) { settings.theme = 'light'; settings.themeDefau
     'solar-panel:mode': {icons: {'From Monthly Units':'🧾','From Daily Watts':'💡','From Roof Area':'🏠'}, short: {'From Monthly Units':'Monthly Units','From Daily Watts':'Daily Watts','From Roof Area':'Roof Area'}},
     'loan-installment:mode': {icons: {'Loan':'🏦','Installment Purchase':'🛒'}, short: {'Installment Purchase':'Installment'}},
     'fuel-calculator:mode': {icons: {'Fuel Cost':'⛽','Find Mileage':'🛣️'}},
+    'date-calculator:mode': {icons: {'Add Days':'➕','Subtract Days':'➖'}, short: {'Add Days':'Add','Subtract Days':'Subtract'}},
     'time-calculator:mode': {icons: {'Add Times':'➕','Subtract Times':'➖','Convert Time':'🔄'}, short: {'Add Times':'Add','Subtract Times':'Subtract','Convert Time':'Convert'}},
     'percentage-calculator:mode': {icons: {'X% of Y':'💯','X is what % of Y':'💯','Increase by %':'📈','Decrease by %':'📉'}, wide: true},
     'bmi-calculator:personType': {icons: {'Male':'👨','Female':'👩','Child':'🧒'}},
@@ -9071,18 +9158,18 @@ if (!settings.themeDefaultLight) { settings.theme = 'light'; settings.themeDefau
         return '<button type="button" class="chip-tab' + (val === cur ? ' on' : '') + '" data-chipkey="' + esc(f.key) + '" data-chipval="' + esc(val) + '"><span class="ti">' + esc(ico) + '</span><span class="tl">' + esc(T(lab)) + '</span></button>';
       }).join('');
       var chp = gcHintParts(f.hint ? GC_hintPunct(curText(f.hint)) : '');
-      return '<div class="fld" data-fkey="' + esc(f.key) + '"><label>' + esc(curText(f.label)) + '</label><div class="cellbox chips"><div class="chip-tabs' + (chipDef.wide ? ' wide' : '') + '">' + chips + '</div>' + chp.inside + '</div>' + chp.outside + '</div>';
+      return '<div class="fld" data-fkey="' + esc(f.key) + '"' + (f.row3 ? ' data-row3="' + esc(f.row3) + '"' : '') + '><label>' + esc(curText(f.shortLabel || f.label)) + '</label><div class="cellbox chips"><div class="chip-tabs' + (chipDef.wide ? ' wide' : '') + '">' + chips + '</div>' + chp.inside + '</div>' + chp.outside + '</div>';
     }
     if (f.type === 'select') {
       var shp = gcHintParts(f.hint ? GC_hintPunct(curText(f.hint)) : '');
-      return '<div class="fld" data-fkey="' + esc(f.key) + '"><label>' + esc(curText(f.shortLabel || f.label)) + '</label><div class="cellbox">' + ddHTML(f, v) + shp.inside + '</div>' + shp.outside + '</div>';
+      return '<div class="fld" data-fkey="' + esc(f.key) + '"' + (f.row3 ? ' data-row3="' + esc(f.row3) + '"' : '') + '><label>' + esc(curText(f.shortLabel || f.label)) + '</label><div class="cellbox">' + ddHTML(f, v) + shp.inside + '</div>' + shp.outside + '</div>';
     }
     if (f.type === 'toggle') {
       return '<div class="setrow fld" data-fkey="' + esc(f.key) + '"><div class="sl"><b>' + esc(curText(f.label)) + '</b>' + (f.hint ? '<span>' + esc(GC_hintPunct(curText(f.hint))) + '</span>' : '') + '</div><label class="switch"><input type="checkbox" data-key="' + esc(f.key) + '"' + (v ? ' checked' : '') + '><span class="tr"></span></label></div>';
     }
     if (f.type === 'date') {
       var dhp = gcHintParts(f.hint ? GC_hintPunct(curText(f.hint)) : '');
-      return '<div class="fld" data-fkey="' + esc(f.key) + '"><label>' + esc(curText(f.label)) + '</label><div class="cellbox"><input type="date" data-key="' + esc(f.key) + '" value="' + esc(v) + '">' + dhp.inside + '</div>' + dhp.outside + '</div>';
+      return '<div class="fld" data-fkey="' + esc(f.key) + '"' + (f.row3 ? ' data-row3="' + esc(f.row3) + '"' : '') + '><label>' + esc(curText(f.shortLabel || f.label)) + '</label><div class="cellbox"><input type="date" data-key="' + esc(f.key) + '" value="' + esc(v) + '">' + dhp.inside + '</div>' + dhp.outside + '</div>';
     }
     var itype = f.type === 'number' ? 'number' : 'text';
     var step = f.type === 'number' ? ' step="' + (f.step || 'any') + '" inputmode="decimal"' : '';
@@ -9091,7 +9178,7 @@ if (!settings.themeDefaultLight) { settings.theme = 'light'; settings.themeDefau
     var areaAttr = f.areaInput ? ' data-area="' + esc(f.areaInput) + '"' : '';
     var hintTxt = f.hint ? GC_hintPunct(curText(f.hint)) + (f.matRate ? ' ' + T('Rate is saved and remembered in other calculators.') : '') : '';
     var ihp = gcHintParts(hintTxt);
-    return '<div class="fld" data-fkey="' + esc(f.key) + '"><label>' + esc(curText(f.shortLabel || f.label)) + '</label><div class="cellbox"><input type="' + itype + '"' + step + areaAttr + ' data-key="' + esc(f.key) + '" value="' + esc(v) + '" placeholder="' + esc(curText(f.placeholder || '')) + '" autocomplete="off" spellcheck="false">' + ihp.inside + '</div>' + ihp.outside + '</div>';
+    return '<div class="fld" data-fkey="' + esc(f.key) + '"' + (f.row3 ? ' data-row3="' + esc(f.row3) + '"' : '') + '><label>' + esc(curText(f.shortLabel || f.label)) + '</label><div class="cellbox"><input type="' + itype + '"' + step + areaAttr + ' data-key="' + esc(f.key) + '" value="' + esc(v) + '" placeholder="' + esc(curText(f.placeholder || '')) + '" autocomplete="off" spellcheck="false">' + ihp.inside + '</div>' + ihp.outside + '</div>';
   }
   function fieldsFor(calc) {
     if (calc.tabs) {
@@ -9347,6 +9434,7 @@ if (!settings.themeDefaultLight) { settings.theme = 'light'; settings.themeDefau
         if (inp) inp.value = '';
       }
     });
+    _repairRows(form, ['shape', 'marlaSize'].concat(visible)); /* v5.41 row3 regroup */
     var wrap = document.getElementById('customWrap');
     if (wrap) wrap.style.display = (shape === 'Free Shape') ? '' : 'none';
   }
@@ -9383,19 +9471,44 @@ if (!settings.themeDefaultLight) { settings.theme = 'light'; settings.themeDefau
         var c = f.closest ? f.closest('.fld-sec') : null;
         return (c || form) === box;
       });
-      var visible = inBox.filter(function (f) { return f.style.display !== 'none'; });
-      var hidden = inBox.filter(function (f) { return f.style.display === 'none'; });
-      var rows = Array.prototype.slice.call(box.querySelectorAll(':scope > .frow2'));
-      var need = Math.ceil(visible.length / 2);
+      /* v5.41: slotbox ke andar walay cell (appliance slots) apni jagah
+         rehte hain; baqi visible fields row3 group = EK row (3 cell),
+         warna 2-per-row, toggle/chips apni full row. */
+      var movable = inBox.filter(function (f) { return !(f.closest && f.closest('.slotbox')); });
+      var visible = movable.filter(function (f) { return f.style.display !== 'none'; });
+      var hidden = movable.filter(function (f) { return f.style.display === 'none'; });
+      function isOwn(f) { return f.classList.contains('setrow') || !!f.querySelector('.chip-tabs'); }
+      var chunks = [];
+      for (var vi = 0; vi < visible.length; vi++) {
+        var f0 = visible[vi], g0 = f0.getAttribute('data-row3');
+        if (isOwn(f0)) { chunks.push([f0]); continue; }
+        if (g0 && visible[vi + 1] && visible[vi + 1].getAttribute('data-row3') === g0 && !isOwn(visible[vi + 1])) {
+          if (visible[vi + 2] && visible[vi + 2].getAttribute('data-row3') === g0 && !isOwn(visible[vi + 2])) {
+            chunks.push([f0, visible[vi + 1], visible[vi + 2]]); vi += 2;
+          } else { chunks.push([f0, visible[vi + 1]]); vi += 1; }
+          continue;
+        }
+        var nx = visible[vi + 1];
+        var nxStarts3 = nx && nx.getAttribute('data-row3') && visible[vi + 2] &&
+          visible[vi + 2].getAttribute('data-row3') === nx.getAttribute('data-row3');
+        if (nx && !isOwn(nx) && !nxStarts3) { chunks.push([f0, nx]); vi += 1; }
+        else chunks.push([f0]);
+      }
+      var rows = Array.prototype.slice.call(box.querySelectorAll(':scope > .frow2, :scope > .frow3'));
       var btnRow = box === form ? form.querySelector(':scope > .btnrow') : null;
-      while (rows.length < need) {
+      while (rows.length < chunks.length) {
         var nr = document.createElement('div'); nr.className = 'frow2';
         if (btnRow) box.insertBefore(nr, btnRow); else box.appendChild(nr);
         rows.push(nr);
       }
       rows.forEach(function (r, i) {
-        if (i < need) {
-          visible.slice(i * 2, i * 2 + 2).forEach(function (f) { r.appendChild(f); });
+        if (i < chunks.length) {
+          var ch = chunks[i];
+          var is3 = ch.length >= 2 && ch[0].getAttribute('data-row3') &&
+            ch.every(function (f) { return f.getAttribute('data-row3') === ch[0].getAttribute('data-row3'); });
+          r.className = is3 ? 'frow3 row3box' : 'frow2';
+          r.style.gridTemplateColumns = is3 && ch.length === 2 ? 'minmax(0,1fr) minmax(0,1fr)' : '';
+          ch.forEach(function (f) { r.appendChild(f); });
           r.style.display = '';
         } else { r.style.display = 'none'; }
       });
@@ -9453,6 +9566,12 @@ if (!settings.themeDefaultLight) { settings.theme = 'light'; settings.themeDefau
         if (panel) panel.hidden = true;
       }
     });
+    /* v5.41: row3 group ke saare cell hidden hon to khali row bhi hide */
+    form.querySelectorAll('.row3box').forEach(function (box) {
+      var any = false;
+      box.querySelectorAll('.fld').forEach(function (f) { if (f.style.display !== 'none') any = true; });
+      box.style.display = any ? '' : 'none';
+    });
   }
   /* Shared helper: set a dropdown's default value + display (same as the
      inline code in syncShapeUI / syncConcreteUI). */
@@ -9486,6 +9605,7 @@ if (!settings.themeDefaultLight) { settings.theme = 'light'; settings.themeDefau
     var visible = ['shape', 'liquid', 'levelFt', 'levelIn', 'fill'].concat(LIQUID_FIELDS[curInputs.shape] || []);
     visible.push('customDensity');
     _applyVisibleFields(form, visible);
+    _repairRows(form, visible); /* v5.41 row3 regroup */
     /* v5.13: density auto-fills from the selected liquid. */
     var _cd = form.querySelector('input[data-key="customDensity"]');
     if (_cd && curInputs.liquid !== 'Custom' && typeof GC_DENSITIES !== 'undefined' && GC_DENSITIES[curInputs.liquid]) {
@@ -9560,6 +9680,7 @@ if (!settings.themeDefaultLight) { settings.theme = 'light'; settings.themeDefau
     /* v5.16: panel-size entry stays empty (hint only); compute uses its
        standard panel-area fallback until Boss types a size. */
     _applyVisibleFields(form, ['mode'].concat(SOLAR_FIELDS[curInputs.mode] || []).concat(SOLAR_SHARED));
+    _repairRows(form, ['mode'].concat(SOLAR_FIELDS[curInputs.mode] || []).concat(SOLAR_SHARED)); /* v5.41 */
     _updatePanelSizeHint();
   }
   /* Time (#46): Add/Subtract show the two times; Convert Time shows
@@ -9596,6 +9717,7 @@ if (!settings.themeDefaultLight) { settings.theme = 'light'; settings.themeDefau
     var form = $('calcForm');
     if (!curInputs.mode) { curInputs.mode = 'Fuel Cost'; _setDDDefault(form, 'mode', 'Fuel Cost'); }
     _applyVisibleFields(form, ['mode'].concat(FUEL_TRAVEL_FIELDS[curInputs.mode] || FUEL_TRAVEL_FIELDS['Fuel Cost']));
+    _repairRows(form, ['mode'].concat(FUEL_TRAVEL_FIELDS[curInputs.mode] || FUEL_TRAVEL_FIELDS['Fuel Cost'])); /* v5.41 */
   }
   /* Loan / Installment Calculator (#19): 'Loan' shows principal+rate+
      years+months; 'Installment Purchase' shows itemPrice+advance+
@@ -9623,6 +9745,7 @@ if (!settings.themeDefaultLight) { settings.theme = 'light'; settings.themeDefau
     var visible = ['personType', 'age', 'weight', 'hunit'];
     if (curInputs.hunit === 'Centimeters') visible.push('hcm'); else visible.push('hft', 'hin');
     _applyVisibleFields(form, visible);
+    _repairRows(form, visible); /* v5.41 */
   }
   /* v4.2: Zakat gold/silver rates online (Boss 2026-12-11 00:55).
      "Update Gold/Silver Rates Online" fetches live XAU/XAG spot prices
@@ -9975,6 +10098,7 @@ if (!settings.themeDefaultLight) { settings.theme = 'light'; settings.themeDefau
     else if (gcTaxCountry === 'BD') vis.unshift('bdType');
     else if (!GC_TAX_BUILTIN[gcTaxCountry]) vis = ['customRate', 'customFree', 'monthlySalary'];
     _applyVisibleFields(form, vis);
+    _repairRows(form, vis); /* v5.41 */
   }
   function syncSepticUI() {
     var dg = $('septicDiagram');
@@ -10177,13 +10301,37 @@ if (!settings.themeDefaultLight) { settings.theme = 'light'; settings.themeDefau
           roomsBox.id = 'whRooms';
           sec.appendChild(roomsBox);
         }
-        for (var i = 0; i < s[1].length; i += 2) {
+        /* v5.41 (Boss): related 3 cell EK row — Building L|W|H, Tank
+           L|W|Depth, Persons|Litres|Days, Boundary L|H|Thickness waghera */
+        var WH_ROW3 = [
+          ['buildingLength', 'buildingWidth', 'floorHeight'],
+          ['wallMaterial', 'outerThickness', 'innerThickness'],
+          ['lintelThickness', 'concreteMix', 'mortarRatio'],
+          ['stairWidth', 'stairRiser', 'stairTread'],
+          ['flightLength', 'landingLength', 'stairThickness'],
+          ['spiralDiameter', 'spiralSteps', 'stairRiser'],
+          ['boundaryLength', 'boundaryHeight', 'boundaryThickness'],
+          ['tankLength', 'tankWidth', 'tankDepth'],
+          ['tankPersons', 'tankLitresPerPerson', 'tankStorageDays'],
+          ['floorTileSize', 'wallTileSize', 'wallTileHeight']
+        ];
+        function whTripleAt(keys, i) {
+          return WH_ROW3.some(function (t) {
+            return keys[i] === t[0] && keys[i + 1] === t[1] && keys[i + 2] === t[2];
+          });
+        }
+        for (var i = 0; i < s[1].length;) {
           var row = document.createElement('div');
-          row.className = 'frow2';
-          [s[1][i], s[1][i + 1]].forEach(function (k) {
+          var take;
+          if (whTripleAt(s[1], i)) take = 3;
+          else if (s[1][i + 1] && !whTripleAt(s[1], i + 1)) take = 2;
+          else take = 1;
+          row.className = take === 3 ? 'frow3 row3box' : 'frow2';
+          s[1].slice(i, i + take).forEach(function (k) {
             if (k && fldByKey[k]) { fldByKey[k].style.display = ''; row.appendChild(fldByKey[k]); }
           });
           sec.appendChild(row);
+          i += take;
         }
         box.appendChild(sec);
       });
@@ -10272,8 +10420,11 @@ if (!settings.themeDefaultLight) { settings.theme = 'light'; settings.themeDefau
     fields.forEach(function (f) { byKey[f.key] = f; });
     var html = '';
     if (byKey.mode) html += fieldHTML(byKey.mode);
+    /* v5.41: Distance | Mileage | Price EK row (Find Mileage mein
+       Distance | Price | Total Cost) — repair visible ke hisab se regroup karta hai */
     var rest = [byKey.distance, byKey.mileage, byKey.price, byKey.totalCost, byKey.cityDistance, byKey.cityMileage, byKey.highwayDistance, byKey.highwayMileage, byKey.acSetting, byKey.acDrop].filter(function (x) { return !!x; }).map(fieldHTML);
-    for (var ri = 0; ri < rest.length; ri += 2) {
+    html += '<div class="frow3 row3box">' + rest.slice(0, 4).join('') + '</div>';
+    for (var ri = 4; ri < rest.length; ri += 2) {
       if (ri + 1 < rest.length) html += '<div class="frow2">' + rest[ri] + rest[ri + 1] + '</div>';
       else html += rest[ri];
     }
@@ -10366,8 +10517,20 @@ if (!settings.themeDefaultLight) { settings.theme = 'light'; settings.themeDefau
           fi = _sj - 1;
           continue;
         }
+        /* v5.41 (Boss): related 3 cell EK row mein jahan natural hai */
+        var _r3 = (_flds[fi] && _flds[fi].row3) || null;
+        if (_r3) {
+          var _rj = fi;
+          while (_rj < fldsHtml.length && _flds[_rj] && _flds[_rj].row3 === _r3 && ((_flds[_rj].section || null) === _sec) && _rj - fi < 3) _rj++;
+          var _rn = _rj - fi;
+          if (_rn >= 2) {
+            fieldsHtml += '<div class="frow3 row3box"' + (_rn === 2 ? ' style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)"' : '') + '>' + fldsHtml.slice(fi, _rj).join('') + '</div>';
+            fi = _rj - 1;
+            continue;
+          }
+        }
         var _nextSec = (fi + 1 < fldsHtml.length && _flds[fi + 1] && _flds[fi + 1].section) || null;
-        if (fi + 1 < fldsHtml.length && _nextSec === _sec && !(_flds[fi + 1] && _flds[fi + 1].slot)) {
+        if (fi + 1 < fldsHtml.length && _nextSec === _sec && !(_flds[fi + 1] && _flds[fi + 1].slot) && !(_flds[fi + 1] && _flds[fi + 1].row3 && _flds[fi + 2] && _flds[fi + 2].row3 === _flds[fi + 1].row3)) {
           fieldsHtml += '<div class="frow2">' + fldsHtml[fi] + fldsHtml[fi + 1] + '</div>';
           fi++;
         } else fieldsHtml += fldsHtml[fi];
@@ -10459,7 +10622,7 @@ if (!settings.themeDefaultLight) { settings.theme = 'light'; settings.themeDefau
         inp.addEventListener('change', function () { curInputs[key] = inp.checked; syncWholeHouseUI(); runCalc(); });
       } else {
         inp.addEventListener('input', function () { curInputs[key] = inp.value; saveMatRate(calc, key, inp.value); runCalc(); _updatePanelSizeHint(); _updateRainRoofHint(); _updateAreaHints(); });
-        /* v5.40: fixed watt cell khali chhoro to auto watt (40/75/1800...)
+        /* v5.41: fixed watt cell khali chhoro to auto watt (40/75/1800...)
            wapas bhara hua nazar aye, sirf placeholder na rahe. */
         inp.addEventListener('blur', function () {
           var _f = (fieldsFor(calc) || []).filter(function (x) { return x.key === key; })[0];
@@ -10516,7 +10679,7 @@ if (!settings.themeDefaultLight) { settings.theme = 'light'; settings.themeDefau
           panel.querySelectorAll('.dd-opt').forEach(function (o) { o.classList.toggle('selected', o === opt); });
           panel.hidden = true;
           GC_closeOverlay('dropdown');
-          /* v5.40: HP badlo to pump Watt cell auto bhara nazar aye (HP x 746) */
+          /* v5.41: HP badlo to pump Watt cell auto bhara nazar aye (HP x 746) */
           if (f.key === 'pumpHp') {
             var _pw = form.querySelector('input[data-key="pumpWatts"]');
             var _wv = String(Math.round((parseFloat(v) || 0) * 746));
